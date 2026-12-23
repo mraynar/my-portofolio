@@ -17,12 +17,16 @@ export async function getSkillCategories() {
         .order("order_index", { ascending: true });
 
       if (!error && Array.isArray(data)) {
+        const mapped = data.map((c) => ({
+          ...c,
+          status: c.status || "published",
+        }));
         try {
-          await setLocalItem(CACHE_KEYS.SKILLS, data);
+          await setLocalItem(CACHE_KEYS.SKILLS, mapped);
         } catch {
           // Ignore non-critical cache write failure
         }
-        return data;
+        return mapped;
       }
     } catch {
       // Fall through to local store
@@ -37,7 +41,7 @@ export async function getSkillCategories() {
 export async function upsertSkillCategory(cat) {
   const current = await getSkillCategories();
   const id = cat.id || generateRecordId();
-  const payload = { ...cat, id };
+  const payload = { ...cat, id, status: cat.status === "draft" ? "draft" : "published" };
   const exists = current.some((c) => c.id === id || c.name === cat.name);
   const updated = exists
     ? current.map((c) => (c.id === id || c.name === cat.name ? payload : c))
@@ -50,10 +54,16 @@ export async function upsertSkillCategory(cat) {
       ...(isValidUuid(id) ? { id } : {}),
       name: payload.name,
       skills: payload.skills || [],
+      status: payload.status,
       order_index: payload.order_index ?? 0,
     };
-    const { error } = await supabase.from("skill_categories").upsert(dbPayload);
-    if (error) throw new Error(error.message || "Failed to save skill category.");
+    let res = await supabase.from("skill_categories").upsert(dbPayload);
+    if (res.error && (res.error.code === "42703" || res.error.message?.includes("status"))) {
+      const fallback = { ...dbPayload };
+      delete fallback.status;
+      res = await supabase.from("skill_categories").upsert(fallback);
+    }
+    if (res.error) throw new Error(res.error.message || "Failed to save skill category.");
   }
 
   notifyDataChanged();
@@ -74,8 +84,17 @@ export async function reorderSkillCategories(orderedList = []) {
       name: item.name,
       skills: item.skills || [],
       order_index: item.order_index,
+      status: item.status === "draft" ? "draft" : "published",
     }));
-    const { error } = await supabase.from("skill_categories").upsert(updates);
+    let { error } = await supabase.from("skill_categories").upsert(updates);
+    if (error && (error.code === "42703" || error.message?.includes("status"))) {
+      const fallback = updates.map((u) => {
+        const rest = { ...u };
+        delete rest.status;
+        return rest;
+      });
+      ({ error } = await supabase.from("skill_categories").upsert(fallback));
+    }
     if (error) throw new Error(error.message || "Failed to reorder skills.");
   }
 

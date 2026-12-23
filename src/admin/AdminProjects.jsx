@@ -7,6 +7,7 @@ import {
   AdminEmptyState,
 } from "./ui/AdminPrimitives";
 import { ProjectForm } from "./projects/ProjectForm";
+import { ProjectRow } from "./projects/ProjectRow";
 import {
   upsertProject,
   deleteProject,
@@ -50,6 +51,26 @@ export default function AdminProjects({ initialProjects = [], onSaved }) {
       setFeedback({
         type: "error",
         text: err?.message || "Failed to reorder projects.",
+      });
+    }
+  };
+
+  const toggleVisibility = async (proj) => {
+    const nextStatus = proj.status === "draft" ? "published" : "draft";
+    try {
+      await upsertProject({ ...proj, status: nextStatus });
+      await onSaved?.();
+      setFeedback({
+        type: "success",
+        text:
+          nextStatus === "draft"
+            ? `"${proj.title}" hidden from public site.`
+            : `"${proj.title}" visible on public site.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        text: err?.message || "Failed to update visibility.",
       });
     }
   };
@@ -174,100 +195,26 @@ export default function AdminProjects({ initialProjects = [], onSaved }) {
         >
           {pageItems.map((proj, localIdx) => {
             const globalIdx = (safePage - 1) * pageSize + localIdx;
-            const checked = validSelected.includes(proj.id);
-
             return (
-              <div
+              <ProjectRow
                 key={proj.id}
-                draggable
+                proj={proj}
+                globalIdx={globalIdx}
+                total={list.length}
+                checked={validSelected.includes(proj.id)}
+                onToggleSelect={() => toggleId(proj.id)}
+                onToggleVisibility={() => toggleVisibility(proj)}
+                onMove={moveRow}
+                onEdit={() => setEditing(proj)}
+                onDelete={() =>
+                  setConfirmState({ type: "single", id: proj.id, title: proj.title })
+                }
                 onDragStart={() => setDragIdx(globalIdx)}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={() => {
+                onDragDrop={() => {
                   if (dragIdx !== null) moveRow(dragIdx, globalIdx);
                   setDragIdx(null);
                 }}
-                className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => toggleId(proj.id)}
-                    aria-label={`Select ${proj.title}`}
-                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center"
-                  >
-                    <span
-                      className="flex h-5 w-5 items-center justify-center rounded border"
-                      style={{
-                        borderColor: checked ? "var(--ink)" : "var(--muted)",
-                        backgroundColor: checked ? "var(--ink)" : "transparent",
-                        color: "var(--canvas)",
-                      }}
-                    >
-                      {checked ? <Icon name="check" size={12} /> : null}
-                    </span>
-                  </button>
-
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs" style={{ color: "var(--muted)" }}>
-                        #{globalIdx + 1}
-                      </span>
-                      <span className="truncate font-medium">{proj.title}</span>
-                      {proj.featured ? (
-                        <span
-                          className="rounded border px-2 py-0.5 text-xs"
-                          style={{ borderColor: "var(--line)" }}
-                        >
-                          Featured
-                        </span>
-                      ) : null}
-                    </div>
-                    <div className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                      {[proj.projectType || "Personal", proj.year, proj.status || "published"]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    disabled={globalIdx === 0}
-                    onClick={() => moveRow(globalIdx, globalIdx - 1)}
-                    aria-label={`Move ${proj.title} up`}
-                    className="editorial-btn-secondary min-w-[44px] px-2.5 text-xs disabled:opacity-30"
-                  >
-                    <Icon name="arrow-up" size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={globalIdx === list.length - 1}
-                    onClick={() => moveRow(globalIdx, globalIdx + 1)}
-                    aria-label={`Move ${proj.title} down`}
-                    className="editorial-btn-secondary min-w-[44px] px-2.5 text-xs disabled:opacity-30"
-                  >
-                    <Icon name="arrow-down" size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditing(proj)}
-                    className="editorial-btn-secondary text-xs"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConfirmState({ type: "single", id: proj.id, title: proj.title })
-                    }
-                    className="editorial-btn-secondary text-xs"
-                    style={{ color: "var(--danger)" }}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
+              />
             );
           })}
         </div>

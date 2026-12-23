@@ -7,6 +7,7 @@ import {
   AdminField,
   AdminStickyActions,
   AdminStatusBanner,
+  AdminVisibilityButton,
 } from "./ui/AdminPrimitives";
 import { upsertService, deleteService } from "../lib/supabase";
 
@@ -47,6 +48,20 @@ export default function AdminServices({ initialServices = [], onSaved }) {
       setErrorMsg(err?.message || "Failed to delete service.");
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const toggleVisibility = async (svc) => {
+    const nextStatus = svc.status === "draft" ? "published" : "draft";
+    try {
+      await upsertService({ ...svc, status: nextStatus });
+      await onSaved?.();
+      setFeedback({
+        type: "success",
+        text: nextStatus === "draft" ? "Service hidden from public site." : "Service visible on public site.",
+      });
+    } catch (err) {
+      setFeedback({ type: "error", text: err?.message || "Failed to update visibility." });
     }
   };
 
@@ -221,20 +236,27 @@ export default function AdminServices({ initialServices = [], onSaved }) {
               className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{svc.title}</span>
                   <span
                     className="rounded border px-2 py-0.5 font-mono text-xs"
-                    style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+                    style={{
+                      borderColor: "var(--line)",
+                      color: svc.status === "draft" ? "var(--danger)" : "var(--muted)",
+                    }}
                   >
-                    {svc.status || "published"}
+                    {svc.status === "draft" ? "Hidden" : svc.status || "published"}
                   </span>
                 </div>
                 <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
                   {svc.deliverable}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <AdminVisibilityButton
+                  isHidden={svc.status === "draft"}
+                  onClick={() => toggleVisibility(svc)}
+                />
                 <button
                   type="button"
                   onClick={() => setEditing(svc)}

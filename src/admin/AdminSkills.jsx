@@ -7,6 +7,7 @@ import {
   AdminEmptyState,
   AdminField,
   AdminStickyActions,
+  AdminVisibilityButton,
 } from "./ui/AdminPrimitives";
 import {
   upsertSkillCategory,
@@ -70,6 +71,20 @@ export default function AdminSkills({ initialCategories = [], onSaved }) {
         type: "error",
         text: err?.message || "Failed to reorder skill categories.",
       });
+    }
+  };
+
+  const toggleVisibility = async (cat) => {
+    const nextStatus = cat.status === "draft" ? "published" : "draft";
+    try {
+      await upsertSkillCategory({ ...cat, status: nextStatus });
+      await onSaved?.();
+      setFeedback({
+        type: "success",
+        text: nextStatus === "draft" ? `"${cat.name}" hidden.` : `"${cat.name}" visible.`,
+      });
+    } catch (err) {
+      setFeedback({ type: "error", text: err?.message || "Failed to update visibility." });
     }
   };
 
@@ -210,7 +225,17 @@ export default function AdminSkills({ initialCategories = [], onSaved }) {
                     </span>
                   </button>
                   <div className="min-w-0">
-                    <div className="font-medium">{cat.name}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">{cat.name}</span>
+                      {cat.status === "draft" ? (
+                        <span
+                          className="rounded border px-2 py-0.5 font-mono text-xs"
+                          style={{ borderColor: "var(--line)", color: "var(--danger)" }}
+                        >
+                          Hidden
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
                       {Array.isArray(cat.skills) ? cat.skills.join(" · ") : ""}
                     </div>
@@ -218,6 +243,10 @@ export default function AdminSkills({ initialCategories = [], onSaved }) {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                  <AdminVisibilityButton
+                    isHidden={cat.status === "draft"}
+                    onClick={() => toggleVisibility(cat)}
+                  />
                   <button
                     type="button"
                     disabled={idx === 0}

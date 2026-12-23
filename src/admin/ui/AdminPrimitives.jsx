@@ -263,3 +263,23 @@ export function AdminStickyActions({ onCancel, isSaving, saveLabel = "Save chang
     </div>
   );
 }
+
+export function AdminVisibilityButton({ isHidden, onClick, disabled = false }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      aria-pressed={isHidden}
+      title={isHidden ? "Show on public site" : "Hide from public site"}
+      className="editorial-btn-secondary gap-1.5 text-xs"
+      style={{
+        backgroundColor: isHidden ? "var(--surface-alt)" : "transparent",
+        color: isHidden ? "var(--ink)" : "var(--muted)",
+      }}
+    >
+      <Icon name={isHidden ? "eye" : "eye-off"} size={14} />
+      <span>{isHidden ? "Show" : "Hide"}</span>
+    </button>
+  );
+}

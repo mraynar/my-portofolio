@@ -41,7 +41,7 @@ export function ExperienceLogoStrip({ experience = [], info = {} }) {
   const uniqueOrgs = [];
 
   for (const item of experience) {
-    if (item?.featuredStrip === false) continue;
+    if (item?.status === "draft" || item?.featuredStrip === false) continue;
     const label = String(item?.stripLabel || item?.org || "").trim();
     const key = label.toLowerCase();
     if (!key || seen.has(key)) continue;

@@ -38,6 +38,7 @@ export async function getCertifications() {
           credentialUrl: c.credential_url,
           date: c.date,
           id: c.id,
+          status: c.status || "published",
           orderIndex: c.order_index ?? 0,
           image: c.image_url || c.image || "",
         }));
@@ -60,7 +61,7 @@ export async function getCertifications() {
 export async function upsertCertification(cert) {
   const current = await getCertifications();
   const id = cert.id || generateRecordId();
-  const payload = { ...cert, id };
+  const payload = { ...cert, id, status: cert.status === "draft" ? "draft" : "published" };
   const exists = current.some(
     (c) => c.id === id || (cert.credentialId && c.credentialId === cert.credentialId)
   );
@@ -83,14 +84,17 @@ export async function upsertCertification(cert) {
       credential_id: payload.credentialId || payload.credential_id || "-",
       credential_url: payload.credentialUrl || payload.credential_url || "#",
       date: payload.date || "",
+      status: payload.status,
       order_index: payload.orderIndex ?? payload.order_index ?? 0,
       image_url: payload.image || payload.imageUrl || null,
     };
     let res = await supabase.from("certifications").upsert(dbPayload).select("id").maybeSingle();
-    if (res.error?.message?.includes("image_url")) {
+    if (res.error?.message?.includes("image_url") || res.error?.message?.includes("status") || res.error?.code === "42703") {
+      const fallback = stripImageUrl(dbPayload);
+      delete fallback.status;
       res = await supabase
         .from("certifications")
-        .upsert(stripImageUrl(dbPayload))
+        .upsert(fallback)
         .select("id")
         .maybeSingle();
     }
@@ -129,10 +133,20 @@ export async function reorderCertifications(orderedList = []) {
       date: item.date || "",
       order_index: item.orderIndex,
       image_url: item.image || item.imageUrl || null,
+      status: item.status === "draft" ? "draft" : "published",
     }));
     let res = await supabase.from("certifications").upsert(rows);
     if (res.error?.message?.includes("image_url")) {
       res = await supabase.from("certifications").upsert(rows.map(stripImageUrl));
+    }
+    if (res.error && (res.error.code === "42703" || res.error.message?.includes("status"))) {
+      res = await supabase.from("certifications").upsert(
+        rows.map((r) => {
+          const rest = { ...r };
+          delete rest.status;
+          return rest;
+        })
+      );
     }
     if (res.error) throw new Error(res.error.message || "Failed to reorder certifications.");
   }

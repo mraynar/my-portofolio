@@ -1,4 +1,5 @@
 import { Icon } from "../../components";
+import { AdminVisibilityButton } from "../ui/AdminPrimitives";
 
 export function ExperienceRow({
   exp,
@@ -7,10 +8,13 @@ export function ExperienceRow({
   checked,
   onToggleSelect,
   onToggleStrip,
+  onToggleVisibility,
   onMove,
   onEdit,
   onDelete,
 }) {
+  const isHidden = exp.status === "draft";
+
   return (
     <div className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 items-center gap-3">
@@ -33,7 +37,17 @@ export function ExperienceRow({
         </button>
 
         <div className="min-w-0">
-          <div className="truncate font-medium">{exp.role}</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="truncate font-medium">{exp.role}</span>
+            {isHidden ? (
+              <span
+                className="rounded border px-2 py-0.5 font-mono text-xs"
+                style={{ borderColor: "var(--line)", color: "var(--danger)" }}
+              >
+                Hidden
+              </span>
+            ) : null}
+          </div>
           <div className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
             {[exp.stripLabel || exp.org, exp.period, exp.type]
               .filter(Boolean)
@@ -43,6 +57,7 @@ export function ExperienceRow({
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <AdminVisibilityButton isHidden={isHidden} onClick={onToggleVisibility} />
         <button
           type="button"
           onClick={onToggleStrip}

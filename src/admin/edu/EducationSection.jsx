@@ -6,6 +6,7 @@ import {
   AdminEmptyState,
   AdminField,
   AdminStickyActions,
+  AdminVisibilityButton,
 } from "../ui/AdminPrimitives";
 import {
   upsertEducation,
@@ -36,6 +37,20 @@ export function EducationSection({ list = [], onSaved, onNotify }) {
       onNotify?.({ type: "error", text: err?.message || "Failed to save." });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const toggleVisibility = async (edu) => {
+    const nextStatus = edu.status === "draft" ? "published" : "draft";
+    try {
+      await upsertEducation({ ...edu, status: nextStatus });
+      await onSaved?.();
+      onNotify?.({
+        type: "success",
+        text: nextStatus === "draft" ? "Education hidden from public site." : "Education visible on public site.",
+      });
+    } catch (err) {
+      onNotify?.({ type: "error", text: err?.message || "Failed to update visibility." });
     }
   };
 
@@ -225,13 +240,27 @@ export function EducationSection({ list = [], onSaved, onNotify }) {
                     </span>
                   </button>
                   <div>
-                    <div className="font-medium">{edu.degree}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">{edu.degree}</span>
+                      {edu.status === "draft" ? (
+                        <span
+                          className="rounded border px-2 py-0.5 font-mono text-xs"
+                          style={{ borderColor: "var(--line)", color: "var(--danger)" }}
+                        >
+                          Hidden
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="text-xs" style={{ color: "var(--muted)" }}>
                       {[edu.school, edu.period, edu.score].filter(Boolean).join(" · ")}
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <AdminVisibilityButton
+                    isHidden={edu.status === "draft"}
+                    onClick={() => toggleVisibility(edu)}
+                  />
                   <button type="button" onClick={() => setEditing(edu)} className="editorial-btn-secondary text-xs">
                     Edit
                   </button>

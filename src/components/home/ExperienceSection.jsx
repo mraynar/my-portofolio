@@ -43,8 +43,11 @@ export function ExperienceSection({ experience = [] }) {
   const { language, t } = useLanguage();
   const [expandedId, setExpandedId] = useState(null);
   const isEn = language === "en";
+  const visibleExperience = (experience || []).filter(
+    (e) => !e.status || String(e.status).toLowerCase() === "published"
+  );
 
-  if (!Array.isArray(experience) || experience.length === 0) return null;
+  if (visibleExperience.length === 0) return null;
 
   return (
     <Section id="experience" bordered>
@@ -72,7 +75,7 @@ export function ExperienceSection({ experience = [] }) {
           className="divide-y border-t border-b"
           style={{ borderColor: "var(--line)" }}
         >
-          {experience.map((rawExp, idx) => {
+          {visibleExperience.map((rawExp, idx) => {
             const rowId = rawExp.id || `exp-${idx}`;
             const exp = isEn ? translateExperience(rawExp, "en") : rawExp;
             const isOpen = expandedId === rowId;

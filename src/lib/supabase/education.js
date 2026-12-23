@@ -24,6 +24,7 @@ export async function getEducation() {
             score: item.score || item.ipk || fallback.score || "",
             scoreLabel:
               item.score_label || item.scoreLabel || fallback.scoreLabel || "",
+            status: item.status || "published",
           };
         });
         try {
@@ -46,7 +47,7 @@ export async function getEducation() {
 export async function upsertEducation(item) {
   const current = await getEducation();
   const id = item.id || generateRecordId();
-  const payload = { ...item, id };
+  const payload = { ...item, id, status: item.status === "draft" ? "draft" : "published" };
   const exists = current.some((e) => e.id === id || e.school === item.school);
   const updated = exists
     ? current.map((e) =>
@@ -64,15 +65,17 @@ export async function upsertEducation(item) {
       period: payload.period || "",
       focus: payload.focus || "",
       active: Boolean(payload.active),
+      status: payload.status,
       order_index: payload.order_index ?? payload.orderIndex ?? 0,
       score: payload.score || payload.ipk || null,
       score_label: payload.scoreLabel || payload.score_label || null,
     };
     const { error } = await supabase.from("education").upsert(dbPayload);
-    if (error && (error.message?.includes("score") || error.code === "42703")) {
+    if (error && (error.message?.includes("score") || error.message?.includes("status") || error.code === "42703")) {
       const fallback = { ...dbPayload };
       delete fallback.score;
       delete fallback.score_label;
+      delete fallback.status;
       const retry = await supabase.from("education").upsert(fallback);
       if (retry.error) throw new Error(retry.error.message);
     } else if (error) {

@@ -96,6 +96,23 @@ export default function AdminExperience({
     }
   };
 
+  const toggleVisibility = async (exp) => {
+    const nextStatus = exp.status === "draft" ? "published" : "draft";
+    try {
+      await upsertExperience({ ...exp, status: nextStatus });
+      await onSaved?.();
+      setFeedback({
+        type: "success",
+        text:
+          nextStatus === "draft"
+            ? `"${exp.role}" hidden from public site.`
+            : `"${exp.role}" visible on public site.`,
+      });
+    } catch (err) {
+      setFeedback({ type: "error", text: err?.message || "Failed to update visibility." });
+    }
+  };
+
   if (editing) {
     return (
       <ExperienceForm
@@ -225,6 +242,7 @@ export default function AdminExperience({
                 checked={validSelected.includes(key)}
                 onToggleSelect={() => toggleId(key)}
                 onToggleStrip={() => toggleStripHighlight(exp)}
+                onToggleVisibility={() => toggleVisibility(exp)}
                 onMove={moveRow}
                 onEdit={() => setEditing(exp)}
                 onDelete={() => setConfirmState({ type: "single", id: key, title: exp.role })}

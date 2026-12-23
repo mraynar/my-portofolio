@@ -4,6 +4,7 @@ import {
   AdminBulkBar,
   AdminConfirmBar,
   AdminEmptyState,
+  AdminVisibilityButton,
 } from "../ui/AdminPrimitives";
 import { CertificationForm } from "./CertificationForm";
 import {
@@ -41,6 +42,23 @@ export function CertificationsSection({ list = [], onSaved, onNotify }) {
       onNotify?.({ type: "success", text: "Certification order updated." });
     } catch (err) {
       onNotify?.({ type: "error", text: err?.message || "Reorder failed." });
+    }
+  };
+
+  const toggleVisibility = async (cert) => {
+    const nextStatus = cert.status === "draft" ? "published" : "draft";
+    try {
+      await upsertCertification({ ...cert, status: nextStatus });
+      await onSaved?.();
+      onNotify?.({
+        type: "success",
+        text:
+          nextStatus === "draft"
+            ? `"${cert.title}" hidden from public site.`
+            : `"${cert.title}" visible on public site.`,
+      });
+    } catch (err) {
+      onNotify?.({ type: "error", text: err?.message || "Failed to update visibility." });
     }
   };
 
@@ -176,13 +194,27 @@ export function CertificationsSection({ list = [], onSaved, onNotify }) {
                     </span>
                   </button>
                   <div className="min-w-0">
-                    <div className="truncate font-medium">{cert.title}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="truncate font-medium">{cert.title}</span>
+                      {cert.status === "draft" ? (
+                        <span
+                          className="rounded border px-2 py-0.5 font-mono text-xs"
+                          style={{ borderColor: "var(--line)", color: "var(--danger)" }}
+                        >
+                          Hidden
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
                       {[cert.issuer, cert.provider, cert.date].filter(Boolean).join(" · ")}
                     </div>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                  <AdminVisibilityButton
+                    isHidden={cert.status === "draft"}
+                    onClick={() => toggleVisibility(cert)}
+                  />
                   <button
                     type="button"
                     disabled={globalIdx === 0}

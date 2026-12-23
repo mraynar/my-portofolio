@@ -104,10 +104,15 @@ export default function ExperiencePage({
   const isEn = language === "en";
   const [lightbox, setLightbox] = useState(null);
 
+  const isPublished = (item) =>
+    !item?.status || String(item.status).toLowerCase() === "published";
+
   const localizedExp = useMemo(
     () =>
       sortExperiencesLatestFirst(
-        (experience || []).map((e) => translateExperience(e, language))
+        (experience || [])
+          .filter(isPublished)
+          .map((e) => translateExperience(e, language))
       ),
     [experience, language]
   );
@@ -121,12 +126,18 @@ export default function ExperiencePage({
   );
 
   const localizedEdu = useMemo(
-    () => (education || []).map((e) => translateEducation(e, language)),
+    () =>
+      (education || [])
+        .filter(isPublished)
+        .map((e) => translateEducation(e, language)),
     [education, language]
   );
 
   const localizedCerts = useMemo(
-    () => (certifications || []).map((c) => translateCertification(c, language)),
+    () =>
+      (certifications || [])
+        .filter(isPublished)
+        .map((c) => translateCertification(c, language)),
     [certifications, language]
   );
 

@@ -27,6 +27,7 @@ export function normalizeExperienceItem(item) {
           ? Boolean(item.featured_strip)
           : true,
     summary: item.summary || "",
+    status: item.status === "draft" ? "draft" : "published",
     bullets: Array.isArray(item.bullets) ? item.bullets : [],
     tags: Array.isArray(item.tags) ? item.tags : [],
     photo: item.photo || "",
@@ -50,6 +51,7 @@ function toDbPayload(item, id) {
     type: item.type,
     category: item.category || null,
     current: Boolean(item.active),
+    status: item.status === "draft" ? "draft" : "published",
     bullets: item.bullets,
     tags: item.tags,
     photo: item.photo || "",
@@ -119,7 +121,7 @@ export async function upsertExperience(item) {
     let res = await supabase.from("experience").upsert(dbPayload).select().maybeSingle();
     if (res.error && (res.error.code === "42703" || res.error.message?.includes("column"))) {
       const fallback = { ...dbPayload };
-      ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label"].forEach((col) => delete fallback[col]);
+      ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label", "status"].forEach((col) => delete fallback[col]);
       res = await supabase.from("experience").upsert(fallback).select().maybeSingle();
     }
     if (res.error) throw new Error(res.error.message || "Failed to save experience.");
@@ -193,7 +195,7 @@ export async function reorderExperience(orderedList = []) {
       let res = await supabase.from("experience").upsert(dbPayload).select("id").maybeSingle();
       if (res.error && (res.error.code === "42703" || res.error.message?.includes("column"))) {
         const fallback = { ...dbPayload };
-        ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label"].forEach((col) => delete fallback[col]);
+        ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label", "status"].forEach((col) => delete fallback[col]);
         res = await supabase.from("experience").upsert(fallback).select("id").maybeSingle();
       }
       if (res.error) throw new Error(res.error.message || "Failed to reorder experience.");

@@ -13,9 +13,9 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
     : info.aboutBusinessMindsetId ||
       "Perangkat lunak yang baik bernilai ketika ia menghilangkan hambatan manual, menjaga integritas data, dan mempercepat layanan bisnis.";
 
-  const localizedEdu = education.map((edu) =>
-    isEn ? translateEducation(edu, "en") : edu
-  );
+  const localizedEdu = education
+    .filter((edu) => !edu.status || String(edu.status).toLowerCase() === "published")
+    .map((edu) => (isEn ? translateEducation(edu, "en") : edu));
 
   return (
     <Section id="about" bordered>
