@@ -24,7 +24,7 @@ export function HeroSection({ info = {} }) {
   return (
     <section
       id="top"
-      className="flex flex-1 items-center py-8 sm:py-16 md:block md:flex-none md:pt-24 md:pb-16 lg:pt-28 lg:pb-20"
+      className="flex flex-1 items-center py-8 sm:py-12 lg:py-16"
     >
       <Container>
         <div className="max-w-4xl">

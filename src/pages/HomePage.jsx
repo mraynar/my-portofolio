@@ -17,7 +17,7 @@ export function HomePage({
 }) {
   return (
     <>
-      <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-between md:block md:min-h-0">
+      <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-between">
         <HeroSection info={info} />
         <ExperienceLogoStrip experience={experience} info={info} />
       </div>

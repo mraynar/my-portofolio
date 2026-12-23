@@ -57,7 +57,7 @@ export function ExperienceLogoStrip({ experience = [], info = {} }) {
     : info.experienceStripTitleId || t("logos_label", "Pengalaman");
 
   return (
-    <div className="pb-6 sm:pb-12 md:pb-16">
+    <div className="pb-6 sm:pb-10 lg:pb-12">
       <Container>
         <div
           className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-6"
