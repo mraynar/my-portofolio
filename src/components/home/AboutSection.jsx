@@ -1,0 +1,114 @@
+import { Container, Section, MediaFrame } from "../ui/LayoutPrimitives";
+import { useLanguage } from "../../context/LanguageContext";
+import { translateEducation, translateInfo } from "../../lib/translations";
+
+export function AboutSection({ info: rawInfo = {}, education = [] }) {
+  const { language, t } = useLanguage();
+  const isEn = language === "en";
+  const info = isEn ? translateInfo(rawInfo, "en") : rawInfo;
+
+  const mindset = isEn
+    ? info.aboutBusinessMindset ||
+      "Good software earns its keep when it removes manual friction, keeps data trustworthy, and helps a business serve customers faster."
+    : info.aboutBusinessMindsetId ||
+      "Perangkat lunak yang baik bernilai ketika ia menghilangkan hambatan manual, menjaga integritas data, dan mempercepat layanan bisnis.";
+
+  const localizedEdu = education.map((edu) =>
+    isEn ? translateEducation(edu, "en") : edu
+  );
+
+  return (
+    <Section id="about" bordered>
+      <Container>
+        <div className="mb-12 max-w-2xl">
+          <h2 className="editorial-h2">{t("about_title", "About")}</h2>
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-5">
+            <MediaFrame
+              src={info.avatar}
+              alt={info.name || "Muhammad Raynar Hammam"}
+              ratioClass="aspect-[4/5]"
+              fallbackLabel={info.name || "Muhammad Raynar Hammam"}
+            />
+          </div>
+
+          <div className="space-y-8 md:col-span-7">
+            <div className="space-y-4">
+              {info.aboutP1 ? (
+                <p className="editorial-prose" style={{ color: "var(--ink)" }}>
+                  {info.aboutP1}
+                </p>
+              ) : null}
+              {info.aboutP2 ? (
+                <p className="editorial-prose">{info.aboutP2}</p>
+              ) : null}
+            </div>
+
+            <div
+              className="border-l pl-5"
+              style={{ borderColor: "var(--line)" }}
+            >
+              <div
+                className="mb-1.5 text-xs font-medium uppercase tracking-wider"
+                style={{ color: "var(--muted)" }}
+              >
+                {t("about_mindset_label", "Business mindset")}
+              </div>
+              <p className="editorial-prose" style={{ color: "var(--ink)" }}>
+                {mindset}
+              </p>
+            </div>
+
+            {localizedEdu.length > 0 ? (
+              <div
+                className="border-t pt-6"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <div
+                  className="mb-4 text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {t("about_education_label", "Education")}
+                </div>
+                <div
+                  className="divide-y border-t border-b"
+                  style={{ borderColor: "var(--line)" }}
+                >
+                  {localizedEdu.map((edu, idx) => (
+                    <div
+                      key={edu.id || idx}
+                      className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-center"
+                    >
+                      <div>
+                        <div
+                          className="text-sm font-medium"
+                          style={{ color: "var(--ink)" }}
+                        >
+                          {edu.degree}
+                        </div>
+                        <div className="text-sm" style={{ color: "var(--muted)" }}>
+                          {edu.school}
+                          {edu.score
+                            ? ` · ${edu.scoreLabel ? `${edu.scoreLabel} ` : ""}${edu.score}`
+                            : ""}
+                        </div>
+                      </div>
+                      <span
+                        className="text-sm tabular-nums"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {edu.period}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

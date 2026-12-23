@@ -12,6 +12,7 @@ export const MONTH_REPLACEMENTS = [
   [/\bnovember\b/gi, "November"],
   [/\bdesember\b/gi, "December"],
   [/\bsekarang\b/gi, "Present"],
+  [/\bbulan\b/gi, "Months"],
 ];
 
 // Ordered compound phrases (longest first) for heuristic fallback

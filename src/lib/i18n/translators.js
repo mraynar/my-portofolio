@@ -150,6 +150,7 @@ export function translateProject(project, lang = "en") {
   return {
     ...project,
     title: translateText(project.title, lang),
+    year: translateText(project.year, lang),
     problem: translateText(project.problem, lang),
     solution: translateText(project.solution, lang),
     impact: translateText(project.impact, lang),

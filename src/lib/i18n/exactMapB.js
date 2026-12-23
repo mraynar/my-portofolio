@@ -268,4 +268,11 @@ export const EXACT_MAP_B = {
   "Oktober 2026": "October 2026",
   "November 2026": "November 2026",
   "Desember 2026": "December 2026",
+  "Mahasiswa Sistem Informasi & Pengembang Perangkat Lunak": "Web & Mobile Developer",
+  "Mengembangkan aplikasi web dan mobile berbasis sistem informasi yang terukur, fungsional, dan berorientasi pada efisiensi operasional.": "Building dependable web and mobile applications focused on measurable operational outcomes.",
+  "Saya adalah mahasiswa Sistem Informasi di UPN \"Veteran\" Jawa Timur dengan fokus rekayasa perangkat lunak web full-stack, solusi mobile lintas platform, dan pemodelan basis data relasional.": "I study Information Systems at UPN \"Veteran\" East Java, focusing on full-stack web engineering, cross-platform mobile apps, and relational database modeling.",
+  "Perjalanan teknis saya berakar dari pendidikan kejuruan di SMK Negeri 2 Surabaya (Jurusan Rekayasa Perangkat Lunak). Di sana saya membangun fondasi pemrograman terstruktur, algoritma, serta arsitektur aplikasi berbasis web modern.": "My technical path began in vocational software engineering at SMKN 2 Surabaya, where I built a foundation in structured programming, algorithms, and modern web architecture.",
+  "Dalam setiap proyek, saya mengutamakan fungsionalitas dan efisiensi operasional: memetakan alur proses bisnis riil ke dalam antarmuka yang intuitif dan sistem backend yang tangguh.": "Across every project, I prioritize clarity and operational reliability: mapping real business workflows into clear interfaces and dependable backends.",
+  "Fokus pada rekayasa perangkat lunak, arsitektur basis data, dan analisis sistem bisnis.": "Focus on software engineering, database architecture, and business systems analysis.",
+  "Mempelajari dasar algoritma pemrograman, web development full-stack, dan basis data relasional.": "Studied programming algorithms, full-stack web engineering, and relational databases.",
 };
