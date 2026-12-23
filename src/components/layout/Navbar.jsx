@@ -9,11 +9,40 @@ export function Navbar({ dark, toggleDark, info = {} }) {
   const { pathname, hash } = useLocation();
   const routeKey = `${pathname}${hash}`;
   const [openRouteKey, setOpenRouteKey] = useState(null);
+  const [activeSection, setActiveSection] = useState("");
+  const [scrollProgress, setScrollProgress] = useState(0);
   const mobileOpen = openRouteKey === routeKey;
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const isEn = language === "en";
   const brandName = info.shortName || "Muhammad Raynar";
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") return undefined;
+    const ids = ["about", "work", "experience", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target?.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
@@ -77,7 +106,9 @@ export function Navbar({ dark, toggleDark, info = {} }) {
             const active =
               (pathname === "/projects" && link.id === "work") ||
               (pathname === "/experience" && link.id === "experience") ||
-              (pathname === "/" && hash === `#${link.id}`);
+              (pathname === "/" &&
+                (activeSection === link.id ||
+                  (!activeSection && hash === `#${link.id}`)));
             return (
               <a
                 key={link.id}
@@ -195,6 +226,14 @@ export function Navbar({ dark, toggleDark, info = {} }) {
           </div>
         </div>
       ) : null}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] origin-left opacity-40"
+        style={{
+          backgroundColor: "var(--ink)",
+          transform: `scaleX(${scrollProgress})`,
+        }}
+      />
     </header>
   );
 }

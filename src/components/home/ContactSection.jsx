@@ -5,13 +5,12 @@ import { Icon } from "../icons/Icon";
 import { useLanguage } from "../../context/LanguageContext";
 import { submitContactMessage } from "../../lib/supabase";
 
-export function ContactSection() {
+export function ContactSection({ topic = "", onTopicChange }) {
   const { language, t } = useLanguage();
   const isEn = language === "en";
   const [form, setForm] = useState({
     name: "",
     email: "",
-    subject: "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -32,8 +31,9 @@ export function ContactSection() {
     setSubmitting(true);
     setFeedback(null);
     try {
-      await submitContactMessage(form);
-      setForm({ name: "", email: "", subject: "", message: "" });
+      await submitContactMessage({ ...form, subject: topic });
+      setForm({ name: "", email: "", message: "" });
+      onTopicChange?.("");
       setFeedback({
         type: "success",
         text: isEn
@@ -170,8 +170,8 @@ export function ContactSection() {
                 <input
                   id="contact-subject"
                   type="text"
-                  value={form.subject}
-                  onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                  value={topic}
+                  onChange={(e) => onTopicChange?.(e.target.value)}
                   placeholder={t(
                     "contact_subject_placeholder",
                     "Web app, mobile app, or integration inquiry"

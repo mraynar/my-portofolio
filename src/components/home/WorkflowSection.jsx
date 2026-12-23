@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { WORKFLOW_STEPS } from "../../data";
 import { Container, Section } from "../ui/LayoutPrimitives";
 import { useLanguage } from "../../context/LanguageContext";
 
 export function WorkflowSection({ info = {} }) {
   const { language, t } = useLanguage();
+  const [activeIdx, setActiveIdx] = useState(0);
   const isEn = language === "en";
   const steps =
     Array.isArray(info.workflowSteps) && info.workflowSteps.length > 0
@@ -24,7 +26,7 @@ export function WorkflowSection({ info = {} }) {
         </div>
 
         <ol
-          className="grid grid-cols-1 divide-y border-t border-b sm:grid-cols-2 sm:gap-8 sm:divide-y-0 sm:border-b-0 sm:pt-8 lg:grid-cols-4"
+          className="grid grid-cols-1 divide-y border-t border-b sm:grid-cols-2 sm:gap-6 sm:divide-y-0 sm:border-t-0 sm:border-b-0 lg:grid-cols-4"
           style={{ borderColor: "var(--line)" }}
         >
           {steps.map((item, idx) => {
@@ -33,16 +35,22 @@ export function WorkflowSection({ info = {} }) {
             const desc = isEn
               ? item.description
               : item.descriptionId || item.description;
+            const active = activeIdx === idx;
 
             return (
               <li
                 key={item.key || num}
-                className="grid grid-cols-[36px_1fr] gap-x-4 py-5 sm:block sm:space-y-3 sm:py-0"
-                style={{ borderColor: "var(--line)" }}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+                className="grid cursor-pointer grid-cols-[36px_1fr] gap-x-4 rounded-md px-3 py-5 transition-colors duration-150 sm:block sm:space-y-3 sm:border-t sm:p-4"
+                style={{
+                  borderColor: active ? "var(--ink)" : "var(--line)",
+                  backgroundColor: active ? "var(--surface-alt)" : "transparent",
+                }}
               >
                 <div
-                  className="pt-1 text-xs font-medium tabular-nums sm:pt-0"
-                  style={{ color: "var(--muted)" }}
+                  className="pt-1 text-xs font-medium tabular-nums transition-colors duration-150 sm:pt-0"
+                  style={{ color: active ? "var(--ink)" : "var(--muted)" }}
                 >
                   {num}
                 </div>

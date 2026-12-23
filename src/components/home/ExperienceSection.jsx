@@ -86,7 +86,7 @@ export function ExperienceSection({ experience = [] }) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setExpandedId(isOpen ? null : rowId)}
-                  className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]/50"
+                  className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 rounded-md px-3 -mx-3 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]"
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
                     <OrgBadge exp={exp} />
@@ -122,33 +122,39 @@ export function ExperienceSection({ experience = [] }) {
                     <Icon
                       name="chevron-down"
                       size={16}
-                      className={`transition-transform duration-150 ${
+                      className={`transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </div>
                 </button>
 
-                {isOpen ? (
-                  <div
-                    className="border-t px-0 pb-5 pt-4 sm:pl-[50px]"
-                    style={{ borderColor: "var(--line)" }}
-                  >
-                    {exp.summary ? (
-                      <p className="editorial-prose text-sm">{exp.summary}</p>
-                    ) : null}
-                    {Array.isArray(exp.bullets) && exp.bullets.length > 0 ? (
-                      <ul
-                        className="mt-2 space-y-2 text-[15px] leading-relaxed"
-                        style={{ color: "var(--muted)" }}
-                      >
-                        {exp.bullets.map((b, bIdx) => (
-                          <li key={bIdx}>- {b}</li>
-                        ))}
-                      </ul>
-                    ) : null}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div
+                      className="border-t px-0 pb-5 pt-4 sm:pl-[50px]"
+                      style={{ borderColor: "var(--line)" }}
+                    >
+                      {exp.summary ? (
+                        <p className="editorial-prose text-sm">{exp.summary}</p>
+                      ) : null}
+                      {Array.isArray(exp.bullets) && exp.bullets.length > 0 ? (
+                        <ul
+                          className="mt-2 space-y-2 text-[15px] leading-relaxed"
+                          style={{ color: "var(--muted)" }}
+                        >
+                          {exp.bullets.map((b, bIdx) => (
+                            <li key={bIdx}>- {b}</li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </div>
             );
           })}

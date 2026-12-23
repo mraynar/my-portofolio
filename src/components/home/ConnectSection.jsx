@@ -6,10 +6,21 @@ import { useLanguage } from "../../context/LanguageContext";
 export function ConnectSection({ info = {} }) {
   const { language, t } = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
+  const [copied, setCopied] = useState(false);
   const isEn = language === "en";
   const emailAddress = info.email || "raynarham23@gmail.com";
   const fullName = info.name || "Muhammad Raynar Hammam";
   const showAvatar = Boolean(info.avatar && String(info.avatar).trim()) && !imgFailed;
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard fallback failures
+    }
+  };
 
   const socialItems = [
     {
@@ -158,6 +169,19 @@ export function ConnectSection({ info = {} }) {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors duration-150 hover:border-[var(--ink)]"
+              style={{
+                borderColor: copied ? "var(--ink)" : "var(--line)",
+                backgroundColor: copied ? "var(--surface-alt)" : "var(--canvas)",
+                color: "var(--ink)",
+              }}
+            >
+              <Icon name={copied ? "check" : "copy"} size={14} />
+              <span>{copied ? (isEn ? "Email copied" : "Email disalin") : emailAddress}</span>
+            </button>
           </div>
         </div>
       </Container>

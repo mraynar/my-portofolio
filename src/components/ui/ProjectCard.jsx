@@ -25,6 +25,8 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
           src={project.image}
           alt={project.title}
           fallbackLabel={project.title}
+          className="transition-colors duration-200 group-hover:border-[var(--ink)]"
+          imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.02]"
         />
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
@@ -45,7 +47,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
             </p>
           </div>
           <span
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             style={{ color: "var(--muted)" }}
             aria-hidden="true"
           >

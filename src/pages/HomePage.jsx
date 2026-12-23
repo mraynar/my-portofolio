@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HeroSection } from "../components/home/HeroSection";
 import { ExperienceLogoStrip } from "../components/home/ExperienceLogoStrip";
 import { SelectedWorkSection } from "../components/home/SelectedWorkSection";
@@ -16,6 +17,19 @@ export function HomePage({
   education,
   onOpenCaseStudy,
 }) {
+  const [selectedTopic, setSelectedTopic] = useState("");
+
+  const handleInquireService = (serviceTitle) => {
+    setSelectedTopic(serviceTitle);
+    const target = document.getElementById("contact");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => {
+        document.getElementById("contact-message")?.focus();
+      }, 350);
+    }
+  };
+
   return (
     <>
       <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-between">
@@ -27,10 +41,13 @@ export function HomePage({
         projects={projects}
         onOpenCaseStudy={onOpenCaseStudy}
       />
-      <ServicesSection services={services} />
+      <ServicesSection
+        services={services}
+        onInquireService={handleInquireService}
+      />
       <WorkflowSection info={info} />
       <ExperienceSection experience={experience} />
-      <ContactSection info={info} />
+      <ContactSection topic={selectedTopic} onTopicChange={setSelectedTopic} />
       <ConnectSection info={info} />
     </>
   );
