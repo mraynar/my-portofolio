@@ -7,6 +7,7 @@ export const DICT_ID = {
   nav_projects: "Karya",
   nav_experience: "Pengalaman",
   nav_contact: "Kontak",
+  nav_connect: "Terhubung",
   nav_start_project: "Mulai proyek",
   download_cv: "Unduh CV",
   language_label: "Bahasa",

@@ -7,6 +7,7 @@ export const DICT_EN = {
   nav_projects: "Work",
   nav_experience: "Experience",
   nav_contact: "Contact",
+  nav_connect: "Connect",
   nav_start_project: "Start a project",
   download_cv: "Download CV",
   language_label: "Language",

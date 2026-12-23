@@ -29,7 +29,7 @@ export function Navbar({ dark, toggleDark, info = {} }) {
 
   useEffect(() => {
     if (pathname !== "/") return undefined;
-    const ids = ["about", "work", "experience", "contact"];
+    const ids = ["about", "work", "experience", "contact", "connect"];
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
@@ -91,7 +91,7 @@ export function Navbar({ dark, toggleDark, info = {} }) {
         <Link
           to="/"
           onClick={handleBrandClick}
-          className="inline-flex min-h-[44px] items-center text-[15px] font-medium tracking-tight"
+          className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-[15px] font-medium tracking-tight"
           style={{ color: "var(--ink)" }}
         >
           {brandName}
@@ -99,7 +99,7 @@ export function Navbar({ dark, toggleDark, info = {} }) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-2 md:flex lg:gap-5"
         >
           {NAV_LINKS.map((link) => {
             const label = isEn ? link.label : link.labelId;
@@ -154,9 +154,17 @@ export function Navbar({ dark, toggleDark, info = {} }) {
           </button>
 
           <a
+            href="/#connect"
+            onClick={(e) => handleAnchor(e, "/#connect")}
+            className="editorial-btn-secondary shrink-0 whitespace-nowrap !px-3.5 text-sm lg:!px-4"
+          >
+            {t("nav_connect", "Connect")}
+          </a>
+
+          <a
             href="/#contact"
             onClick={(e) => handleAnchor(e, "/#contact")}
-            className="editorial-btn-primary ml-1"
+            className="editorial-btn-primary shrink-0 whitespace-nowrap !px-3.5 text-sm lg:!px-5"
           >
             {t("nav_start_project", "Start a project")}
           </a>
@@ -216,13 +224,22 @@ export function Navbar({ dark, toggleDark, info = {} }) {
                 {isEn ? link.label : link.labelId}
               </a>
             ))}
-            <a
-              href="/#contact"
-              onClick={(e) => handleAnchor(e, "/#contact")}
-              className="editorial-btn-primary mt-3 w-full"
-            >
-              {t("nav_start_project", "Start a project")}
-            </a>
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
+              <a
+                href="/#connect"
+                onClick={(e) => handleAnchor(e, "/#connect")}
+                className="editorial-btn-secondary w-full"
+              >
+                {t("nav_connect", "Connect")}
+              </a>
+              <a
+                href="/#contact"
+                onClick={(e) => handleAnchor(e, "/#contact")}
+                className="editorial-btn-primary w-full"
+              >
+                {t("nav_start_project", "Start a project")}
+              </a>
+            </div>
           </div>
         </div>
       ) : null}
