@@ -47,11 +47,14 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
             </div>
 
             <div
-              className="border-l pl-5"
-              style={{ borderColor: "var(--line)" }}
+              className="rounded-md border p-5 sm:p-6"
+              style={{
+                borderColor: "var(--line)",
+                backgroundColor: "var(--surface-alt)",
+              }}
             >
               <div
-                className="mb-1.5 text-xs font-medium uppercase tracking-wider"
+                className="mb-2 text-xs font-medium uppercase tracking-wider"
                 style={{ color: "var(--muted)" }}
               >
                 {t("about_mindset_label", "Business mindset")}
@@ -62,24 +65,22 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
             </div>
 
             {localizedEdu.length > 0 ? (
-              <div
-                className="border-t pt-6"
-                style={{ borderColor: "var(--line)" }}
-              >
+              <div className="space-y-3">
                 <div
-                  className="mb-4 text-xs font-medium uppercase tracking-wider"
+                  className="text-xs font-medium uppercase tracking-wider"
                   style={{ color: "var(--muted)" }}
                 >
                   {t("about_education_label", "Education")}
                 </div>
-                <div
-                  className="divide-y border-t border-b"
-                  style={{ borderColor: "var(--line)" }}
-                >
+                <div className="grid grid-cols-1 gap-3">
                   {localizedEdu.map((edu, idx) => (
                     <div
                       key={edu.id || idx}
-                      className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-2 rounded-md border p-4 transition-colors duration-150 hover:border-[var(--ink)] sm:flex-row sm:items-center sm:p-5"
+                      style={{
+                        borderColor: "var(--line)",
+                        backgroundColor: "var(--surface)",
+                      }}
                     >
                       <div>
                         <div

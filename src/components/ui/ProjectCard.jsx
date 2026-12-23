@@ -13,46 +13,89 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
       : project.projectType === "Internship"
         ? t("type_internship", "Internship")
         : t("type_personal", "Personal");
+  const summary = project.impact || project.problem || "";
 
   return (
-    <article className="group flex flex-col">
+    <article
+      className="group flex flex-col overflow-hidden rounded-md border transition-colors duration-200 hover:border-[var(--ink)]"
+      style={{
+        backgroundColor: "var(--surface)",
+        borderColor: "var(--line)",
+      }}
+    >
       <button
         type="button"
         onClick={() => onOpenCaseStudy?.(rawProject)}
-        className="w-full cursor-pointer text-left"
+        className="flex h-full w-full cursor-pointer flex-col text-left"
       >
         <MediaFrame
           src={project.image}
           alt={project.title}
           fallbackLabel={project.title}
-          className="transition-colors duration-200 group-hover:border-[var(--ink)]"
+          bare
           imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.02]"
         />
-        <div className="mt-4 flex items-start justify-between gap-4">
+        <div
+          className="flex flex-1 flex-col justify-between gap-4 border-t p-5 sm:p-6"
+          style={{ borderColor: "var(--line)" }}
+        >
           <div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider"
+                  style={{
+                    borderColor: "var(--line)",
+                    backgroundColor: "var(--surface-alt)",
+                    color: "var(--ink)",
+                  }}
+                >
+                  {typeLabel}
+                </span>
+                {project.year || project.caseStudy?.duration ? (
+                  <span
+                    className="font-mono text-xs tabular-nums"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    {project.year || project.caseStudy?.duration}
+                  </span>
+                ) : null}
+              </div>
+
+              <span
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                style={{ color: "var(--muted)" }}
+                aria-hidden="true"
+              >
+                <Icon name="arrow-up-right" size={16} />
+              </span>
+            </div>
+
             <h3
-              className="text-lg font-medium tracking-tight group-hover:underline"
+              className="mt-2 text-lg font-medium tracking-tight group-hover:underline"
               style={{ color: "var(--ink)" }}
             >
               {project.title}
             </h3>
-            <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-              {[
-                typeLabel,
-                project.year || project.caseStudy?.duration,
-                project.caseStudy?.role,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+
+            {summary ? (
+              <p
+                className="mt-2 line-clamp-2 text-sm leading-relaxed"
+                style={{ color: "var(--muted)" }}
+              >
+                {summary}
+              </p>
+            ) : null}
           </div>
-          <span
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            style={{ color: "var(--muted)" }}
-            aria-hidden="true"
-          >
-            <Icon name="arrow-up-right" size={16} />
-          </span>
+
+          {project.caseStudy?.role ? (
+            <div
+              className="border-t pt-3 text-xs"
+              style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+            >
+              {project.caseStudy.role}
+            </div>
+          ) : null}
         </div>
       </button>
     </article>

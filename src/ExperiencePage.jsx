@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Container, Icon, ImageLightboxModal } from "./components";
+import { CredentialsGrid } from "./components/experience/CredentialsGrid";
 import {
   EXPERIENCE,
   EDUCATION,
@@ -101,7 +102,6 @@ export default function ExperiencePage({
   certifications = [],
 }) {
   const { t, language } = useLanguage();
-  const isEn = language === "en";
   const [lightbox, setLightbox] = useState(null);
 
   const isPublished = (item) =>
@@ -184,93 +184,11 @@ export default function ExperiencePage({
           onPreviewPhoto={setLightbox}
         />
 
-        {localizedEdu.length > 0 ? (
-          <section className="pt-14 sm:pt-16">
-            <h2 className="editorial-h2 mb-6">{t("exp_edu_title", "Education")}</h2>
-            <div
-              className="divide-y border-t border-b"
-              style={{ borderColor: "var(--line)" }}
-            >
-              {localizedEdu.map((edu, idx) => (
-                <div
-                  key={edu.id || idx}
-                  className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <div className="text-base font-medium" style={{ color: "var(--ink)" }}>
-                      {edu.degree}
-                    </div>
-                    <div className="text-sm" style={{ color: "var(--muted)" }}>
-                      {edu.school}
-                      {edu.score
-                        ? ` · ${edu.scoreLabel ? `${edu.scoreLabel} ` : ""}${edu.score}`
-                        : ""}
-                    </div>
-                    {edu.focus ? (
-                      <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-                        {edu.focus}
-                      </p>
-                    ) : null}
-                  </div>
-                  <span className="shrink-0 text-sm tabular-nums" style={{ color: "var(--muted)" }}>
-                    {edu.period}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {localizedCerts.length > 0 ? (
-          <section className="pt-14 sm:pt-16">
-            <h2 className="editorial-h2 mb-6">
-              {t("edu_tab_certs", "Certifications")}
-            </h2>
-            <div
-              className="divide-y border-t border-b"
-              style={{ borderColor: "var(--line)" }}
-            >
-              {localizedCerts.map((cert, idx) => (
-                <div
-                  key={cert.id || cert.credentialId || idx}
-                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
-                >
-                  <div className="min-w-0">
-                    <div className="text-base font-medium" style={{ color: "var(--ink)" }}>
-                      {cert.title}
-                    </div>
-                    <div className="text-sm" style={{ color: "var(--muted)" }}>
-                      {[cert.issuer, cert.provider, cert.date].filter(Boolean).join(" · ")}
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    {cert.image ? (
-                      <button
-                        type="button"
-                        onClick={() => setLightbox({ src: cert.image, alt: cert.title })}
-                        className="editorial-btn-secondary text-xs"
-                      >
-                        <Icon name="eye" size={14} />
-                        <span>{isEn ? "Preview" : "Pratinjau"}</span>
-                      </button>
-                    ) : null}
-                    {cert.credentialUrl && cert.credentialUrl !== "#" ? (
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="editorial-btn-secondary text-xs"
-                      >
-                        <span>{t("edu_view_credential", "Verify credential")}</span>
-                        <Icon name="external-link" size={14} />
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+        <CredentialsGrid
+          education={localizedEdu}
+          certifications={localizedCerts}
+          onPreviewCert={setLightbox}
+        />
       </Container>
 
       {lightbox ? (

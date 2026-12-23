@@ -93,6 +93,7 @@ export function MediaFrame({
   alt = "",
   ratioClass = "aspect-[16/10]",
   fallbackLabel = "",
+  bare = false,
   className = "",
   imgClassName = "",
 }) {
@@ -101,10 +102,10 @@ export function MediaFrame({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-md border ${ratioClass} ${className}`}
+      className={`relative w-full overflow-hidden ${bare ? "" : "rounded-md border"} ${ratioClass} ${className}`}
       style={{
         backgroundColor: "var(--surface-alt)",
-        borderColor: "var(--line)",
+        borderColor: bare ? undefined : "var(--line)",
       }}
     >
       {showImage ? (
