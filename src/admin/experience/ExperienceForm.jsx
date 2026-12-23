@@ -135,24 +135,49 @@ export function ExperienceForm({ initialItem, onSave, onCancel }) {
           </AdminField>
         </div>
 
-        <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium">
-          <input
-            type="checkbox"
-            checked={Boolean(form.active)}
-            onChange={(e) => updateField("active", e.target.checked)}
-            className="h-5 w-5 accent-[var(--ink)]"
-          />
-          <span>Current active position</span>
-        </label>
+        <div className="flex flex-wrap gap-6">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={Boolean(form.active)}
+              onChange={(e) => updateField("active", e.target.checked)}
+              className="h-5 w-5 accent-[var(--ink)]"
+            />
+            <span>Current active position</span>
+          </label>
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={form.featuredStrip !== false}
+              onChange={(e) => updateField("featuredStrip", e.target.checked)}
+              className="h-5 w-5 accent-[var(--ink)]"
+            />
+            <span>Highlight in Home logo strip</span>
+          </label>
+        </div>
 
-        <AdminField label="Concise Summary (1 sentence)">
-          <input
-            type="text"
-            value={form.summary || ""}
-            onChange={(e) => updateField("summary", e.target.value)}
-            className="editorial-input"
-          />
-        </AdminField>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <AdminField
+            label="Short Strip Display Label (optional)"
+            hint="Shown in the Home strip instead of full organization name."
+          >
+            <input
+              type="text"
+              value={form.stripLabel || ""}
+              onChange={(e) => updateField("stripLabel", e.target.value)}
+              placeholder="e.g. ParagonCorp"
+              className="editorial-input"
+            />
+          </AdminField>
+          <AdminField label="Concise Summary (1 sentence)">
+            <input
+              type="text"
+              value={form.summary || ""}
+              onChange={(e) => updateField("summary", e.target.value)}
+              className="editorial-input"
+            />
+          </AdminField>
+        </div>
 
         <AdminField label="Key Contributions (one bullet per line)">
           <textarea

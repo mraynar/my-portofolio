@@ -18,7 +18,7 @@ export function HomePage({
   return (
     <>
       <HeroSection info={info} />
-      <ExperienceLogoStrip experience={experience} />
+      <ExperienceLogoStrip experience={experience} info={info} />
       <SelectedWorkSection
         projects={projects}
         onOpenCaseStudy={onOpenCaseStudy}

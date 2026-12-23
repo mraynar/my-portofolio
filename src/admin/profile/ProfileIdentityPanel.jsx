@@ -70,6 +70,27 @@ export function ProfileIdentityPanel({
         />
       </AdminField>
 
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label="Home Highlight Strip Label (EN)">
+          <input
+            type="text"
+            value={form.experienceStripTitle || ""}
+            onChange={(e) => updateField("experienceStripTitle", e.target.value)}
+            placeholder="Experience"
+            className="editorial-input"
+          />
+        </AdminField>
+        <AdminField label="Home Highlight Strip Label (ID)">
+          <input
+            type="text"
+            value={form.experienceStripTitleId || ""}
+            onChange={(e) => updateField("experienceStripTitleId", e.target.value)}
+            placeholder="Pengalaman"
+            className="editorial-input"
+          />
+        </AdminField>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
         <div className="sm:col-span-4">
           <MediaFrame

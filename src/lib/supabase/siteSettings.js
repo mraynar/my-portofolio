@@ -45,6 +45,10 @@ function mapSettingsRow(data, cached = {}) {
     workflowSteps: Array.isArray(data.workflow_steps)
       ? data.workflow_steps
       : cached.workflowSteps || WORKFLOW_STEPS,
+    experienceStripTitle:
+      data.experience_strip_title ?? cached.experienceStripTitle ?? "",
+    experienceStripTitleId:
+      data.experience_strip_title_id ?? cached.experienceStripTitleId ?? "",
     principleTitle: data.principle_title || PERSONAL_INFO.principleTitle,
     principleQuote: data.principle_quote || PERSONAL_INFO.principleQuote,
     customProjectCount: data.custom_project_count || "",
@@ -131,6 +135,10 @@ export async function saveSiteSettings(id, fields) {
       about_business_mindset_id:
         fields.aboutBusinessMindsetId ?? updated.aboutBusinessMindsetId ?? null,
       workflow_steps: fields.workflowSteps ?? updated.workflowSteps ?? null,
+      experience_strip_title:
+        fields.experienceStripTitle ?? updated.experienceStripTitle ?? null,
+      experience_strip_title_id:
+        fields.experienceStripTitleId ?? updated.experienceStripTitleId ?? null,
       principle_title: fields.principleTitle ?? updated.principleTitle ?? "",
       principle_quote: fields.principleQuote ?? updated.principleQuote ?? "",
       custom_project_count:
@@ -153,6 +161,8 @@ export async function saveSiteSettings(id, fields) {
         "about_business_mindset",
         "about_business_mindset_id",
         "workflow_steps",
+        "experience_strip_title",
+        "experience_strip_title_id",
       ].forEach((col) => delete fallback[col]);
       const retry = targetId
         ? await supabase

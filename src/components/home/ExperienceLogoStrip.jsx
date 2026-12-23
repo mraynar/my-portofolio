@@ -4,14 +4,15 @@ import { useLanguage } from "../../context/LanguageContext";
 
 function LogoItem({ exp }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const displayName = exp.stripLabel || exp.org;
   const showLogo = Boolean(exp.logoUrl && String(exp.logoUrl).trim()) && !imgFailed;
 
   if (showLogo) {
     return (
-      <div className="flex h-10 items-center" title={exp.org}>
+      <div className="flex h-10 items-center" title={displayName}>
         <img
           src={exp.logoUrl}
-          alt={exp.org}
+          alt={displayName}
           loading="lazy"
           onError={() => setImgFailed(true)}
           className="mono-logo-mark mono-logo-invert h-7 w-auto max-w-[140px] object-contain"
@@ -25,18 +26,21 @@ function LogoItem({ exp }) {
       className="text-sm font-medium tracking-tight"
       style={{ color: "var(--muted)" }}
     >
-      {exp.org}
+      {displayName}
     </span>
   );
 }
 
-export function ExperienceLogoStrip({ experience = [] }) {
-  const { t } = useLanguage();
+export function ExperienceLogoStrip({ experience = [], info = {} }) {
+  const { language, t } = useLanguage();
+  const isEn = language === "en";
   const seen = new Set();
   const uniqueOrgs = [];
 
   for (const item of experience) {
-    const key = String(item?.org || "").trim().toLowerCase();
+    if (item?.featuredStrip === false) continue;
+    const label = String(item?.stripLabel || item?.org || "").trim();
+    const key = label.toLowerCase();
     if (!key || seen.has(key)) continue;
     seen.add(key);
     uniqueOrgs.push(item);
@@ -44,6 +48,10 @@ export function ExperienceLogoStrip({ experience = [] }) {
   }
 
   if (uniqueOrgs.length === 0) return null;
+
+  const stripLabel = isEn
+    ? info.experienceStripTitle || t("logos_label", "Experience")
+    : info.experienceStripTitleId || t("logos_label", "Pengalaman");
 
   return (
     <div className="pb-12 sm:pb-16">
@@ -53,7 +61,7 @@ export function ExperienceLogoStrip({ experience = [] }) {
           style={{ borderColor: "var(--line)" }}
         >
           <span className="shrink-0 text-sm" style={{ color: "var(--muted)" }}>
-            {t("logos_label", "Experience")}
+            {stripLabel}
           </span>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 sm:justify-end">
             {uniqueOrgs.map((exp) => (

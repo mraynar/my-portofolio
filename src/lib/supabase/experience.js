@@ -19,6 +19,13 @@ export function normalizeExperienceItem(item) {
     active: activeVal,
     current: activeVal,
     logoUrl: item.logoUrl || item.logo_url || "",
+    stripLabel: item.stripLabel || item.strip_label || "",
+    featuredStrip:
+      item.featuredStrip !== undefined
+        ? Boolean(item.featuredStrip)
+        : item.featured_strip !== undefined
+          ? Boolean(item.featured_strip)
+          : true,
     summary: item.summary || "",
     bullets: Array.isArray(item.bullets) ? item.bullets : [],
     tags: Array.isArray(item.tags) ? item.tags : [],
@@ -36,6 +43,8 @@ function toDbPayload(item, id) {
     org: item.org,
     org_url: item.org_url || null,
     logo_url: item.logoUrl || item.logo_url || null,
+    strip_label: item.stripLabel || item.strip_label || null,
+    featured_strip: item.featuredStrip !== undefined ? Boolean(item.featuredStrip) : true,
     summary: item.summary || null,
     period: item.period,
     type: item.type,
@@ -110,7 +119,7 @@ export async function upsertExperience(item) {
     let res = await supabase.from("experience").upsert(dbPayload).select().maybeSingle();
     if (res.error && (res.error.code === "42703" || res.error.message?.includes("column"))) {
       const fallback = { ...dbPayload };
-      ["category", "org_url", "logo_url", "summary"].forEach((col) => delete fallback[col]);
+      ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label"].forEach((col) => delete fallback[col]);
       res = await supabase.from("experience").upsert(fallback).select().maybeSingle();
     }
     if (res.error) throw new Error(res.error.message || "Failed to save experience.");
@@ -184,7 +193,7 @@ export async function reorderExperience(orderedList = []) {
       let res = await supabase.from("experience").upsert(dbPayload).select("id").maybeSingle();
       if (res.error && (res.error.code === "42703" || res.error.message?.includes("column"))) {
         const fallback = { ...dbPayload };
-        ["category", "org_url", "logo_url", "summary"].forEach((col) => delete fallback[col]);
+        ["category", "org_url", "logo_url", "summary", "featured_strip", "strip_label"].forEach((col) => delete fallback[col]);
         res = await supabase.from("experience").upsert(fallback).select("id").maybeSingle();
       }
       if (res.error) throw new Error(res.error.message || "Failed to reorder experience.");
