@@ -1,18 +1,18 @@
-import { useState, useEffect, useRef } from "react";
-import { Card, Chip, Icon, FloatingAlert } from "../components";
+import { useState, useRef } from "react";
+import { Icon, FloatingAlert } from "../components";
 import {
-  isSupabaseConfigured,
-  getPreCloudBackupInfo,
+  AdminPageHeader,
+  AdminStatusBanner,
+  AdminEmptyState,
+} from "./ui/AdminPrimitives";
+import {
   exportCmsSnapshot,
   importCmsSnapshot,
-  syncLocalDataToSupabase,
 } from "../lib/supabase";
 
-// Overview metrics, cloud sync controls, and quick actions tab
 export default function AdminOverview({
   projectsCount = 0,
-  realProjectsCount = 0,
-  isCustomProjectsCount = false,
+  servicesCount = 0,
   experienceCount = 0,
   skillsCount = 0,
   educationCount = 0,
@@ -21,51 +21,25 @@ export default function AdminOverview({
   onNavigateTab,
   onRefresh,
 }) {
-  const [syncing, setSyncing] = useState(false);
-  const [progressMsg, setProgressMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
   const [feedback, setFeedback] = useState(null);
-  const [preBackupInfo, setPreBackupInfo] = useState(null);
   const importInputRef = useRef(null);
 
-  useEffect(() => {
-    let active = true;
-    getPreCloudBackupInfo()
-      .then((info) => {
-        if (active) setPreBackupInfo(info);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+  const metrics = [
+    { label: "Work / Projects", value: projectsCount, tab: "projects" },
+    { label: "Services", value: servicesCount, tab: "services" },
+    { label: "Experience", value: experienceCount, tab: "experience" },
+    { label: "Skills", value: skillsCount, tab: "skills" },
+    {
+      label: "Education & Certs",
+      value: educationCount + certificationsCount,
+      tab: "education",
+    },
+    { label: "Messages", value: messages.length, tab: "messages" },
+  ];
 
-  const handleSyncToSupabase = async () => {
-    if (syncing) return;
-    setSyncing(true);
-    setFeedback(null);
-    setProgressMsg("Mempersiapkan sinkronisasi data lokal ke Supabase...");
-    try {
-      const result = await syncLocalDataToSupabase((stepText) => {
-        setProgressMsg(stepText);
-      });
-      setPreBackupInfo(null);
-      if (onRefresh) await onRefresh();
-      setFeedback({
-        type: "success",
-        text: `Sinkronisasi berhasil: ${result.projects} proyek, ${result.experience} pengalaman, ${result.certifications} sertifikasi, ${result.uploadedImages} gambar terunggah ke Supabase dan live di mraynar.my.id.`,
-      });
-    } catch (err) {
-      setFeedback({
-        type: "error",
-        text: err?.message || "Gagal menyinkronkan data ke Supabase.",
-      });
-    } finally {
-      setSyncing(false);
-      setProgressMsg("");
-    }
-  };
-
-  const handleExportBackup = async () => {
+  const handleExport = async () => {
     setFeedback(null);
     try {
       const snapshot = await exportCmsSnapshot();
@@ -74,399 +48,170 @@ export default function AdminOverview({
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `mraynar-cms-backup-${dateStr}.json`;
+      a.download = `mraynar-cms-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setFeedback({
-        type: "success",
-        text: "File backup JSON berhasil diunduh (berisi profil, proyek, pengalaman, keahlian, pendidikan, dan sertifikasi).",
-      });
+      setFeedback({ type: "success", text: "JSON backup exported cleanly." });
     } catch (err) {
       setFeedback({
         type: "error",
-        text: err?.message || "Gagal mengekspor backup data.",
+        text: err?.message || "Failed to export backup.",
       });
     }
   };
 
-  const handleImportBackup = async (e) => {
+  const handleImport = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
-    setSyncing(true);
+    setBusy(true);
     setFeedback(null);
-    setProgressMsg("Membaca file backup JSON...");
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      const result = await importCmsSnapshot(parsed, (stepText) => {
-        setProgressMsg(stepText);
-      });
-      setPreBackupInfo(null);
-      if (onRefresh) await onRefresh();
+      const res = await importCmsSnapshot(parsed, setProgress);
+      await onRefresh?.();
       setFeedback({
         type: "success",
-        text: isSupabaseConfigured
-          ? `Backup berhasil diimpor & disinkronkan ke Supabase: ${result.projects} proyek, ${result.experience} pengalaman, ${result.certifications} sertifikasi.`
-          : `Backup berhasil diimpor ke browser lokal: ${result.projects} proyek, ${result.experience} pengalaman, ${result.certifications} sertifikasi.`,
+        text: `Imported ${res.projects} projects and ${res.experience} experiences.`,
       });
     } catch (err) {
       setFeedback({
         type: "error",
-        text: err?.message || "Gagal mengimpor file backup JSON.",
+        text: err?.message || "Invalid JSON backup file.",
       });
     } finally {
-      setSyncing(false);
-      setProgressMsg("");
+      setBusy(false);
+      setProgress("");
     }
   };
 
   return (
-    <div className="space-y-8">
+    <div>
+      <AdminPageHeader
+        title="Overview"
+        subtitle="Content inventory, recent client inquiries, and portable JSON backups."
+        action={
+          <button
+            type="button"
+            onClick={onRefresh}
+            className="editorial-btn-secondary text-sm"
+          >
+            <Icon name="refresh" size={15} />
+            <span>Refresh</span>
+          </button>
+        }
+      />
+
       <FloatingAlert feedback={feedback} onClose={() => setFeedback(null)} />
 
-      {/* Metrics grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-        <Card className="devfest-card-blue p-6 flex flex-col justify-between">
-          <div>
-            <div
-              className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight mb-1"
-              style={{ color: "var(--google-blue)" }}
-            >
-              [{projectsCount}]
-            </div>
-            <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1">
-              TOTAL PROYEK
-            </div>
-            {isCustomProjectsCount && (
-              <span
-                className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border inline-block"
-                style={{
-                  backgroundColor: "var(--surface-alt)",
-                  borderColor: "var(--border)",
-                  color: "var(--ink-secondary)",
-                }}
-              >
-                Kustom ({realProjectsCount} Riil)
-              </span>
-            )}
-          </div>
+      <div
+        className="mb-10 grid grid-cols-2 divide-y border sm:grid-cols-3 sm:divide-x"
+        style={{ borderColor: "var(--line)" }}
+      >
+        {metrics.map((m) => (
           <button
-            onClick={() => onNavigateTab("projects")}
-            className="text-xs font-bold font-mono hover:underline inline-flex items-center gap-1 mt-4 cursor-pointer"
-            style={{ color: "var(--google-blue)" }}
+            key={m.tab}
+            type="button"
+            onClick={() => onNavigateTab?.(m.tab)}
+            className="flex min-h-[104px] cursor-pointer flex-col justify-between p-5 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]"
+            style={{ borderColor: "var(--line)" }}
           >
-            Kelola Proyek <Icon name="arrow-right" size={13} />
+            <span className="text-xs font-medium uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+              {m.label}
+            </span>
+            <span className="font-mono text-2xl font-medium tabular-nums">
+              {m.value}
+            </span>
           </button>
-        </Card>
-
-        <Card className="devfest-card-green p-6 flex flex-col justify-between">
-          <div>
-            <div
-              className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight mb-1"
-              style={{ color: "var(--google-green)" }}
-            >
-              [{experienceCount}]
-            </div>
-            <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
-              PENGALAMAN
-            </div>
-          </div>
-          <button
-            onClick={() => onNavigateTab("experience")}
-            className="text-xs font-bold font-mono hover:underline inline-flex items-center gap-1 mt-4 cursor-pointer"
-            style={{ color: "var(--google-green)" }}
-          >
-            Kelola Linimasa <Icon name="arrow-right" size={13} />
-          </button>
-        </Card>
-
-        <Card className="devfest-card-yellow p-6 flex flex-col justify-between">
-          <div>
-            <div
-              className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight mb-1"
-              style={{ color: "var(--google-yellow-hover)" }}
-            >
-              [{skillsCount}]
-            </div>
-            <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
-              KATEGORI SKILL
-            </div>
-          </div>
-          <button
-            onClick={() => onNavigateTab("skills")}
-            className="text-xs font-bold font-mono hover:underline inline-flex items-center gap-1 mt-4 cursor-pointer"
-            style={{ color: "var(--google-yellow-hover)" }}
-          >
-            Kelola Keahlian <Icon name="arrow-right" size={13} />
-          </button>
-        </Card>
-
-        <Card className="devfest-card-red p-6 flex flex-col justify-between">
-          <div>
-            <div
-              className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight mb-1"
-              style={{ color: "var(--google-red)" }}
-            >
-              [{messages.length}]
-            </div>
-            <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
-              PESAN KONTAK
-            </div>
-          </div>
-          <button
-            onClick={() => onNavigateTab("messages")}
-            className="text-xs font-bold font-mono hover:underline inline-flex items-center gap-1 mt-4 cursor-pointer"
-            style={{ color: "var(--google-red)" }}
-          >
-            Lihat Pesan <Icon name="arrow-right" size={13} />
-          </button>
-        </Card>
+        ))}
       </div>
 
-      {/* Cloud sync and backup panel */}
-      <Card className="p-4 sm:p-6 space-y-5 overflow-hidden">
-        <div
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2"
-          style={{ borderColor: "var(--border)" }}
-        >
-          <div className="flex items-start gap-3">
-            <span
-              className="w-10 h-10 rounded-xl border-2 flex items-center justify-center shrink-0"
-              style={{
-                backgroundColor: isSupabaseConfigured
-                  ? "var(--google-green-bg)"
-                  : "var(--google-blue-bg)",
-                borderColor: "var(--border)",
-                color: isSupabaseConfigured
-                  ? "var(--google-green)"
-                  : "var(--google-blue)",
-              }}
-            >
-              <Icon name="database" size={18} />
-            </span>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3
-                  className="text-lg font-extrabold"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Sinkronisasi Cloud Supabase & Backup
-                </h3>
-                <Chip variant={isSupabaseConfigured ? "green" : "yellow"}>
-                  {isSupabaseConfigured
-                    ? "Supabase Terhubung"
-                    : "Mode Lokal (IndexedDB)"}
-                </Chip>
-              </div>
-              <p
-                className="text-xs sm:text-sm mt-0.5"
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                Unggah seluruh data lokal ({realProjectsCount} proyek,{" "}
-                {experienceCount} pengalaman, {educationCount} pendidikan,{" "}
-                {certificationsCount} sertifikasi, profil & foto) ke Supabase
-                agar langsung tampil live di mraynar.my.id.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {preBackupInfo && (
-          <div
-            className="p-4 rounded-xl border-2 text-xs sm:text-sm flex items-start gap-3"
-            style={{
-              backgroundColor: "var(--google-blue-bg)",
-              borderColor: "var(--google-blue)",
-              color: "var(--ink)",
-            }}
-          >
-            <Icon
-              name="info"
-              size={18}
-              style={{ color: "var(--google-blue)", flexShrink: 0 }}
-            />
-            <div>
-              <div className="font-extrabold">
-                Snapshot data lokal sebelum sinkronisasi terdeteksi
-              </div>
-              <p className="mt-0.5 text-xs" style={{ color: "var(--ink-secondary)" }}>
-                Tersimpan {preBackupInfo.counts.projects} proyek,{" "}
-                {preBackupInfo.counts.experience} pengalaman, dan{" "}
-                {preBackupInfo.counts.certifications} sertifikasi dari browser
-                lokal. Klik tombol Sinkronkan Data Lokal ke Supabase untuk
-                memublikasikannya ke cloud.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {!isSupabaseConfigured && (
-          <div
-            className="p-4 rounded-xl border-2 text-xs sm:text-sm flex items-start gap-3"
-            style={{
-              backgroundColor: "var(--surface-alt)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <Icon
-              name="alert"
-              size={18}
-              style={{ color: "var(--google-yellow-hover)", flexShrink: 0 }}
-            />
-            <div className="space-y-1">
-              <div className="font-extrabold">
-                Kredensial Supabase belum terpasang di environment ini
-              </div>
-              <p className="text-xs" style={{ color: "var(--ink-secondary)" }}>
-                1. Unduh Backup JSON di bawah terlebih dahulu agar seluruh data
-                lokal Anda aman. 2. Isi <code>VITE_SUPABASE_URL</code> dan{" "}
-                <code>VITE_SUPABASE_ANON_KEY</code> di file <code>.env</code>{" "}
-                lokal serta di Vercel Environment Variables, lalu restart
-                server/redeploy. 3. Buka kembali halaman ini atau{" "}
-                <code>mraynar.my.id/admin</code> lalu klik Sinkronkan atau Impor
-                Backup JSON.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {progressMsg && (
-          <div
-            className="px-4 py-3 rounded-xl border-2 text-xs font-mono font-bold flex items-center gap-2"
-            style={{
-              backgroundColor: "var(--surface-alt)",
-              borderColor: "var(--google-blue)",
-              color: "var(--google-blue)",
-            }}
-          >
-            <Icon name="refresh" size={14} className="animate-spin" />
-            <span>{progressMsg}</span>
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="mb-10">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-medium">Recent inquiries</h2>
           <button
             type="button"
-            onClick={handleSyncToSupabase}
-            disabled={syncing || !isSupabaseConfigured}
-            className="neo-btn-primary text-xs sm:text-sm font-bold disabled:opacity-50 cursor-pointer"
+            onClick={() => onNavigateTab?.("messages")}
+            className="editorial-btn-secondary text-xs"
           >
-            <Icon name="upload" size={15} />
-            {syncing
-              ? "Menyinkronkan..."
-              : "Sinkronkan Data Lokal ke Supabase"}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportBackup}
-            disabled={syncing}
-            className="neo-btn-secondary text-xs sm:text-sm font-bold cursor-pointer"
-          >
-            <Icon name="download" size={15} />
-            Unduh Backup Lokal (JSON)
-          </button>
-
-          <label className="neo-btn-secondary text-xs sm:text-sm font-bold cursor-pointer">
-            <Icon name="file" size={15} />
-            Impor Backup (JSON)
-            <input
-              ref={importInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleImportBackup}
-              disabled={syncing}
-              className="hidden"
-            />
-          </label>
-        </div>
-      </Card>
-
-      {/* Recent contact messages preview */}
-      <Card className="p-4 sm:p-6 overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2">
-          <div>
-            <h3
-              className="text-lg sm:text-xl font-extrabold"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Pesan Masuk Terbaru
-            </h3>
-            <p
-              className="text-xs sm:text-sm"
-              style={{ color: "var(--ink-secondary)" }}
-            >
-              Pesan yang dikirimkan oleh pengunjung melalui formulir kontak.
-            </p>
-          </div>
-          <button
-            onClick={() => onNavigateTab("messages")}
-            className="neo-btn-secondary text-xs sm:text-sm font-bold cursor-pointer self-start sm:self-auto shrink-0"
-          >
-            Buka Kotak Masuk
-            <Icon name="arrow-right" size={14} />
+            View all messages
           </button>
         </div>
 
         {messages.length === 0 ? (
-          <div
-            className="text-center py-12 text-sm font-medium"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            Belum ada pesan kontak dari pengunjung.
-          </div>
+          <AdminEmptyState
+            title="No messages yet"
+            description="Visitor inquiries submitted from Start a project appear here."
+          />
         ) : (
-          <div className="space-y-4">
-            {messages.slice(0, 4).map((msg) => (
+          <div
+            className="divide-y border-t border-b"
+            style={{ borderColor: "var(--line)" }}
+          >
+            {messages.slice(0, 5).map((msg, idx) => (
               <div
-                key={msg.id}
-                className="p-4 rounded-xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                style={{
-                  backgroundColor: "var(--surface-alt)",
-                  borderColor: "var(--border)",
-                }}
+                key={msg.id || idx}
+                className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="font-extrabold text-sm mb-0.5 break-words">
-                    {msg.name}{" "}
-                    <span
-                      className="text-xs font-normal font-mono break-all"
-                      style={{ color: "var(--ink-muted)" }}
-                    >
-                      ({msg.email})
-                    </span>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">{msg.subject || "Inquiry"}</div>
+                  <div className="truncate text-xs" style={{ color: "var(--muted)" }}>
+                    {msg.name} · {msg.email}
                   </div>
-                  <div
-                    className="text-xs font-bold"
-                    style={{ color: "var(--google-blue)" }}
-                  >
-                    {msg.subject || "Tanpa Subjek"}
-                  </div>
-                  <p
-                    className="text-xs line-clamp-1 mt-1"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {msg.message}
-                  </p>
                 </div>
-                <div
-                  className="text-xs font-mono font-bold shrink-0 text-right"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  {msg.created_at
-                    ? new Date(msg.created_at).toLocaleDateString("id-ID")
-                    : "-"}
-                </div>
+                <span className="font-mono text-xs" style={{ color: "var(--muted)" }}>
+                  {msg.created_at ? new Date(msg.created_at).toLocaleDateString() : ""}
+                </span>
               </div>
             ))}
           </div>
         )}
-      </Card>
+      </section>
+
+      <section className="rounded-md border p-5" style={{ borderColor: "var(--line)" }}>
+        <h2 className="text-base font-medium">Portable CMS backup</h2>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+          Export a JSON snapshot before large content edits. Importing replaces matching tables on the active environment.
+        </p>
+
+        {busy && progress ? (
+          <div className="mt-4">
+            <AdminStatusBanner variant="loading" title={progress} />
+          </div>
+        ) : null}
+
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={handleExport}
+            className="editorial-btn-secondary text-sm"
+          >
+            <Icon name="download" size={15} />
+            <span>Export JSON backup</span>
+          </button>
+
+          <input
+            ref={importInputRef}
+            type="file"
+            accept="application/json"
+            onChange={handleImport}
+            className="hidden"
+          />
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => importInputRef.current?.click()}
+            className="editorial-btn-secondary text-sm"
+          >
+            <Icon name="upload" size={15} />
+            <span>Import JSON backup</span>
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

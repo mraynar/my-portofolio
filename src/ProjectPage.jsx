@@ -1,221 +1,127 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Container, ProjectCard, Cluster, Icon, Pagination } from "./components";
+import { Container, Pagination, Icon } from "./components";
+import { ProjectCard } from "./components/ui/ProjectCard";
 import { PROJECTS } from "./data";
 import { useLanguage } from "./context/LanguageContext";
-import { translateProject, translateInfo } from "./lib/translations";
+import { translateProject } from "./lib/translations";
 
 export default function ProjectPage({
   onOpenCaseStudy,
   projects = PROJECTS,
-  info = {},
 }) {
   const { t, language } = useLanguage();
-  const localizedInfo = useMemo(
-    () => translateInfo(info, language),
-    [info, language]
-  );
+  const isEn = language === "en";
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 6;
 
-  const localizedProjects = useMemo(
-    () => (projects || []).map((p) => translateProject(p, language)),
-    [projects, language]
-  );
+  const publishedProjects = useMemo(() => {
+    return (projects || [])
+      .filter((p) => !p.status || String(p.status).toLowerCase() === "published")
+      .map((p) => translateProject(p, language));
+  }, [projects, language]);
 
-  const categories = [
-    {
-      key: "ALL",
-      label: t("skills_all"),
-      border: "var(--google-blue)",
-      bg: "var(--google-blue-bg)",
-      text: "var(--google-blue-text)",
-    },
-    {
-      key: "Web App",
-      label: "Web App",
-      border: "var(--google-blue)",
-      bg: "var(--google-blue-bg)",
-      text: "var(--google-blue-text)",
-    },
-    {
-      key: "Mobile App",
-      label: "Mobile App",
-      border: "var(--google-yellow)",
-      bg: "var(--google-yellow-bg)",
-      text: "var(--google-yellow-text)",
-    },
-    {
-      key: "UI/UX Design",
-      label: "UI/UX Design",
-      border: "var(--google-red)",
-      bg: "var(--google-red-bg)",
-      text: "var(--google-red-text)",
-    },
-    {
-      key: "Data Analyst",
-      label: "Data Analyst",
-      border: "var(--google-green)",
-      bg: "var(--google-green-bg)",
-      text: "var(--google-green-text)",
-    },
+  const filterOptions = [
+    { key: "ALL", label: isEn ? "All" : "Semua" },
+    { key: "Personal", label: t("type_personal", "Personal") },
+    { key: "Client", label: t("type_client", "Client") },
+    { key: "Internship", label: t("type_internship", "Internship") },
   ];
 
-  const filteredProjects =
+  const filtered =
     activeFilter === "ALL"
-      ? localizedProjects
-      : localizedProjects.filter((p) => p.label === activeFilter);
+      ? publishedProjects
+      : publishedProjects.filter((p) => p.projectType === activeFilter);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
 
   return (
-    <main
-      className="min-h-screen pt-16 sm:pt-20 pb-20 relative"
-      style={{ backgroundColor: "transparent" }}
-    >
-      {/* Header banner */}
-      <section
-        className="pt-6 pb-10 sm:pt-8 sm:pb-12 border-b-2 mb-8"
-        style={{
-          backgroundColor: "var(--surface)",
-          borderColor: "var(--border)",
-        }}
-      >
-        <Container>
-          <Cluster
-            gap={8}
-            className="mb-4 text-xs sm:text-sm font-bold font-mono uppercase"
-            style={{ color: "var(--ink-muted)" }}
+    <div className="pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <Container>
+        <div
+          className="border-b pb-10 sm:pb-14"
+          style={{ borderColor: "var(--line)" }}
+        >
+          <Link
+            to="/"
+            className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-sm hover:underline"
+            style={{ color: "var(--muted)" }}
           >
-            <Link
-              to="/#home"
-              className="hover:underline flex items-center gap-1.5"
-              style={{ color: "var(--google-blue)" }}
-            >
-              <Icon name="arrow-left" size={16} />
-              {t("nav_home")}
-            </Link>
-            <span>/</span>
-            <span>{t("project_page_crumb")}</span>
-          </Cluster>
+            <Icon name="arrow-left" size={16} />
+            <span>{t("not_found_home", "Back to home")}</span>
+          </Link>
 
-          <h1
-            className="font-extrabold tracking-tight mb-4"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2.4rem, 5vw, 4rem)",
-              lineHeight: 1.12,
-              color: "var(--ink)",
-            }}
-          >
-            {localizedInfo.projectsTitle || t("project_page_title_1")}{" "}
-            <span style={{ color: "var(--google-blue)" }}>
-              {localizedInfo.projectsTitleAccent || t("project_page_title_2")}
-            </span>
-          </h1>
-
-          <p
-            className="text-base sm:text-lg lg:text-xl max-w-3xl leading-relaxed mb-8"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            {localizedInfo.projectsSubtitle || t("project_page_desc")}
+          <h1 className="editorial-h1">{t("nav_work", "Work")}</h1>
+          <p className="editorial-prose mt-5">
+            {t(
+              "project_page_desc",
+              "Web platforms, cross-platform mobile applications, and operational software."
+            )}
           </p>
 
-          {/* Filter pills with Google category palette */}
-          <Cluster gap={8} className="pt-1">
-            {categories.map((cat) => {
-              const active = activeFilter === cat.key;
-              const count =
-                cat.key === "ALL"
-                  ? projects.length
-                  : projects.filter((p) => p.label === cat.key).length;
-
+          <div className="mt-8 flex flex-wrap gap-2">
+            {filterOptions.map((opt) => {
+              const isActive = activeFilter === opt.key;
               return (
                 <button
-                  key={cat.key}
+                  key={opt.key}
+                  type="button"
                   onClick={() => {
-                    setActiveFilter(cat.key);
+                    setActiveFilter(opt.key);
                     setCurrentPage(1);
                   }}
-                  className="neo-badge text-xs sm:text-sm font-bold cursor-pointer transition-all"
+                  aria-pressed={isActive}
+                  className="inline-flex min-h-[44px] min-w-[64px] cursor-pointer items-center justify-center rounded-md border px-4 text-sm font-medium transition-colors duration-150"
                   style={{
-                    backgroundColor: active ? cat.border : "var(--surface-alt)",
-                    color: active ? "#ffffff" : "var(--ink)",
-                    borderColor: active ? "var(--border)" : cat.border,
-                    boxShadow: active
-                      ? "3px 3px 0 var(--shadow-color)"
-                      : "none",
+                    backgroundColor: isActive ? "var(--ink)" : "transparent",
+                    color: isActive ? "var(--canvas)" : "var(--ink)",
+                    borderColor: isActive ? "var(--ink)" : "var(--line)",
                   }}
                 >
-                  {cat.label} ({count})
+                  {opt.label}
                 </button>
               );
             })}
-          </Cluster>
-        </Container>
-      </section>
+          </div>
+        </div>
 
-      {/* Responsive projects grid */}
-      <Container>
-        {(() => {
-          const maxPage = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
-          const effectivePage = Math.min(currentPage, maxPage);
-          const paginatedProjects = filteredProjects.slice(
-            (effectivePage - 1) * pageSize,
-            effectivePage * pageSize
-          );
+        {paginated.length === 0 ? (
+          <div className="py-20 text-center">
+            <p className="editorial-prose mx-auto">
+              {isEn
+                ? "No published projects in this category yet."
+                : "Belum ada proyek terbit pada kategori ini."}
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+              {paginated.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onOpenCaseStudy={onOpenCaseStudy}
+                />
+              ))}
+            </div>
 
-          return (
-            <>
-              {paginatedProjects.length === 0 ? (
-                <div
-                  className="neo-card-flat p-10 text-center"
-                  style={{ backgroundColor: "var(--surface)" }}
-                >
-                  <div
-                    className="w-12 h-12 rounded-xl border-2 mx-auto mb-3 flex items-center justify-center"
-                    style={{
-                      backgroundColor: "var(--surface-alt)",
-                      borderColor: "var(--border)",
-                      color: "var(--google-blue)",
-                    }}
-                  >
-                    <Icon name="folder" size={22} />
-                  </div>
-                  <p
-                    className="text-sm sm:text-base font-bold"
-                    style={{ color: "var(--ink)" }}
-                  >
-                    {language === "en"
-                      ? "No projects found in this category yet."
-                      : "Belum ada proyek yang tersedia pada kategori ini."}
-                  </p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                  {paginatedProjects.map((project) => (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      onOpenCaseStudy={onOpenCaseStudy}
-                    />
-                  ))}
-                </div>
-              )}
-
-              <Pagination
-                currentPage={effectivePage}
-                totalItems={filteredProjects.length}
-                pageSize={pageSize}
-                onPageChange={(page) => {
-                  setCurrentPage(page);
-                  window.scrollTo({ top: 350, behavior: "smooth" });
-                }}
-                itemLabel={language === "en" ? "projects" : "proyek"}
-              />
-            </>
-          );
-        })()}
+            <Pagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              totalItems={filtered.length}
+              itemsPerPage={pageSize}
+              onPageChange={setCurrentPage}
+              itemLabel={isEn ? "projects" : "proyek"}
+            />
+          </>
+        )}
       </Container>
-    </main>
+    </div>
   );
 }

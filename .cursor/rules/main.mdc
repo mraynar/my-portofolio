@@ -1,5 +1,5 @@
 ---
-description: Core repository rules and standards
+description: Core repository rules and v2 monochrome editorial standards
 globs: *
 alwaysApply: true
 ---
