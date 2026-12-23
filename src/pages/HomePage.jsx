@@ -17,8 +17,10 @@ export function HomePage({
 }) {
   return (
     <>
-      <HeroSection info={info} />
-      <ExperienceLogoStrip experience={experience} info={info} />
+      <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-between md:block md:min-h-0">
+        <HeroSection info={info} />
+        <ExperienceLogoStrip experience={experience} info={info} />
+      </div>
       <SelectedWorkSection
         projects={projects}
         onOpenCaseStudy={onOpenCaseStudy}

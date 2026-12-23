@@ -24,12 +24,12 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
           <h2 className="editorial-h2">{t("about_title", "About")}</h2>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <MediaFrame
               src={info.avatar}
               alt={info.name || "Muhammad Raynar Hammam"}
-              ratioClass="aspect-[4/5]"
+              ratioClass="aspect-[4/3] sm:aspect-[4/5]"
               fallbackLabel={info.name || "Muhammad Raynar Hammam"}
             />
           </div>

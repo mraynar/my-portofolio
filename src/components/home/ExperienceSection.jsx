@@ -61,7 +61,7 @@ export function ExperienceSection({ experience = [] }) {
           </div>
           <Link
             to="/experience"
-            className="editorial-btn-secondary w-fit shrink-0"
+            className="editorial-btn-secondary w-full shrink-0 sm:w-fit"
           >
             <span>{t("exp_view_timeline", "Full experience")}</span>
             <Icon name="arrow-right" size={16} />
@@ -100,6 +100,12 @@ export function ExperienceSection({ experience = [] }) {
                       >
                         {exp.org}
                       </div>
+                      <div
+                        className="mt-0.5 text-xs tabular-nums sm:hidden"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {exp.period}
+                      </div>
                     </div>
                   </div>
 
@@ -125,12 +131,6 @@ export function ExperienceSection({ experience = [] }) {
                     className="border-t px-0 pb-5 pt-4 sm:pl-[50px]"
                     style={{ borderColor: "var(--line)" }}
                   >
-                    <div
-                      className="mb-2 text-xs tabular-nums sm:hidden"
-                      style={{ color: "var(--muted)" }}
-                    >
-                      {exp.period}
-                    </div>
                     {exp.summary ? (
                       <p className="editorial-prose text-sm">{exp.summary}</p>
                     ) : null}

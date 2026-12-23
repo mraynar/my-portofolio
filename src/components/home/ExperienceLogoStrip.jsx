@@ -57,16 +57,16 @@ export function ExperienceLogoStrip({ experience = [], info = {} }) {
     : info.experienceStripTitleId || t("logos_label", "Pengalaman");
 
   return (
-    <div className="pb-12 sm:pb-16">
+    <div className="pb-6 sm:pb-12 md:pb-16">
       <Container>
         <div
-          className="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-6"
           style={{ borderColor: "var(--line)" }}
         >
-          <span className="shrink-0 text-sm" style={{ color: "var(--muted)" }}>
+          <span className="shrink-0 text-xs uppercase tracking-wider sm:text-sm sm:normal-case sm:tracking-normal" style={{ color: "var(--muted)" }}>
             {stripLabel}
           </span>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 sm:justify-end">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 sm:justify-end sm:gap-x-8 sm:gap-y-3">
             {uniqueOrgs.map((exp) => (
               <LogoItem key={exp.id || exp.org} exp={exp} />
             ))}

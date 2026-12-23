@@ -21,7 +21,7 @@ export function SelectedWorkSection({ projects = [], onOpenCaseStudy }) {
   return (
     <Section id="work" bordered>
       <Container>
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <h2 className="editorial-h2">{t("work_title", "Selected work")}</h2>
             <p className="editorial-prose mt-3">
@@ -33,14 +33,14 @@ export function SelectedWorkSection({ projects = [], onOpenCaseStudy }) {
           </div>
           <Link
             to="/projects"
-            className="editorial-btn-secondary w-fit shrink-0"
+            className="editorial-btn-secondary w-full shrink-0 sm:w-fit"
           >
             <span>{t("work_view_all", "View all work")}</span>
             <Icon name="arrow-right" size={16} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 md:gap-y-12">
           {selected.map((project) => (
             <ProjectCard
               key={project.id}

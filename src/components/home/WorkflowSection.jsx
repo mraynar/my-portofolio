@@ -24,7 +24,7 @@ export function WorkflowSection({ info = {} }) {
         </div>
 
         <ol
-          className="grid grid-cols-1 gap-8 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 divide-y border-t border-b sm:grid-cols-2 sm:gap-8 sm:divide-y-0 sm:border-b-0 sm:pt-8 lg:grid-cols-4"
           style={{ borderColor: "var(--line)" }}
         >
           {steps.map((item, idx) => {
@@ -35,22 +35,28 @@ export function WorkflowSection({ info = {} }) {
               : item.descriptionId || item.description;
 
             return (
-              <li key={item.key || num} className="space-y-3">
+              <li
+                key={item.key || num}
+                className="grid grid-cols-[36px_1fr] gap-x-4 py-5 sm:block sm:space-y-3 sm:py-0"
+                style={{ borderColor: "var(--line)" }}
+              >
                 <div
-                  className="text-xs font-medium tabular-nums"
+                  className="pt-1 text-xs font-medium tabular-nums sm:pt-0"
                   style={{ color: "var(--muted)" }}
                 >
                   {num}
                 </div>
-                <h3
-                  className="text-xl font-medium tracking-tight"
-                  style={{ color: "var(--ink)" }}
-                >
-                  {title}
-                </h3>
-                <p className="text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
-                  {desc}
-                </p>
+                <div className="space-y-2 sm:space-y-3">
+                  <h3
+                    className="text-lg font-medium tracking-tight sm:text-xl"
+                    style={{ color: "var(--ink)" }}
+                  >
+                    {title}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                    {desc}
+                  </p>
+                </div>
               </li>
             );
           })}
