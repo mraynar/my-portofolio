@@ -1,25 +1,8 @@
-import { useState } from "react";
 import { Container } from "../ui/LayoutPrimitives";
 import { useLanguage } from "../../context/LanguageContext";
 
-function LogoItem({ exp }) {
-  const [imgFailed, setImgFailed] = useState(false);
+function StripOrgName({ exp }) {
   const displayName = exp.stripLabel || exp.org;
-  const showLogo = Boolean(exp.logoUrl && String(exp.logoUrl).trim()) && !imgFailed;
-
-  if (showLogo) {
-    return (
-      <div className="flex h-10 items-center" title={displayName}>
-        <img
-          src={exp.logoUrl}
-          alt={displayName}
-          loading="lazy"
-          onError={() => setImgFailed(true)}
-          className="mono-logo-mark mono-logo-invert h-7 w-auto max-w-[140px] object-contain"
-        />
-      </div>
-    );
-  }
 
   return (
     <span
@@ -63,12 +46,15 @@ export function ExperienceLogoStrip({ experience = [], info = {} }) {
           className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-6"
           style={{ borderColor: "var(--line)" }}
         >
-          <span className="shrink-0 text-xs uppercase tracking-wider sm:text-sm sm:normal-case sm:tracking-normal" style={{ color: "var(--muted)" }}>
+          <span
+            className="shrink-0 text-xs uppercase tracking-wider sm:text-sm sm:normal-case sm:tracking-normal"
+            style={{ color: "var(--muted)" }}
+          >
             {stripLabel}
           </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 sm:justify-end sm:gap-x-8 sm:gap-y-3">
             {uniqueOrgs.map((exp) => (
-              <LogoItem key={exp.id || exp.org} exp={exp} />
+              <StripOrgName key={exp.id || exp.org} exp={exp} />
             ))}
           </div>
         </div>
