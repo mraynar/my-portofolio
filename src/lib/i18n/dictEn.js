@@ -47,6 +47,7 @@ export const DICT_EN = {
     "Internships, cohorts, and campus engineering roles across recent years.",
   exp_view_timeline: "Full experience",
   exp_internship_title: "Internships",
+  exp_professional_title: "Professional & Internships",
   exp_program_title: "Programs & Cohorts",
   exp_org_title: "Organizations",
   exp_present: "Present",

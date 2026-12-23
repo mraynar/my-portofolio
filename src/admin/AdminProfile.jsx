@@ -43,7 +43,9 @@ export default function AdminProfile({ initialSettings, onSaved }) {
       await onSaved?.();
       setFeedback({ type: "success", text: "Profile and Home content saved." });
     } catch (err) {
-      setErrorMsg(err?.message || "Failed to save profile settings.");
+      const msg = err?.message || "Failed to save profile settings.";
+      setErrorMsg(msg);
+      setFeedback({ type: "error", text: msg });
     } finally {
       setSaving(false);
     }

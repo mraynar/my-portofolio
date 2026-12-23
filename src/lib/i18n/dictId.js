@@ -47,6 +47,7 @@ export const DICT_ID = {
     "Magang industri, program kohort, dan peran teknologi organisasi.",
   exp_view_timeline: "Semua pengalaman",
   exp_internship_title: "Magang Industri",
+  exp_professional_title: "Pengalaman Profesional & Magang",
   exp_program_title: "Program & Kohort",
   exp_org_title: "Organisasi",
   exp_present: "Sekarang",
