@@ -21,6 +21,7 @@ export function HomePage({
         <HeroSection info={info} />
         <ExperienceLogoStrip experience={experience} info={info} />
       </div>
+      <AboutSection info={info} education={education} />
       <SelectedWorkSection
         projects={projects}
         onOpenCaseStudy={onOpenCaseStudy}
@@ -28,7 +29,6 @@ export function HomePage({
       <ServicesSection services={services} />
       <WorkflowSection info={info} />
       <ExperienceSection experience={experience} />
-      <AboutSection info={info} education={education} />
       <ContactSection info={info} />
     </>
   );
