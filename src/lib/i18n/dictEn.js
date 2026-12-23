@@ -71,6 +71,14 @@ export const DICT_EN = {
   contact_submit: "Send inquiry",
   contact_sending: "Sending...",
   contact_response_time: "Typically responds within 24 hours.",
+  contact_scope_1: "Share your core workflow, goals, and target users",
+  contact_scope_2: "Include desired launch window or budget range",
+
+  connect_title: "Let's connect",
+  connect_subtitle:
+    "Building a product, hiring for your team, or want to talk engineering? Reach out directly.",
+  connect_email_cta: "Send me an email",
+  connect_linkedin_cta: "Connect on LinkedIn",
 
   modal_problem: "Problem",
   modal_my_role: "My role",
@@ -113,6 +121,7 @@ export const DICT_EN = {
 
   footer_rights: "All rights reserved.",
   footer_note: "Surabaya, Indonesia.",
+  footer_back_to_top: "Back to top",
 
   not_found_title: "Page not found",
   not_found_desc:

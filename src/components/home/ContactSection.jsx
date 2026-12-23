@@ -5,7 +5,7 @@ import { Icon } from "../icons/Icon";
 import { useLanguage } from "../../context/LanguageContext";
 import { submitContactMessage } from "../../lib/supabase";
 
-export function ContactSection({ info = {} }) {
+export function ContactSection() {
   const { language, t } = useLanguage();
   const isEn = language === "en";
   const [form, setForm] = useState({
@@ -54,8 +54,6 @@ export function ContactSection({ info = {} }) {
     }
   };
 
-  const emailAddress = info.email || "raynarham23@gmail.com";
-
   return (
     <Section id="contact" bordered>
       <Container>
@@ -77,62 +75,46 @@ export function ContactSection({ info = {} }) {
               className="divide-y border-t border-b"
               style={{ borderColor: "var(--line)" }}
             >
-              <a
-                href={`mailto:${emailAddress}`}
-                className="flex min-h-[52px] items-center justify-between py-3 text-sm transition-opacity duration-150 hover:opacity-75"
-              >
+              <div className="flex min-h-[52px] items-center gap-3 py-3 text-sm">
                 <span style={{ color: "var(--muted)" }}>
-                  {t("contact_email_label_text", "Email")}
+                  <Icon name="layers" size={16} />
                 </span>
-                <span className="font-medium" style={{ color: "var(--ink)" }}>
-                  {emailAddress}
+                <span style={{ color: "var(--ink)" }}>
+                  {t("contact_scope_1", "Share your core workflow, goals, and target users")}
                 </span>
-              </a>
+              </div>
 
-              {info.linkedin ? (
-                <a
-                  href={info.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[52px] items-center justify-between py-3 text-sm transition-opacity duration-150 hover:opacity-75"
-                >
-                  <span style={{ color: "var(--muted)" }}>
-                    {t("contact_linkedin", "LinkedIn")}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1.5 font-medium"
-                    style={{ color: "var(--ink)" }}
-                  >
-                    <span>linkedin.com/in/mraynar</span>
-                    <Icon name="arrow-up-right" size={14} />
-                  </span>
-                </a>
-              ) : null}
+              <div className="flex min-h-[52px] items-center gap-3 py-3 text-sm">
+                <span style={{ color: "var(--muted)" }}>
+                  <Icon name="calendar" size={16} />
+                </span>
+                <span style={{ color: "var(--ink)" }}>
+                  {t("contact_scope_2", "Include desired launch window or budget range")}
+                </span>
+              </div>
 
-              {info.github ? (
-                <a
-                  href={info.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[52px] items-center justify-between py-3 text-sm transition-opacity duration-150 hover:opacity-75"
-                >
-                  <span style={{ color: "var(--muted)" }}>
-                    {t("contact_github", "GitHub")}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1.5 font-medium"
-                    style={{ color: "var(--ink)" }}
-                  >
-                    <span>github.com/mraynar</span>
-                    <Icon name="arrow-up-right" size={14} />
-                  </span>
-                </a>
-              ) : null}
+              <div className="flex min-h-[52px] items-center gap-3 py-3 text-sm">
+                <span style={{ color: "var(--muted)" }}>
+                  <Icon name="clock" size={16} />
+                </span>
+                <span style={{ color: "var(--ink)" }}>
+                  {t("contact_response_time", "Typically responds within 24 hours.")}
+                </span>
+              </div>
             </div>
 
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
-              {t("contact_response_time", "Typically responds within 24 hours.")}
-            </p>
+            <a
+              href="#connect"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium transition-opacity duration-150 hover:opacity-75"
+              style={{ color: "var(--muted)" }}
+            >
+              <span>
+                {isEn
+                  ? "Prefer direct email or social channels?"
+                  : "Lebih nyaman lewat email atau media sosial?"}
+              </span>
+              <Icon name="arrow-down" size={14} />
+            </a>
           </div>
 
           <div className="lg:col-span-7">

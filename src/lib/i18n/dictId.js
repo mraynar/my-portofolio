@@ -71,6 +71,14 @@ export const DICT_ID = {
   contact_submit: "Kirim pesan",
   contact_sending: "Mengirim...",
   contact_response_time: "Umumnya merespons dalam 24 jam kerja.",
+  contact_scope_1: "Ceritakan alur kerja, tujuan utama, dan target pengguna",
+  contact_scope_2: "Sertakan perkiraan jadwal rilis atau cakupan anggaran",
+
+  connect_title: "Mari terhubung",
+  connect_subtitle:
+    "Sedang membangun produk, membuka rekrutmen, atau ingin berdiskusi seputar engineering? Hubungi saya langsung.",
+  connect_email_cta: "Kirim email",
+  connect_linkedin_cta: "Terhubung di LinkedIn",
 
   modal_problem: "Masalah",
   modal_my_role: "Peran saya",
@@ -113,6 +121,7 @@ export const DICT_ID = {
 
   footer_rights: "Hak Cipta Dilindungi.",
   footer_note: "Surabaya, Indonesia.",
+  footer_back_to_top: "Kembali ke atas",
 
   not_found_title: "Halaman tidak ditemukan",
   not_found_desc:

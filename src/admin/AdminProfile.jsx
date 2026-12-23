@@ -202,6 +202,14 @@ export default function AdminProfile({ initialSettings, onSaved }) {
                 className="editorial-input"
               />
             </AdminField>
+            <AdminField label="Instagram URL">
+              <input
+                type="url"
+                value={form.instagram || ""}
+                onChange={(e) => updateField("instagram", e.target.value)}
+                className="editorial-input"
+              />
+            </AdminField>
             <AdminField label="CV Document URL">
               <input
                 type="url"

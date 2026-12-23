@@ -6,6 +6,7 @@ import { WorkflowSection } from "../components/home/WorkflowSection";
 import { ExperienceSection } from "../components/home/ExperienceSection";
 import { AboutSection } from "../components/home/AboutSection";
 import { ContactSection } from "../components/home/ContactSection";
+import { ConnectSection } from "../components/home/ConnectSection";
 
 export function HomePage({
   info,
@@ -30,6 +31,7 @@ export function HomePage({
       <WorkflowSection info={info} />
       <ExperienceSection experience={experience} />
       <ContactSection info={info} />
+      <ConnectSection info={info} />
     </>
   );
 }
