@@ -34,6 +34,9 @@ function LogoItem({ exp }) {
 export function ExperienceLogoStrip({ experience = [], info = {} }) {
   const { language, t } = useLanguage();
   const isEn = language === "en";
+  const rawLimit = Number(info.experienceStripLimit);
+  const limit =
+    Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 10) : 3;
   const seen = new Set();
   const uniqueOrgs = [];
 
@@ -44,7 +47,7 @@ export function ExperienceLogoStrip({ experience = [], info = {} }) {
     if (!key || seen.has(key)) continue;
     seen.add(key);
     uniqueOrgs.push(item);
-    if (uniqueOrgs.length >= 6) break;
+    if (uniqueOrgs.length >= limit) break;
   }
 
   if (uniqueOrgs.length === 0) return null;

@@ -49,6 +49,8 @@ function mapSettingsRow(data, cached = {}) {
       data.experience_strip_title ?? cached.experienceStripTitle ?? "",
     experienceStripTitleId:
       data.experience_strip_title_id ?? cached.experienceStripTitleId ?? "",
+    experienceStripLimit:
+      Number(data.experience_strip_limit) || cached.experienceStripLimit || 3,
     principleTitle: data.principle_title || PERSONAL_INFO.principleTitle,
     principleQuote: data.principle_quote || PERSONAL_INFO.principleQuote,
     customProjectCount: data.custom_project_count || "",
@@ -139,6 +141,8 @@ export async function saveSiteSettings(id, fields) {
         fields.experienceStripTitle ?? updated.experienceStripTitle ?? null,
       experience_strip_title_id:
         fields.experienceStripTitleId ?? updated.experienceStripTitleId ?? null,
+      experience_strip_limit:
+        Number(fields.experienceStripLimit ?? updated.experienceStripLimit) || 3,
       principle_title: fields.principleTitle ?? updated.principleTitle ?? "",
       principle_quote: fields.principleQuote ?? updated.principleQuote ?? "",
       custom_project_count:
@@ -163,6 +167,7 @@ export async function saveSiteSettings(id, fields) {
         "workflow_steps",
         "experience_strip_title",
         "experience_strip_title_id",
+        "experience_strip_limit",
       ].forEach((col) => delete fallback[col]);
       const retry = targetId
         ? await supabase

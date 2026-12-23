@@ -9,6 +9,7 @@ import {
 } from "./ui/AdminPrimitives";
 import { ExperienceForm } from "./experience/ExperienceForm";
 import { ExperienceRow } from "./experience/ExperienceRow";
+import { HighlightStripPanel } from "./experience/HighlightStripPanel";
 import {
   upsertExperience,
   deleteExperience,
@@ -16,7 +17,11 @@ import {
   reorderExperience,
 } from "../lib/supabase";
 
-export default function AdminExperience({ initialExperience = [], onSaved }) {
+export default function AdminExperience({
+  initialExperience = [],
+  initialSettings = null,
+  onSaved,
+}) {
   const [editing, setEditing] = useState(null);
   const [filterType, setFilterType] = useState("all");
   const [selectedIds, setSelectedIds] = useState([]);
@@ -140,6 +145,14 @@ export default function AdminExperience({ initialExperience = [], onSaved }) {
       />
 
       <FloatingAlert feedback={feedback} onClose={() => setFeedback(null)} />
+
+      <HighlightStripPanel
+        key={`${initialSettings?.experienceStripLimit || 3}-${initialSettings?.experienceStripTitle || ""}`}
+        settings={initialSettings}
+        experience={list}
+        onSaved={onSaved}
+        onNotify={setFeedback}
+      />
 
       <div className="mb-5 flex flex-wrap gap-2">
         {[

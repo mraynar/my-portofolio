@@ -228,7 +228,13 @@ export default function AdminLayout({ dark: propDark, toggleDark: propToggleDark
             {activeTab === "profile" ? <AdminProfile initialSettings={settings} onSaved={fetchAllData} /> : null}
             {activeTab === "services" ? <AdminServices initialServices={services} onSaved={fetchAllData} /> : null}
             {activeTab === "projects" ? <AdminProjects initialProjects={projects} onSaved={fetchAllData} /> : null}
-            {activeTab === "experience" ? <AdminExperience initialExperience={experience} onSaved={fetchAllData} /> : null}
+            {activeTab === "experience" ? (
+              <AdminExperience
+                initialExperience={experience}
+                initialSettings={settings}
+                onSaved={fetchAllData}
+              />
+            ) : null}
             {activeTab === "skills" ? <AdminSkills initialCategories={skills} onSaved={fetchAllData} /> : null}
             {activeTab === "education" ? (
               <AdminEducationCerts initialEducation={education} initialCerts={certifications} onSaved={fetchAllData} />
