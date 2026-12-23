@@ -4,6 +4,7 @@ import { ExperienceLogoStrip } from "../components/home/ExperienceLogoStrip";
 import { SelectedWorkSection } from "../components/home/SelectedWorkSection";
 import { ServicesSection } from "../components/home/ServicesSection";
 import { WorkflowSection } from "../components/home/WorkflowSection";
+import { EngineeringStandardsSection } from "../components/home/EngineeringStandardsSection";
 import { ExperienceSection } from "../components/home/ExperienceSection";
 import { AboutSection } from "../components/home/AboutSection";
 import { ContactSection } from "../components/home/ContactSection";
@@ -46,6 +47,7 @@ export function HomePage({
         onInquireService={handleInquireService}
       />
       <WorkflowSection info={info} />
+      <EngineeringStandardsSection />
       <ExperienceSection experience={experience} />
       <ContactSection topic={selectedTopic} onTopicChange={setSelectedTopic} />
       <ConnectSection info={info} />

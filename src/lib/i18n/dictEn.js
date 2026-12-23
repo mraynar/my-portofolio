@@ -37,6 +37,10 @@ export const DICT_EN = {
   workflow_subtitle:
     "A clear four-step process from early discovery to production handover.",
 
+  standards_title: "Engineering & security standards",
+  standards_subtitle:
+    "Clean architecture and defensive security practices built into every layer of the codebase.",
+
   exp_title: "Experience",
   exp_subtitle:
     "Internships, cohorts, and campus engineering roles across recent years.",

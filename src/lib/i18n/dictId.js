@@ -37,6 +37,10 @@ export const DICT_ID = {
   workflow_subtitle:
     "Empat tahapan kerja yang terukur dari eksplorasi awal hingga serah terima.",
 
+  standards_title: "Standar kode & keamanan",
+  standards_subtitle:
+    "Arsitektur kode yang bersih dan praktik keamanan berlapis yang diterapkan di setiap lapisan aplikasi.",
+
   exp_title: "Pengalaman",
   exp_subtitle:
     "Magang industri, program kohort, dan peran teknologi organisasi.",
