@@ -110,7 +110,10 @@ export default function AdminMessages({ initialMessages = [], onSaved }) {
                       <div className="font-medium">{msg.subject || "Project Inquiry"}</div>
                       <div className="text-xs" style={{ color: "var(--muted)" }}>
                         {msg.name} ·{" "}
-                        <a href={`mailto:${msg.email}`} className="underline">
+                        <a
+                          href={`mailto:${msg.email}`}
+                          className="inline-flex min-h-[44px] items-center underline"
+                        >
                           {msg.email}
                         </a>
                       </div>
