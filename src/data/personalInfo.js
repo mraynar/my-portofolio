@@ -36,6 +36,7 @@ export const PERSONAL_INFO = {
 };
 
 export const NAV_LINKS = [
+  { id: "about", label: "About", labelId: "Tentang", href: "/#about" },
   { id: "work", label: "Work", labelId: "Karya", href: "/#work" },
   {
     id: "experience",
@@ -43,7 +44,7 @@ export const NAV_LINKS = [
     labelId: "Pengalaman",
     href: "/#experience",
   },
-  { id: "about", label: "About", labelId: "Tentang", href: "/#about" },
+  { id: "connect", label: "Connect", labelId: "Terhubung", href: "/#connect" },
 ];
 
 export const DEFAULT_SERVICES = [

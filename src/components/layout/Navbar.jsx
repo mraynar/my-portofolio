@@ -154,17 +154,9 @@ export function Navbar({ dark, toggleDark, info = {} }) {
           </button>
 
           <a
-            href="/#connect"
-            onClick={(e) => handleAnchor(e, "/#connect")}
-            className="editorial-btn-secondary shrink-0 whitespace-nowrap !px-3.5 text-sm lg:!px-4"
-          >
-            {t("nav_connect", "Connect")}
-          </a>
-
-          <a
             href="/#contact"
             onClick={(e) => handleAnchor(e, "/#contact")}
-            className="editorial-btn-primary shrink-0 whitespace-nowrap !px-3.5 text-sm lg:!px-5"
+            className="editorial-btn-primary ml-1 shrink-0 whitespace-nowrap"
           >
             {t("nav_start_project", "Start a project")}
           </a>
@@ -224,22 +216,13 @@ export function Navbar({ dark, toggleDark, info = {} }) {
                 {isEn ? link.label : link.labelId}
               </a>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2.5">
-              <a
-                href="/#connect"
-                onClick={(e) => handleAnchor(e, "/#connect")}
-                className="editorial-btn-secondary w-full"
-              >
-                {t("nav_connect", "Connect")}
-              </a>
-              <a
-                href="/#contact"
-                onClick={(e) => handleAnchor(e, "/#contact")}
-                className="editorial-btn-primary w-full"
-              >
-                {t("nav_start_project", "Start a project")}
-              </a>
-            </div>
+            <a
+              href="/#contact"
+              onClick={(e) => handleAnchor(e, "/#contact")}
+              className="editorial-btn-primary mt-3 w-full"
+            >
+              {t("nav_start_project", "Start a project")}
+            </a>
           </div>
         </div>
       ) : null}
