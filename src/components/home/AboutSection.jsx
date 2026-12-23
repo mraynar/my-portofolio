@@ -46,11 +46,20 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
               ) : null}
             </div>
 
-            <div className="editorial-invert-surface rounded-md border p-5 sm:p-6">
-              <div className="editorial-invert-muted mb-2 text-xs font-medium uppercase tracking-wider">
+            <div
+              className="rounded-md border p-5 sm:p-6"
+              style={{
+                borderColor: "var(--line)",
+                backgroundColor: "var(--surface-alt)",
+              }}
+            >
+              <div
+                className="mb-2 text-xs font-medium uppercase tracking-wider"
+                style={{ color: "var(--muted)" }}
+              >
                 {t("about_mindset_label", "Business mindset")}
               </div>
-              <p className="text-[17px] leading-[1.6]">
+              <p className="editorial-prose" style={{ color: "var(--ink)" }}>
                 {mindset}
               </p>
             </div>

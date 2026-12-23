@@ -71,7 +71,7 @@ export function ConnectSection({ info = {} }) {
         className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden px-4 text-center"
       >
         <span
-          className="font-serif-editorial max-w-[14ch] text-[clamp(4rem,13vw,10.5rem)] leading-[0.95] tracking-tight opacity-[0.06]"
+          className="font-serif-editorial max-w-[14ch] text-[clamp(4rem,13vw,10.5rem)] leading-[0.95] tracking-tight opacity-[0.045]"
           style={{ color: "var(--ink)" }}
         >
           {fullName}
@@ -132,7 +132,12 @@ export function ConnectSection({ info = {} }) {
                 href={info.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-pill-hover inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border px-6 text-sm font-medium sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border px-6 text-sm font-medium transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:w-auto"
+                style={{
+                  backgroundColor: "var(--canvas)",
+                  color: "var(--ink)",
+                  borderColor: "var(--line)",
+                }}
               >
                 <Icon name="linkedin" size={16} />
                 <span>{t("connect_linkedin_cta", "Connect on LinkedIn")}</span>
@@ -154,7 +159,12 @@ export function ConnectSection({ info = {} }) {
                   rel={external ? "noopener noreferrer" : undefined}
                   aria-label={item.label}
                   title={item.label}
-                  className="editorial-pill-hover inline-flex h-11 w-11 items-center justify-center rounded-full border"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
+                  style={{
+                    borderColor: "var(--line)",
+                    backgroundColor: "var(--canvas)",
+                    color: "var(--ink)",
+                  }}
                 >
                   <Icon name={item.icon} size={18} />
                 </a>
@@ -163,9 +173,12 @@ export function ConnectSection({ info = {} }) {
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors duration-150 ${
-                copied ? "editorial-invert-surface" : "editorial-pill-hover"
-              }`}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
+              style={{
+                borderColor: copied ? "var(--ink)" : "var(--line)",
+                backgroundColor: copied ? "var(--surface-alt)" : "var(--canvas)",
+                color: "var(--ink)",
+              }}
             >
               <Icon name={copied ? "check" : "copy"} size={14} />
               <span>{copied ? (isEn ? "Email copied" : "Email disalin") : emailAddress}</span>

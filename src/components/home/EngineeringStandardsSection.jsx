@@ -132,22 +132,26 @@ export function EngineeringStandardsSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(item.id)}
-                  className={`flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-4 text-left transition-colors duration-150 ${
-                    isSelected
-                      ? "editorial-invert-surface"
-                      : "hover:bg-[var(--surface-alt)]"
-                  }`}
+                  className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 px-3 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]"
+                  style={{
+                    backgroundColor: isSelected
+                      ? "var(--surface-alt)"
+                      : "transparent",
+                  }}
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
                     <span
-                      className={`font-mono text-xs tabular-nums ${
-                        isSelected ? "editorial-invert-muted" : ""
-                      }`}
-                      style={isSelected ? undefined : { color: "var(--muted)" }}
+                      className="font-mono text-xs tabular-nums"
+                      style={{
+                        color: isSelected ? "var(--ink)" : "var(--muted)",
+                      }}
                     >
                       {item.code}
                     </span>
-                    <span className="truncate text-base font-medium">
+                    <span
+                      className="truncate text-base font-medium"
+                      style={{ color: "var(--ink)" }}
+                    >
                       {title}
                     </span>
                   </div>
@@ -163,39 +167,56 @@ export function EngineeringStandardsSection() {
             })}
           </div>
 
-          <div className="editorial-invert-surface rounded-md border p-6 sm:p-8 lg:col-span-7">
+          <div
+            className="rounded-md border p-6 sm:p-8 lg:col-span-7"
+            style={{
+              borderColor: "var(--line)",
+              backgroundColor: "var(--surface)",
+            }}
+          >
             <div className="flex items-center justify-between gap-4">
               <span
                 className="inline-flex items-center gap-2 rounded border px-2.5 py-1 font-mono text-xs"
                 style={{
-                  borderColor: "var(--canvas)",
-                  backgroundColor: "var(--canvas)",
+                  borderColor: "var(--line)",
+                  backgroundColor: "var(--surface-alt)",
                   color: "var(--ink)",
                 }}
               >
                 <Icon name={active.icon} size={14} />
                 <span>{active.code}</span>
               </span>
-              <span className="editorial-invert-muted font-mono text-xs">
+              <span
+                className="font-mono text-xs"
+                style={{ color: "var(--muted)" }}
+              >
                 {isEn ? "Verified practice" : "Praktik terverifikasi"}
               </span>
             </div>
 
-            <h3 className="mt-5 text-xl font-medium tracking-tight sm:text-2xl">
+            <h3
+              className="mt-5 text-xl font-medium tracking-tight sm:text-2xl"
+              style={{ color: "var(--ink)" }}
+            >
               {activeTitle}
             </h3>
 
-            <p className="editorial-invert-muted mt-3 max-w-[65ch] text-[17px] leading-[1.6]">
-              {activeSummary}
-            </p>
+            <p className="editorial-prose mt-3">{activeSummary}</p>
 
-            <ul className="editorial-invert-line mt-6 divide-y border-t">
+            <ul
+              className="mt-6 divide-y border-t"
+              style={{ borderColor: "var(--line)" }}
+            >
               {activeChecks.map((check, idx) => (
                 <li
                   key={idx}
-                  className="editorial-invert-line flex items-start gap-3 py-3.5 text-sm leading-relaxed"
+                  className="flex items-start gap-3 py-3.5 text-sm leading-relaxed"
+                  style={{ borderColor: "var(--line)", color: "var(--ink)" }}
                 >
-                  <span className="mt-0.5 shrink-0">
+                  <span
+                    className="mt-0.5 shrink-0"
+                    style={{ color: "var(--ink)" }}
+                  >
                     <Icon name="check" size={16} />
                   </span>
                   <span>{check}</span>

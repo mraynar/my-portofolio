@@ -45,9 +45,9 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
                 <span
                   className="rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider"
                   style={{
-                    borderColor: "var(--ink)",
-                    backgroundColor: "var(--ink)",
-                    color: "var(--canvas)",
+                    borderColor: "var(--line)",
+                    backgroundColor: "var(--surface-alt)",
+                    color: "var(--ink)",
                   }}
                 >
                   {typeLabel}
@@ -63,11 +63,11 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
               </div>
 
               <span
-                className="inline-flex h-10 w-10 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border transition-colors duration-200 group-hover:border-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--canvas)]"
-                style={{ borderColor: "var(--line)", color: "var(--ink)" }}
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                style={{ color: "var(--muted)" }}
                 aria-hidden="true"
               >
-                <Icon name="arrow-up-right" size={15} />
+                <Icon name="arrow-up-right" size={16} />
               </span>
             </div>
 

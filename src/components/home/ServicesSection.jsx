@@ -43,38 +43,69 @@ export function ServicesSection({ services = [], onInquireService }) {
             return (
               <div
                 key={service.id || service.slug}
-                className="editorial-service-card flex flex-col justify-between rounded-md border p-6 sm:p-7"
+                className="flex flex-col justify-between rounded-md border p-6 transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-7"
+                style={{
+                  backgroundColor: "var(--surface)",
+                  borderColor: "var(--line)",
+                }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="svc-badge inline-flex h-10 w-10 items-center justify-center rounded-md border">
+                    <span
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border"
+                      style={{
+                        borderColor: "var(--line)",
+                        backgroundColor: "var(--surface-alt)",
+                        color: "var(--ink)",
+                      }}
+                    >
                       <Icon name={iconName} size={18} />
                     </span>
-                    <span className="svc-muted font-mono text-xs tabular-nums">
+                    <span
+                      className="font-mono text-xs tabular-nums"
+                      style={{ color: "var(--muted)" }}
+                    >
                       {num}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-medium tracking-tight">
+                  <h3
+                    className="mt-6 text-xl font-medium tracking-tight"
+                    style={{ color: "var(--ink)" }}
+                  >
                     {title}
                   </h3>
 
-                  <p className="mt-3 text-[15px] leading-relaxed">
+                  <p
+                    className="mt-3 text-[15px] leading-relaxed"
+                    style={{ color: "var(--ink)" }}
+                  >
                     {deliverable}
                   </p>
 
                   {outcome ? (
-                    <p className="svc-muted mt-2.5 text-sm leading-relaxed">
+                    <p
+                      className="mt-2.5 text-sm leading-relaxed"
+                      style={{ color: "var(--muted)" }}
+                    >
                       {outcome}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="svc-divider mt-6 border-t pt-5">
+                <div
+                  className="mt-6 border-t pt-5"
+                  style={{ borderColor: "var(--line)" }}
+                >
                   <button
                     type="button"
                     onClick={() => onInquireService?.(title)}
-                    className="svc-cta inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border px-4 text-xs font-medium"
+                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border px-4 text-xs font-medium transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
+                    style={{
+                      borderColor: "var(--line)",
+                      color: "var(--ink)",
+                      backgroundColor: "var(--canvas)",
+                    }}
                   >
                     <span>
                       {isEn ? "Discuss this service" : "Diskusikan layanan"}
