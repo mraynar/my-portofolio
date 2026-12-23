@@ -95,7 +95,7 @@ export async function getSiteSettings() {
   return { ...PERSONAL_INFO, workflowSteps: WORKFLOW_STEPS, ...cached };
 }
 
-// Persist site settings while safely dropping unmigrated additive columns
+// Persist site settings to Supabase before updating local cache
 export async function saveSiteSettings(id, fields) {
   const current = await getSiteSettings();
   const updated = {
@@ -103,7 +103,6 @@ export async function saveSiteSettings(id, fields) {
     ...fields,
     rawId: id || current.rawId || "default-site-settings",
   };
-  await setLocalItem(CACHE_KEYS.SETTINGS, updated);
 
   if (supabase) {
     const payload = {
@@ -158,31 +157,15 @@ export async function saveSiteSettings(id, fields) {
       : await supabase.from("site_settings").upsert(payload);
 
     if (error && (error.code === "42703" || error.message?.includes("column"))) {
-      const fallback = { ...payload };
-      [
-        "hero_headline_en",
-        "hero_subheadline_en",
-        "about_business_mindset",
-        "about_business_mindset_id",
-        "workflow_steps",
-        "experience_strip_title",
-        "experience_strip_title_id",
-        "experience_strip_limit",
-      ].forEach((col) => delete fallback[col]);
-      const retry = targetId
-        ? await supabase
-            .from("site_settings")
-            .update(fallback)
-            .eq("id", targetId)
-        : await supabase.from("site_settings").upsert(fallback);
-      if (retry.error) {
-        throw new Error(retry.error.message || "Failed to save settings.");
-      }
+      throw new Error(
+        "Database columns are missing in Supabase (code 42703). Run the v2 SQL migrations in Supabase SQL Editor first."
+      );
     } else if (error) {
       throw new Error(error.message || "Failed to save settings.");
     }
   }
 
+  await setLocalItem(CACHE_KEYS.SETTINGS, updated);
   notifyDataChanged();
   return updated;
 }
