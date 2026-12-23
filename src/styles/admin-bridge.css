@@ -1,0 +1,79 @@
+/* Temporary compatibility rules for existing v1 Admin screens */
+:root {
+  --ink-secondary: var(--muted);
+  --ink-muted: var(--muted);
+  --border: var(--line);
+  --shadow-color: transparent;
+  --google-blue: var(--ink);
+  --google-blue-hover: var(--ink);
+  --google-blue-bg: var(--surface-alt);
+  --google-blue-text: var(--ink);
+  --google-red: var(--danger);
+  --google-red-bg: var(--danger-bg);
+  --google-red-text: var(--danger);
+  --google-green: var(--ink);
+  --google-green-bg: var(--surface-alt);
+  --google-green-text: var(--ink);
+  --google-yellow: var(--muted);
+  --google-yellow-bg: var(--surface-alt);
+  --google-yellow-text: var(--ink);
+  --tint-blue: var(--surface-alt);
+  --tint-red: var(--danger-bg);
+  --tint-green: var(--surface-alt);
+  --tint-yellow: var(--surface-alt);
+}
+
+.neo-card,
+.neo-card-lg {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.neo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: var(--canvas);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.neo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.bg-code-tile,
+.google-bar {
+  display: none;
+}
+
+@keyframes adminSaveRevealAnim {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-save-reveal {
+  animation: adminSaveRevealAnim 180ms ease-out;
+}
