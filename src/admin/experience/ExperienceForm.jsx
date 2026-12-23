@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { Icon, MediaFrame } from "../../components";
 import {
   AdminPageHeader,
   AdminField,
   AdminStickyActions,
   AdminStatusBanner,
 } from "../ui/AdminPrimitives";
+import { ExperienceMediaFields } from "./ExperienceMediaFields";
 import ImageCropModal from "../ImageCropModal";
 import { uploadStorageFile } from "../../lib/supabase";
 
@@ -188,62 +188,12 @@ export function ExperienceForm({ initialItem, onSave, onCancel }) {
           />
         </AdminField>
 
-        <div className="grid grid-cols-1 gap-6 border-t pt-5 sm:grid-cols-2" style={{ borderColor: "var(--line)" }}>
-          <div className="space-y-3">
-            <AdminField label="Company Logo URL (monochrome strip)">
-              <input
-                type="text"
-                value={form.logoUrl || ""}
-                onChange={(e) => updateField("logoUrl", e.target.value)}
-                placeholder="https://..."
-                className="editorial-input"
-              />
-            </AdminField>
-            <label className="editorial-btn-secondary w-fit cursor-pointer text-xs">
-              <Icon name="upload" size={14} />
-              <span>{uploading ? "Uploading..." : "Crop & upload logo"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) setCropTarget({ file: f, field: "logoUrl", ratio: 1 });
-                  e.target.value = "";
-                }}
-                className="hidden"
-              />
-            </label>
-          </div>
-
-          <div className="space-y-3">
-            <AdminField label="Activity Photo URL (shown only when expanded)">
-              <input
-                type="text"
-                value={form.photo || ""}
-                onChange={(e) => updateField("photo", e.target.value)}
-                placeholder="https://..."
-                className="editorial-input"
-              />
-            </AdminField>
-            {form.photo ? (
-              <MediaFrame src={form.photo} alt={form.role || ""} ratioClass="aspect-[16/9]" />
-            ) : null}
-            <label className="editorial-btn-secondary w-fit cursor-pointer text-xs">
-              <Icon name="upload" size={14} />
-              <span>{uploading ? "Uploading..." : "Crop & upload photo"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) setCropTarget({ file: f, field: "photo", ratio: 16 / 9 });
-                  e.target.value = "";
-                }}
-                className="hidden"
-              />
-            </label>
-          </div>
-        </div>
+        <ExperienceMediaFields
+          form={form}
+          uploading={uploading}
+          updateField={updateField}
+          onCropTarget={setCropTarget}
+        />
 
         <AdminStickyActions
           onCancel={onCancel}

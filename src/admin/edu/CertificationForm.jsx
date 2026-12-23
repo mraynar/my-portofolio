@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Icon, MediaFrame } from "../../components";
+import { Icon } from "../../components";
 import { AdminField, AdminStickyActions } from "../ui/AdminPrimitives";
+import { AdminPhotoPreview } from "../ui/AdminPhotoPreview";
 import ImageCropModal from "../ImageCropModal";
 import { uploadStorageFile } from "../../lib/supabase";
 
@@ -149,11 +150,12 @@ export function CertificationForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
           <div className="sm:col-span-4">
-            <MediaFrame
+            <AdminPhotoPreview
               src={form.image}
               alt={form.title || "Certificate"}
               ratioClass="aspect-[4/3]"
               fallbackLabel="Optional photo"
+              onEdit={setCropFile}
             />
           </div>
           <div className="space-y-3 sm:col-span-8">
@@ -165,20 +167,32 @@ export function CertificationForm({
                 className="editorial-input"
               />
             </AdminField>
-            <label className="editorial-btn-secondary w-fit cursor-pointer text-xs">
-              <Icon name="upload" size={14} />
-              <span>{uploading ? "Uploading..." : "Crop & upload certificate"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) setCropFile(f);
-                  e.target.value = "";
-                }}
-                className="hidden"
-              />
-            </label>
+            <div className="flex flex-wrap gap-2">
+              <label className="editorial-btn-secondary w-fit cursor-pointer text-xs">
+                <Icon name="upload" size={14} />
+                <span>{uploading ? "Uploading..." : "Crop & upload certificate"}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) setCropFile(f);
+                    e.target.value = "";
+                  }}
+                  className="hidden"
+                />
+              </label>
+              {form.image ? (
+                <button
+                  type="button"
+                  onClick={() => setCropFile(form.image)}
+                  className="editorial-btn-secondary text-xs"
+                >
+                  <Icon name="crop" size={14} />
+                  <span>Edit / Crop</span>
+                </button>
+              ) : null}
+            </div>
           </div>
         </div>
 

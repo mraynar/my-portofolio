@@ -1,5 +1,6 @@
-import { Icon, MediaFrame } from "../../components";
+import { Icon } from "../../components";
 import { AdminField } from "../ui/AdminPrimitives";
+import { AdminPhotoPreview } from "../ui/AdminPhotoPreview";
 
 export function ProfileIdentityPanel({
   form,
@@ -94,11 +95,12 @@ export function ProfileIdentityPanel({
 
       <div className="grid grid-cols-1 gap-6 rounded-md border p-5 sm:grid-cols-12" style={{ borderColor: "var(--line)" }}>
         <div className="sm:col-span-4">
-          <MediaFrame
+          <AdminPhotoPreview
             src={form.avatar}
             alt={form.name || "About portrait"}
             ratioClass="aspect-[4/5]"
             fallbackLabel="About photo preview"
+            onEdit={onSelectPortrait}
           />
         </div>
         <div className="space-y-4 sm:col-span-8">
@@ -126,6 +128,16 @@ export function ProfileIdentityPanel({
                 className="hidden"
               />
             </label>
+            {form.avatar ? (
+              <button
+                type="button"
+                onClick={() => onSelectPortrait(form.avatar)}
+                className="editorial-btn-secondary text-sm"
+              >
+                <Icon name="crop" size={15} />
+                <span>Edit / Crop</span>
+              </button>
+            ) : null}
             <label className="editorial-btn-secondary cursor-pointer text-sm">
               <Icon name="file" size={15} />
               <span>Upload CV (PDF)</span>
@@ -142,11 +154,12 @@ export function ProfileIdentityPanel({
 
       <div className="grid grid-cols-1 gap-6 rounded-md border p-5 sm:grid-cols-12" style={{ borderColor: "var(--line)" }}>
         <div className="sm:col-span-4">
-          <MediaFrame
+          <AdminPhotoPreview
             src={form.connectAvatar}
             alt={form.name || "Connect avatar"}
             ratioClass="aspect-square rounded-full"
             fallbackLabel="Connect avatar preview"
+            onEdit={onSelectConnectAvatar}
           />
         </div>
         <div className="space-y-4 sm:col-span-8">
@@ -174,6 +187,16 @@ export function ProfileIdentityPanel({
                 className="hidden"
               />
             </label>
+            {form.connectAvatar ? (
+              <button
+                type="button"
+                onClick={() => onSelectConnectAvatar(form.connectAvatar)}
+                className="editorial-btn-secondary text-sm"
+              >
+                <Icon name="crop" size={15} />
+                <span>Edit / Crop</span>
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

@@ -62,7 +62,13 @@ export default function ImageCropModal({
             };
             reader.readAsDataURL(blob);
           })
-          .catch(() => {});
+          .catch(() => {
+            if (active) {
+              setErrorText(
+                "Could not load remote URL for cropping. Upload a local file instead."
+              );
+            }
+          });
       }
       return undefined;
     }

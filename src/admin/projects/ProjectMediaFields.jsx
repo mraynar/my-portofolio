@@ -1,5 +1,6 @@
-import { Icon, MediaFrame } from "../../components";
+import { Icon } from "../../components";
 import { AdminField } from "../ui/AdminPrimitives";
+import { AdminPhotoPreview } from "../ui/AdminPhotoPreview";
 
 export function ProjectMediaFields({
   title,
@@ -11,10 +12,11 @@ export function ProjectMediaFields({
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
       <div className="sm:col-span-5">
-        <MediaFrame
+        <AdminPhotoPreview
           src={image}
           alt={title || "Project thumbnail"}
           fallbackLabel="No screenshot uploaded"
+          onEdit={onSelectFile}
         />
       </div>
       <div className="space-y-4 sm:col-span-7">
@@ -27,20 +29,32 @@ export function ProjectMediaFields({
             className="editorial-input"
           />
         </AdminField>
-        <label className="editorial-btn-secondary w-fit cursor-pointer text-sm">
-          <Icon name="upload" size={15} />
-          <span>{uploading ? "Uploading..." : "Crop & upload screenshot"}</span>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) onSelectFile(f);
-              e.target.value = "";
-            }}
-            className="hidden"
-          />
-        </label>
+        <div className="flex flex-wrap gap-3">
+          <label className="editorial-btn-secondary w-fit cursor-pointer text-sm">
+            <Icon name="upload" size={15} />
+            <span>{uploading ? "Uploading..." : "Crop & upload screenshot"}</span>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) onSelectFile(f);
+                e.target.value = "";
+              }}
+              className="hidden"
+            />
+          </label>
+          {image ? (
+            <button
+              type="button"
+              onClick={() => onSelectFile(image)}
+              className="editorial-btn-secondary text-sm"
+            >
+              <Icon name="crop" size={15} />
+              <span>Edit / Crop</span>
+            </button>
+          ) : null}
+        </div>
       </div>
     </div>
   );
