@@ -18,9 +18,9 @@ function OrgBadge({ exp }) {
 
   return (
     <div
-      className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded border text-xs font-medium"
+      className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border text-xs font-medium"
       style={{
-        backgroundColor: "var(--surface-alt)",
+        backgroundColor: showImg ? "#ffffff" : "var(--surface-alt)",
         borderColor: "var(--line)",
         color: "var(--muted)",
       }}
@@ -28,10 +28,10 @@ function OrgBadge({ exp }) {
       {showImg ? (
         <img
           src={exp.logoUrl}
-          alt=""
+          alt={exp.org || ""}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="mono-logo-mark mono-logo-invert h-5 w-5 object-contain"
+          className="h-full w-full object-cover"
         />
       ) : (
         <span>{initials || "-"}</span>
