@@ -48,18 +48,28 @@ export function isInternshipExperience(item) {
 }
 
 export function isProgramExperience(item) {
+  const typeText = String(item?.type || "").trim().toLowerCase();
   const combined = [item?.type, item?.category, item?.role, item?.org]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
-  return (
+  if (
     combined.includes("dicoding") ||
     combined.includes("asah") ||
-    combined.includes("cohort") ||
-    combined.includes("program") ||
-    combined.includes("kepemimpinan") ||
-    combined.includes("bootcamp")
-  );
+    /\bcohort(s)?\b/.test(combined) ||
+    /\bbootcamp(s)?\b/.test(combined)
+  ) {
+    return true;
+  }
+  if (
+    typeText === "organisasi" ||
+    typeText === "organization" ||
+    typeText === "komunitas" ||
+    typeText === "community"
+  ) {
+    return false;
+  }
+  return /\bprogram(s)?\b/.test(combined) || combined.includes("kepemimpinan");
 }
 
 export function parseExperienceDate(item) {
