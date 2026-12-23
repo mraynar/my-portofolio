@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Container, Section } from "../ui/LayoutPrimitives";
-import { ProjectCard } from "../legacy/LegacyBridgeComponents";
+import { ProjectCard } from "../ui/ProjectCard";
 import { Icon } from "../icons/Icon";
 import { useLanguage } from "../../context/LanguageContext";
 

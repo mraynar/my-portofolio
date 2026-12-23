@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Container, Pagination, Icon } from "./components";
-import { ProjectCard } from "./components/legacy/LegacyBridgeComponents";
+import { ProjectCard } from "./components/ui/ProjectCard";
 import { PROJECTS } from "./data";
 import { useLanguage } from "./context/LanguageContext";
 import { translateProject } from "./lib/translations";
