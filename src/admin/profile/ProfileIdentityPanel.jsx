@@ -73,6 +73,27 @@ export function ProfileIdentityPanel({
       </AdminField>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label="Hero Discipline Tagline (EN)">
+          <input
+            type="text"
+            value={form.heroMetaEn || ""}
+            onChange={(e) => updateField("heroMetaEn", e.target.value)}
+            placeholder="Web & Mobile Engineering"
+            className="editorial-input"
+          />
+        </AdminField>
+        <AdminField label="Hero Discipline Tagline (ID)">
+          <input
+            type="text"
+            value={form.heroMetaId || ""}
+            onChange={(e) => updateField("heroMetaId", e.target.value)}
+            placeholder="Rekayasa Web & Mobile"
+            className="editorial-input"
+          />
+        </AdminField>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AdminField label="Home Highlight Strip Label (EN)">
           <input
             type="text"

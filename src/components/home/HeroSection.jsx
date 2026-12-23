@@ -13,8 +13,8 @@ export function HeroSection({ info = {} }) {
     ? info.heroSubheadlineEn || t("hero_support")
     : t("hero_support");
   const roleLabel = isEn
-    ? "Web & Mobile Engineering"
-    : "Rekayasa Web & Mobile";
+    ? info.heroMetaEn || "Web & Mobile Engineering"
+    : info.heroMetaId || "Rekayasa Web & Mobile";
   const location = info.location || "Surabaya, Indonesia";
 
   const scrollToSection = (e, id) => {

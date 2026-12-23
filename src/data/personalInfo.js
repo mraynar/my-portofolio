@@ -18,6 +18,8 @@ export const PERSONAL_INFO = {
   heroHeadlineEn: "I build web and mobile apps that solve real business problems.",
   heroSubheadlineEn:
     "I'm Muhammad Raynar Hammam, a Web & Mobile Developer based in Surabaya partnering with founders and teams to ship dependable products.",
+  heroMetaEn: "Web & Mobile Engineering",
+  heroMetaId: "Rekayasa Web & Mobile",
   valueProp:
     "I'm Muhammad Raynar Hammam, a Web & Mobile Developer based in Surabaya partnering with founders and teams to ship dependable products.",
   aboutP1:

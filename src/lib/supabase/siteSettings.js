@@ -19,6 +19,10 @@ function mapSettingsRow(data, cached = {}) {
     heroHeadlineEn: data.hero_headline_en || PERSONAL_INFO.heroHeadlineEn,
     heroSubheadlineEn:
       data.hero_subheadline_en || PERSONAL_INFO.heroSubheadlineEn,
+    heroMetaEn:
+      data.hero_meta_en || cached.heroMetaEn || PERSONAL_INFO.heroMetaEn,
+    heroMetaId:
+      data.hero_meta_id || cached.heroMetaId || PERSONAL_INFO.heroMetaId,
     valueProp: data.value_prop || PERSONAL_INFO.valueProp,
     university: data.university || PERSONAL_INFO.university,
     avatar: data.photo_url || "",
@@ -117,6 +121,8 @@ export async function saveSiteSettings(id, fields) {
         fields.heroHeadlineEn ?? updated.heroHeadlineEn ?? null,
       hero_subheadline_en:
         fields.heroSubheadlineEn ?? updated.heroSubheadlineEn ?? null,
+      hero_meta_en: fields.heroMetaEn ?? updated.heroMetaEn ?? null,
+      hero_meta_id: fields.heroMetaId ?? updated.heroMetaId ?? null,
       code_card_title: fields.codeCardTitle || updated.codeCardTitle || "",
       value_prop: fields.valueProp || updated.valueProp || "",
       university: fields.university || updated.university || "",
@@ -159,9 +165,11 @@ export async function saveSiteSettings(id, fields) {
       : await supabase.from("site_settings").upsert(payload);
 
     if (error && (error.code === "42703" || error.message?.includes("column"))) {
-      if (error.message?.includes("connect_avatar_url")) {
+      const optionalCols = ["connect_avatar_url", "hero_meta_en", "hero_meta_id"];
+      const matchedCol = optionalCols.find((col) => error.message?.includes(col));
+      if (matchedCol) {
         const fallback = { ...payload };
-        delete fallback.connect_avatar_url;
+        optionalCols.forEach((col) => delete fallback[col]);
         const retry = targetId
           ? await supabase.from("site_settings").update(fallback).eq("id", targetId)
           : await supabase.from("site_settings").upsert(fallback);
@@ -170,9 +178,12 @@ export async function saveSiteSettings(id, fields) {
         }
         await setLocalItem(CACHE_KEYS.SETTINGS, updated);
         notifyDataChanged();
-        if (String(payload.connect_avatar_url || "").trim()) {
+        const hadCustomOptional = optionalCols.some(
+          (col) => error.message?.includes(col) && String(payload[col] || "").trim()
+        );
+        if (hadCustomOptional) {
           throw new Error(
-            "Other profile changes saved, but column connect_avatar_url is missing. Run: ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS connect_avatar_url text;"
+            `Other profile changes saved, but column ${matchedCol} is missing in Supabase.`
           );
         }
         return updated;
