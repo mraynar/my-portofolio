@@ -155,12 +155,94 @@ footer[id] {
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .editorial-btn-secondary:hover {
   border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--canvas);
+}
+
+.editorial-invert-surface {
+  background-color: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.editorial-invert-muted {
+  color: var(--canvas);
+  opacity: 0.78;
+}
+
+.editorial-invert-line {
+  border-color: color-mix(in srgb, var(--canvas) 22%, transparent);
+}
+
+.editorial-pill-hover {
+  background-color: var(--canvas);
+  color: var(--ink);
+  border-color: var(--line);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.editorial-pill-hover:hover {
+  background-color: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.editorial-service-card {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.editorial-service-card .svc-muted {
+  color: var(--muted);
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.editorial-service-card .svc-divider {
+  border-color: var(--line);
+  transition: border-color 200ms ease;
+}
+
+.editorial-service-card .svc-badge {
+  background-color: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.editorial-service-card .svc-cta {
   background-color: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--line);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.editorial-service-card:hover {
+  background-color: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.editorial-service-card:hover .svc-muted {
+  color: var(--canvas);
+  opacity: 0.78;
+}
+
+.editorial-service-card:hover .svc-divider {
+  border-color: color-mix(in srgb, var(--canvas) 22%, transparent);
+}
+
+.editorial-service-card:hover .svc-badge,
+.editorial-service-card:hover .svc-cta {
+  background-color: var(--canvas);
+  color: var(--ink);
+  border-color: var(--canvas);
 }
 
 .editorial-input {

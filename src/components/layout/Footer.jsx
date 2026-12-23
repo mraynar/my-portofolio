@@ -34,14 +34,7 @@ export function Footer({ info: rawInfo = {} }) {
   ].filter((item) => Boolean(item.href));
 
   return (
-    <footer
-      className="border-t py-10 sm:py-12"
-      style={{
-        backgroundColor: "var(--canvas)",
-        borderColor: "var(--line)",
-        color: "var(--ink)",
-      }}
-    >
+    <footer className="editorial-invert-surface border-t py-12 sm:py-16">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -50,10 +43,9 @@ export function Footer({ info: rawInfo = {} }) {
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-px w-8 sm:inline-block"
-              style={{ backgroundColor: "var(--line)" }}
+              className="editorial-invert-line hidden h-px w-8 border-t sm:inline-block"
             />
-            <span style={{ color: "var(--muted)" }}>
+            <span className="editorial-invert-muted">
               {isEn ? "Let's build together" : "Mari membangun bersama"}
             </span>
           </div>
@@ -69,11 +61,7 @@ export function Footer({ info: rawInfo = {} }) {
                   rel={external ? "noopener noreferrer" : undefined}
                   aria-label={item.label}
                   title={item.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-150 hover:border-[var(--ink)]"
-                  style={{
-                    borderColor: "var(--line)",
-                    color: "var(--ink)",
-                  }}
+                  className="editorial-invert-line inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-150 hover:border-[var(--canvas)] hover:bg-[var(--canvas)] hover:text-[var(--ink)]"
                 >
                   <Icon name={item.icon} size={18} />
                 </a>
@@ -84,15 +72,13 @@ export function Footer({ info: rawInfo = {} }) {
           <div className="flex flex-wrap items-center gap-5 text-sm">
             <Link
               to="/projects"
-              className="inline-flex min-h-[44px] items-center hover:underline"
-              style={{ color: "var(--muted)" }}
+              className="editorial-invert-muted inline-flex min-h-[44px] items-center transition-opacity duration-150 hover:opacity-100"
             >
               {t("nav_work", "Work")}
             </Link>
             <Link
               to="/experience"
-              className="inline-flex min-h-[44px] items-center hover:underline"
-              style={{ color: "var(--muted)" }}
+              className="editorial-invert-muted inline-flex min-h-[44px] items-center transition-opacity duration-150 hover:opacity-100"
             >
               {t("nav_experience", "Experience")}
             </Link>
@@ -100,7 +86,6 @@ export function Footer({ info: rawInfo = {} }) {
               type="button"
               onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "smooth" })}
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-medium transition-opacity duration-150 hover:opacity-75"
-              style={{ color: "var(--ink)" }}
             >
               <span>{t("footer_back_to_top", "Back to top")}</span>
               <Icon name="arrow-up" size={14} />
@@ -108,10 +93,7 @@ export function Footer({ info: rawInfo = {} }) {
           </div>
         </div>
 
-        <div
-          className="mt-8 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center"
-          style={{ borderColor: "var(--line)", color: "var(--muted)" }}
-        >
+        <div className="editorial-invert-line editorial-invert-muted mt-8 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center">
           <span>
             {year} {info.name || "Muhammad Raynar Hammam"}.{" "}
             {t("footer_rights", "All rights reserved.")}
