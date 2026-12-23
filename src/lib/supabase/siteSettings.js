@@ -159,8 +159,27 @@ export async function saveSiteSettings(id, fields) {
       : await supabase.from("site_settings").upsert(payload);
 
     if (error && (error.code === "42703" || error.message?.includes("column"))) {
+      if (error.message?.includes("connect_avatar_url")) {
+        const fallback = { ...payload };
+        delete fallback.connect_avatar_url;
+        const retry = targetId
+          ? await supabase.from("site_settings").update(fallback).eq("id", targetId)
+          : await supabase.from("site_settings").upsert(fallback);
+        if (retry.error) {
+          throw new Error(retry.error.message || "Failed to save settings.");
+        }
+        await setLocalItem(CACHE_KEYS.SETTINGS, updated);
+        notifyDataChanged();
+        if (String(payload.connect_avatar_url || "").trim()) {
+          throw new Error(
+            "Other profile changes saved, but column connect_avatar_url is missing. Run: ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS connect_avatar_url text;"
+          );
+        }
+        return updated;
+      }
       throw new Error(
-        "Database columns are missing in Supabase (code 42703). Run the v2 SQL migrations in Supabase SQL Editor first."
+        error.message ||
+          "Database columns are missing in Supabase (code 42703). Run the v2 SQL migrations in Supabase SQL Editor first."
       );
     } else if (error) {
       throw new Error(error.message || "Failed to save settings.");
