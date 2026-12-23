@@ -6,6 +6,7 @@ export function ProfileIdentityPanel({
   updateField,
   uploading,
   onSelectPortrait,
+  onSelectConnectAvatar,
   onUploadCv,
 }) {
   return (
@@ -91,17 +92,17 @@ export function ProfileIdentityPanel({
         </AdminField>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 rounded-md border p-5 sm:grid-cols-12" style={{ borderColor: "var(--line)" }}>
         <div className="sm:col-span-4">
           <MediaFrame
             src={form.avatar}
-            alt={form.name || "Portrait"}
+            alt={form.name || "About portrait"}
             ratioClass="aspect-[4/5]"
-            fallbackLabel="Portrait preview"
+            fallbackLabel="About photo preview"
           />
         </div>
         <div className="space-y-4 sm:col-span-8">
-          <AdminField label="Portrait Image URL">
+          <AdminField label="About Portrait URL (Photo 1)">
             <input
               type="text"
               value={form.avatar || ""}
@@ -113,7 +114,7 @@ export function ProfileIdentityPanel({
           <div className="flex flex-wrap gap-3">
             <label className="editorial-btn-secondary cursor-pointer text-sm">
               <Icon name="upload" size={15} />
-              <span>{uploading ? "Uploading..." : "Upload portrait"}</span>
+              <span>{uploading ? "Uploading..." : "Upload About photo"}</span>
               <input
                 type="file"
                 accept="image/*"
@@ -132,6 +133,44 @@ export function ProfileIdentityPanel({
                 type="file"
                 accept="application/pdf"
                 onChange={onUploadCv}
+                className="hidden"
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 rounded-md border p-5 sm:grid-cols-12" style={{ borderColor: "var(--line)" }}>
+        <div className="sm:col-span-4">
+          <MediaFrame
+            src={form.connectAvatar}
+            alt={form.name || "Connect avatar"}
+            ratioClass="aspect-square rounded-full"
+            fallbackLabel="Connect avatar preview"
+          />
+        </div>
+        <div className="space-y-4 sm:col-span-8">
+          <AdminField label="Let's Connect Profile Photo URL (Photo 2)">
+            <input
+              type="text"
+              value={form.connectAvatar || ""}
+              onChange={(e) => updateField("connectAvatar", e.target.value)}
+              placeholder="https://... (defaults to Photo 1 if empty)"
+              className="editorial-input"
+            />
+          </AdminField>
+          <div className="flex flex-wrap gap-3">
+            <label className="editorial-btn-secondary cursor-pointer text-sm">
+              <Icon name="upload" size={15} />
+              <span>{uploading ? "Uploading..." : "Upload Connect photo"}</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onSelectConnectAvatar(f);
+                  e.target.value = "";
+                }}
                 className="hidden"
               />
             </label>

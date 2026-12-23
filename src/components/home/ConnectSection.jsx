@@ -10,7 +10,8 @@ export function ConnectSection({ info = {} }) {
   const isEn = language === "en";
   const emailAddress = info.email || "raynarham23@gmail.com";
   const fullName = info.name || "Muhammad Raynar Hammam";
-  const showAvatar = Boolean(info.avatar && String(info.avatar).trim()) && !imgFailed;
+  const avatarSrc = info.connectAvatar || info.avatar;
+  const showAvatar = Boolean(avatarSrc && String(avatarSrc).trim()) && !imgFailed;
 
   const copyEmail = async () => {
     try {
@@ -81,7 +82,7 @@ export function ConnectSection({ info = {} }) {
         <div className="mx-auto flex max-w-xl flex-col items-center text-center">
           {showAvatar ? (
             <img
-              src={info.avatar}
+              src={avatarSrc}
               alt={fullName}
               loading="lazy"
               onError={() => setImgFailed(true)}

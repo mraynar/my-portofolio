@@ -21,7 +21,7 @@ export default function AdminProfile({ initialSettings, onSaved }) {
   const [subTab, setSubTab] = useState("identity");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [cropFile, setCropFile] = useState(null);
+  const [cropTarget, setCropTarget] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -50,15 +50,18 @@ export default function AdminProfile({ initialSettings, onSaved }) {
   };
 
   const handleCropConfirm = async (file) => {
-    setCropFile(null);
+    const target = cropTarget;
+    setCropTarget(null);
+    if (!target) return;
     setUploading(true);
     setErrorMsg("");
     try {
-      const url = await uploadStorageFile("media", `profile/avatar-${Date.now()}.jpg`, file);
-      updateField("avatar", url);
-      setFeedback({ type: "success", text: "Portrait uploaded. Click Save profile to publish." });
+      const prefix = target.field === "connectAvatar" ? "connect" : "avatar";
+      const url = await uploadStorageFile("media", `profile/${prefix}-${Date.now()}.jpg`, file);
+      updateField(target.field, url);
+      setFeedback({ type: "success", text: `${target.label} uploaded. Click Save profile to publish.` });
     } catch (err) {
-      setErrorMsg(err?.message || "Failed to upload portrait photo.");
+      setErrorMsg(err?.message || "Failed to upload photo.");
     } finally {
       setUploading(false);
     }
@@ -127,7 +130,24 @@ export default function AdminProfile({ initialSettings, onSaved }) {
             form={form}
             updateField={updateField}
             uploading={uploading}
-            onSelectPortrait={setCropFile}
+            onSelectPortrait={(file) =>
+              setCropTarget({
+                file,
+                field: "avatar",
+                aspectRatio: 4 / 5,
+                title: "Crop About portrait photo",
+                label: "About photo",
+              })
+            }
+            onSelectConnectAvatar={(file) =>
+              setCropTarget({
+                file,
+                field: "connectAvatar",
+                aspectRatio: 1,
+                title: "Crop Let's connect profile photo",
+                label: "Connect photo",
+              })
+            }
             onUploadCv={handleCvUpload}
           />
         ) : null}
@@ -224,13 +244,13 @@ export default function AdminProfile({ initialSettings, onSaved }) {
         <AdminStickyActions isSaving={saving} saveLabel="Save profile" />
       </form>
 
-      {cropFile ? (
+      {cropTarget ? (
         <ImageCropModal
-          file={cropFile}
-          aspectRatio={4 / 5}
-          title="Crop portrait photo"
+          file={cropTarget.file}
+          aspectRatio={cropTarget.aspectRatio}
+          title={cropTarget.title}
           onConfirm={handleCropConfirm}
-          onCancel={() => setCropFile(null)}
+          onCancel={() => setCropTarget(null)}
         />
       ) : null}
     </div>

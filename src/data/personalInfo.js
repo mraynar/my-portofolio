@@ -14,6 +14,7 @@ export const PERSONAL_INFO = {
   cvUrl:
     "https://drive.google.com/file/d/1pq52Be_s4RBNsxYBBS2YEAFgtYxQjrbi/view?usp=sharing",
   avatar: "",
+  connectAvatar: "",
   heroHeadlineEn: "I build web and mobile apps that solve real business problems.",
   heroSubheadlineEn:
     "I'm Muhammad Raynar Hammam, a Web & Mobile Developer based in Surabaya partnering with founders and teams to ship dependable products.",
