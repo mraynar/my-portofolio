@@ -1,380 +1,274 @@
-import { useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import {
-  Container,
-  ExpCard,
-  CareerPathwayBridge,
-  RoadTrack,
-  Cluster,
-  Card,
-  Chip,
-  Icon,
-} from "./components";
+import { Container, Icon, ImageLightboxModal } from "./components";
 import {
   EXPERIENCE,
   EDUCATION,
   isInternshipExperience,
+  isProgramExperience,
   sortExperiencesLatestFirst,
 } from "./data";
 import { useLanguage } from "./context/LanguageContext";
 import {
   translateExperience,
   translateEducation,
-  translateInfo,
+  translateCertification,
 } from "./lib/translations";
+
+function ExperienceRowGroup({ title, items = [], onPreviewPhoto }) {
+  const [openId, setOpenId] = useState(null);
+  if (items.length === 0) return null;
+
+  return (
+    <section className="pt-14 sm:pt-16">
+      <h2 className="editorial-h2 mb-6">{title}</h2>
+      <div
+        className="divide-y border-t border-b"
+        style={{ borderColor: "var(--line)" }}
+      >
+        {items.map((exp, idx) => {
+          const rowKey = exp.id || `${title}-${idx}`;
+          const isOpen = openId === rowKey;
+          return (
+            <div key={rowKey}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenId(isOpen ? null : rowKey)}
+                className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]/50"
+              >
+                <div className="min-w-0">
+                  <div className="text-base font-medium" style={{ color: "var(--ink)" }}>
+                    {exp.role}
+                  </div>
+                  <div className="text-sm" style={{ color: "var(--muted)" }}>
+                    {exp.org}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-3">
+                  <span className="hidden text-sm tabular-nums sm:inline" style={{ color: "var(--muted)" }}>
+                    {exp.period}
+                  </span>
+                  <Icon
+                    name="chevron-down"
+                    size={16}
+                    className={`transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                  />
+                </div>
+              </button>
+
+              {isOpen ? (
+                <div
+                  className="border-t py-4 sm:pl-2"
+                  style={{ borderColor: "var(--line)" }}
+                >
+                  <div className="mb-2 text-xs tabular-nums sm:hidden" style={{ color: "var(--muted)" }}>
+                    {exp.period}
+                  </div>
+                  {exp.summary ? (
+                    <p className="editorial-prose text-sm">{exp.summary}</p>
+                  ) : null}
+                  {Array.isArray(exp.bullets) && exp.bullets.length > 0 ? (
+                    <ul className="mt-2 space-y-1.5 text-[15px]" style={{ color: "var(--muted)" }}>
+                      {exp.bullets.map((b, bIdx) => (
+                        <li key={bIdx}>- {b}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {exp.photo ? (
+                    <button
+                      type="button"
+                      onClick={() => onPreviewPhoto({ src: exp.photo, alt: exp.photoAlt || exp.role })}
+                      className="editorial-btn-secondary mt-4 text-xs"
+                    >
+                      <Icon name="eye" size={14} />
+                      <span>{exp.photoAlt || "Documentation photo"}</span>
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function ExperiencePage({
   experience = EXPERIENCE,
   education = EDUCATION,
-  info = {},
+  certifications = [],
 }) {
   const { t, language } = useLanguage();
-  const localizedInfo = useMemo(
-    () => translateInfo(info, language),
-    [info, language]
-  );
-  const localizedExperience = useMemo(
-    () => (experience || []).map((e) => translateExperience(e, language)),
+  const isEn = language === "en";
+  const [lightbox, setLightbox] = useState(null);
+
+  const localizedExp = useMemo(
+    () =>
+      sortExperiencesLatestFirst(
+        (experience || []).map((e) => translateExperience(e, language))
+      ),
     [experience, language]
   );
-  const localizedEducation = useMemo(
+
+  const internships = localizedExp.filter(isInternshipExperience);
+  const programs = localizedExp.filter(
+    (e) => !isInternshipExperience(e) && isProgramExperience(e)
+  );
+  const organizations = localizedExp.filter(
+    (e) => !isInternshipExperience(e) && !isProgramExperience(e)
+  );
+
+  const localizedEdu = useMemo(
     () => (education || []).map((e) => translateEducation(e, language)),
     [education, language]
   );
-  const sortedAll = sortExperiencesLatestFirst(localizedExperience);
-  const internships = sortedAll.filter(isInternshipExperience);
-  const organizations = sortedAll.filter((item) => !isInternshipExperience(item));
+
+  const localizedCerts = useMemo(
+    () => (certifications || []).map((c) => translateCertification(c, language)),
+    [certifications, language]
+  );
+
   return (
-    <main
-      className="min-h-screen pt-16 sm:pt-20 pb-20 relative"
-      style={{ backgroundColor: "transparent" }}
-    >
-      {/* Header banner */}
-      <section
-        className="pt-6 pb-10 sm:pt-8 sm:pb-12 border-b-2 mb-8"
-        style={{
-          backgroundColor: "var(--surface)",
-          borderColor: "var(--border)",
-        }}
-      >
-        <Container>
-          <Cluster
-            gap={8}
-            className="mb-4 text-xs sm:text-sm font-bold font-mono uppercase"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            <Link
-              to="/#home"
-              className="hover:underline flex items-center gap-1.5"
-              style={{ color: "var(--google-blue)" }}
-            >
-              <Icon name="arrow-left" size={16} />
-              {t("nav_home")}
-            </Link>
-            <span>/</span>
-            <span>{t("exp_page_crumb")}</span>
-          </Cluster>
-
-          <h1
-            className="font-extrabold tracking-tight mb-4"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2.4rem, 5vw, 4rem)",
-              lineHeight: 1.12,
-              color: "var(--ink)",
-            }}
-          >
-            {localizedInfo.expTitle || t("exp_page_title_1")}{" "}
-            <span style={{ color: "var(--google-blue)" }}>
-              {localizedInfo.expTitleAccent || t("exp_page_title_2")}
-            </span>
-          </h1>
-
-          <p
-            className="text-base sm:text-lg lg:text-xl max-w-3xl leading-relaxed"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            {localizedInfo.expSubtitle || t("exp_page_desc")}
-          </p>
-        </Container>
-      </section>
-
-      {/* Experience list */}
+    <div className="pt-12 pb-20 sm:pt-20 sm:pb-28">
       <Container>
-        <div className="w-full space-y-12">
-          {/* Internship and professional experience placed first */}
-          <div className="space-y-6">
-            <div
-              className="p-4 sm:p-5 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                boxShadow: "3px 3px 0 var(--shadow-color)",
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-xl border-2 border-[var(--border)] flex items-center justify-center shrink-0"
-                  style={{
-                    backgroundColor: "var(--google-blue-bg)",
-                    color: "var(--google-blue)",
-                  }}
-                >
-                  <Icon name="briefcase" size={20} />
-                </div>
-                <div>
-                  <h2
-                    className="font-extrabold text-base sm:text-lg"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    {t("exp_internship_title")}
-                  </h2>
-                  <p
-                    className="text-xs sm:text-sm font-medium"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {t("exp_internship_desc")}
-                  </p>
-                </div>
-              </div>
-              <span
-                className="neo-badge text-xs font-mono font-bold self-start sm:self-auto"
-                style={{
-                  backgroundColor: "var(--google-blue-bg)",
-                  color: "var(--google-blue-text)",
-                  borderColor: "var(--google-blue)",
-                }}
-              >
-                {internships.length} {t("exp_milestones")}
-              </span>
-            </div>
-
-            <div className="relative">
-              {internships.length === 0 ? (
-                <Card variant="flat" className="p-8 text-center">
-                  <p
-                    className="text-sm font-bold"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {language === "en"
-                      ? "No internship records published yet."
-                      : "Belum ada pengalaman magang yang dipublikasikan."}
-                  </p>
-                </Card>
-              ) : (
-                <>
-                  <RoadTrack />
-                  {internships.map((item, idx) => (
-                    <ExpCard
-                      key={item.id || item.role + item.org}
-                      item={item}
-                      index={idx}
-                      isLeft={idx % 2 === 0}
-                      customIndex={idx + 1}
-                    />
-                  ))}
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Continuous career progression connector between sections */}
-          <CareerPathwayBridge
-            kicker={t("exp_bridge_kicker")}
-            title={t("exp_bridge_title")}
-            description={t("exp_bridge_desc")}
-          />
-
-          {/* Section 2: Campus and leadership organizations (Placed below) */}
-          <div className="space-y-6">
-            <div
-              className="p-4 sm:p-5 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                boxShadow: "3px 3px 0 var(--shadow-color)",
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-xl border-2 border-[var(--border)] flex items-center justify-center shrink-0"
-                  style={{
-                    backgroundColor: "var(--google-green-bg)",
-                    color: "var(--google-green)",
-                  }}
-                >
-                  <Icon name="users" size={20} />
-                </div>
-                <div>
-                  <h2
-                    className="font-extrabold text-base sm:text-lg"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    {t("exp_org_title")}
-                  </h2>
-                  <p
-                    className="text-xs sm:text-sm font-medium"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {t("exp_org_desc")}
-                  </p>
-                </div>
-              </div>
-              <span
-                className="neo-badge text-xs font-mono font-bold self-start sm:self-auto"
-                style={{
-                  backgroundColor: "var(--google-green-bg)",
-                  color: "var(--google-green-text)",
-                  borderColor: "var(--google-green)",
-                }}
-              >
-                {organizations.length} {t("exp_milestones")}
-              </span>
-            </div>
-
-            <div className="relative">
-              {organizations.length === 0 ? (
-                <Card variant="flat" className="p-8 text-center">
-                  <p
-                    className="text-sm font-bold"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {language === "en"
-                      ? "No organization records published yet."
-                      : "Belum ada pengalaman organisasi yang dipublikasikan."}
-                  </p>
-                </Card>
-              ) : (
-                <>
-                  <RoadTrack />
-                  {organizations.map((item, idx) => (
-                    <ExpCard
-                      key={item.id || item.role + item.org}
-                      item={item}
-                      index={idx}
-                      isLeft={idx % 2 === 0}
-                      customIndex={internships.length + idx + 1}
-                    />
-                  ))}
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Education section */}
-          <div
-            className="pt-10 border-t-2 space-y-6"
-            style={{ borderColor: "var(--border)" }}
+        <div
+          className="border-b pb-10 sm:pb-14"
+          style={{ borderColor: "var(--line)" }}
+        >
+          <Link
+            to="/"
+            className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-sm hover:underline"
+            style={{ color: "var(--muted)" }}
           >
-            <h2
-              className="text-xs sm:text-sm font-bold tracking-wider font-mono uppercase"
-              style={{ color: "var(--google-blue)" }}
+            <Icon name="arrow-left" size={16} />
+            <span>{t("not_found_home", "Back to home")}</span>
+          </Link>
+
+          <h1 className="editorial-h1">{t("exp_title", "Experience")}</h1>
+          <p className="editorial-prose mt-5">
+            {t(
+              "exp_page_desc",
+              "Internships, training cohorts, organizations, and verified certifications."
+            )}
+          </p>
+        </div>
+
+        <ExperienceRowGroup
+          title={t("exp_internship_title", "Internships")}
+          items={internships}
+          onPreviewPhoto={setLightbox}
+        />
+
+        <ExperienceRowGroup
+          title={t("exp_program_title", "Programs & Cohorts")}
+          items={programs}
+          onPreviewPhoto={setLightbox}
+        />
+
+        <ExperienceRowGroup
+          title={t("exp_org_title", "Organizations")}
+          items={organizations}
+          onPreviewPhoto={setLightbox}
+        />
+
+        {localizedEdu.length > 0 ? (
+          <section className="pt-14 sm:pt-16">
+            <h2 className="editorial-h2 mb-6">{t("exp_edu_title", "Education")}</h2>
+            <div
+              className="divide-y border-t border-b"
+              style={{ borderColor: "var(--line)" }}
             >
-              {t("exp_edu_title")}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {localizedEducation.map((edu, idx) => (
-                <Card
-                  key={edu.school}
-                  className="p-5 sm:p-6 border-l-4"
-                  style={{
-                    borderLeftColor:
-                      idx === 0 ? "var(--google-blue)" : "var(--google-green)",
-                  }}
+              {localizedEdu.map((edu, idx) => (
+                <div
+                  key={edu.id || idx}
+                  className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span
-                          className="text-xs sm:text-sm font-bold font-mono"
-                          style={{ color: "var(--ink-muted)" }}
-                        >
-                          {edu.period}
-                        </span>
-                        {edu.active && (
-                          <Chip variant="green">{t("exp_active")}</Chip>
-                        )}
-                      </div>
-                      <h3
-                        className="font-extrabold text-lg sm:text-xl mb-1"
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          color: "var(--ink)",
-                        }}
-                      >
-                        {edu.degree}
-                      </h3>
-                      <p
-                        className="text-sm sm:text-base font-bold mb-2.5"
-                        style={{
-                          color:
-                            idx === 0
-                              ? "var(--google-blue)"
-                              : "var(--google-green)",
-                        }}
-                      >
-                        {edu.school}
-                      </p>
-                      <p
-                        className="text-xs sm:text-sm leading-relaxed"
-                        style={{ color: "var(--ink-secondary)" }}
-                      >
+                  <div>
+                    <div className="text-base font-medium" style={{ color: "var(--ink)" }}>
+                      {edu.degree}
+                    </div>
+                    <div className="text-sm" style={{ color: "var(--muted)" }}>
+                      {edu.school}
+                      {edu.score
+                        ? ` · ${edu.scoreLabel ? `${edu.scoreLabel} ` : ""}${edu.score}`
+                        : ""}
+                    </div>
+                    {edu.focus ? (
+                      <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
                         {edu.focus}
                       </p>
-                    </div>
-
-                    {(edu.score || edu.ipk) && (
-                      <div
-                        className="w-full md:w-44 shrink-0 md:self-center px-3 sm:px-3.5 py-1.5 sm:py-2.5 rounded-xl border-2 flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-1 md:gap-0.5 transition-transform hover:scale-[1.02]"
-                        style={{
-                          backgroundColor:
-                            idx === 0
-                              ? "var(--google-blue-bg)"
-                              : "var(--google-green-bg)",
-                          borderColor:
-                            idx === 0
-                              ? "var(--google-blue)"
-                              : "var(--google-green)",
-                          boxShadow: "2px 2px 0 var(--shadow-color)",
-                        }}
-                      >
-                        <span
-                          className="text-[10px] font-black font-mono uppercase tracking-wider whitespace-nowrap"
-                          style={{ color: "var(--ink-muted)" }}
-                        >
-                          {edu.scoreLabel ||
-                            (idx === 0
-                              ? language === "en" ? "GPA" : "IPK"
-                              : language === "en"
-                                ? "FINAL GRADE"
-                                : "NILAI AKHIR")}
-                        </span>
-                        <span
-                          className="text-xs sm:text-base font-black font-mono tracking-tight whitespace-nowrap"
-                          style={{
-                            color:
-                              idx === 0
-                                ? "var(--google-blue)"
-                                : "var(--google-green)",
-                          }}
-                        >
-                          [{String(edu.score || edu.ipk).replace(/^\[+|\]+$/g, "").trim()}]
-                        </span>
-                      </div>
-                    )}
+                    ) : null}
                   </div>
-                </Card>
+                  <span className="shrink-0 text-sm tabular-nums" style={{ color: "var(--muted)" }}>
+                    {edu.period}
+                  </span>
+                </div>
               ))}
             </div>
-          </div>
-        </div>
+          </section>
+        ) : null}
+
+        {localizedCerts.length > 0 ? (
+          <section className="pt-14 sm:pt-16">
+            <h2 className="editorial-h2 mb-6">
+              {t("edu_tab_certs", "Certifications")}
+            </h2>
+            <div
+              className="divide-y border-t border-b"
+              style={{ borderColor: "var(--line)" }}
+            >
+              {localizedCerts.map((cert, idx) => (
+                <div
+                  key={cert.id || cert.credentialId || idx}
+                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0">
+                    <div className="text-base font-medium" style={{ color: "var(--ink)" }}>
+                      {cert.title}
+                    </div>
+                    <div className="text-sm" style={{ color: "var(--muted)" }}>
+                      {[cert.issuer, cert.provider, cert.date].filter(Boolean).join(" · ")}
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {cert.image ? (
+                      <button
+                        type="button"
+                        onClick={() => setLightbox({ src: cert.image, alt: cert.title })}
+                        className="editorial-btn-secondary text-xs"
+                      >
+                        <Icon name="eye" size={14} />
+                        <span>{isEn ? "Preview" : "Pratinjau"}</span>
+                      </button>
+                    ) : null}
+                    {cert.credentialUrl && cert.credentialUrl !== "#" ? (
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-btn-secondary text-xs"
+                      >
+                        <span>{t("edu_view_credential", "Verify credential")}</span>
+                        <Icon name="external-link" size={14} />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </Container>
-    </main>
+
+      {lightbox ? (
+        <ImageLightboxModal
+          src={lightbox.src}
+          alt={lightbox.alt}
+          onClose={() => setLightbox(null)}
+        />
+      ) : null}
+    </div>
   );
 }

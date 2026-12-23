@@ -17,6 +17,7 @@ import {
   getExperience,
   getEducation,
   getServices,
+  getCertifications,
 } from "./lib/supabase";
 import { subscribeDataSync } from "./lib/localDb";
 import ProjectPage from "./ProjectPage";
@@ -133,17 +134,19 @@ export default function App() {
   const [services, setServices] = useState(DEFAULT_SERVICES);
   const [experience, setExperience] = useState(EXPERIENCE);
   const [education, setEducation] = useState(EDUCATION);
+  const [certifications, setCertifications] = useState([]);
 
   useEffect(() => {
     let isMounted = true;
     const loadPortfolioData = async () => {
       try {
-        const [s, p, e, edu, svc] = await Promise.all([
+        const [s, p, e, edu, svc, certs] = await Promise.all([
           getSiteSettings(),
           getProjects(),
           getExperience(),
           getEducation(),
           getServices(),
+          getCertifications(),
         ]);
         if (!isMounted) return;
         if (s) setInfo(s);
@@ -151,6 +154,7 @@ export default function App() {
         if (Array.isArray(e)) setExperience(e);
         if (Array.isArray(edu)) setEducation(edu);
         if (Array.isArray(svc)) setServices(svc);
+        if (Array.isArray(certs)) setCertifications(certs);
       } catch {
         // Retain fallback defaults on network failure
       }
@@ -211,6 +215,7 @@ export default function App() {
                   <ExperiencePage
                     experience={experience}
                     education={education}
+                    certifications={certifications}
                     info={info}
                   />
                 </PublicLayout>
