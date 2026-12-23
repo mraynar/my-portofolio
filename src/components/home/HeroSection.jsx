@@ -12,9 +12,9 @@ export function HeroSection({ info = {} }) {
   const supportText = isEn
     ? info.heroSubheadlineEn || t("hero_support")
     : t("hero_support");
-  const availability = isEn
-    ? "Available for freelance & product builds"
-    : "Tersedia untuk proyek freelance & produk";
+  const roleLabel = isEn
+    ? "Web & Mobile Engineering"
+    : "Rekayasa Web & Mobile";
   const location = info.location || "Surabaya, Indonesia";
 
   const scrollToSection = (e, id) => {
@@ -33,16 +33,12 @@ export function HeroSection({ info = {} }) {
     >
       <Container>
         <div className="max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface-alt)] px-3.5 py-1.5 text-xs font-medium text-[var(--muted)] sm:mb-7">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink)]"
-            />
-            <span>{availability}</span>
-            <span aria-hidden="true" className="opacity-40">
-              /
-            </span>
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)] sm:mb-6">
             <span>{location}</span>
+            <span aria-hidden="true" className="opacity-40">
+              —
+            </span>
+            <span>{roleLabel}</span>
           </div>
 
           <h1 className="editorial-h1">{headline}</h1>
