@@ -14,30 +14,27 @@
 
 ## 0.1 PERMANENT RULE: GIT COMMIT AND PUSH EVERY CHANGE (MANDATORY)
 - After EVERY completed change (feature, fix, refactor, deletion, doc update),
-  you MUST commit and push to remote. Never pile up uncommitted changes. Never
-  end a task, turn, or phase with a dirty working tree or unpushed commits.
+  you MUST commit and push cleanly. Never pile up uncommitted changes.
 - Before committing, run all verification: lint, check:comments, check:emoji,
   check:layout, and build. Never commit if any check fails. Never use --no-verify.
 - One commit = one concern. Separate layout, admin features, cleanups, and docs.
 - Commit messages: Conventional Commits, English, one line max 72 chars, no emoji.
-- Branching: Always work on a feature branch (feat/..., fix/...). Never push to
-  main directly unless explicitly approved. Push with git push -u origin <branch>.
+- Branching: Always work on feature branch `feat/redesign-v2`. Never push or merge
+  to `main` without explicit user approval. Never alter `v1-google` archive branch.
 - Security: Never commit .env*, service_role key, or passwords. Ensure .gitignore
   contains .env*, .artifacts/, node_modules/, and _migration_backup/.
-- Before destructive operations, create a checkpoint commit and push first.
 - FORBIDDEN: git push --force, git reset --hard on pushed commits, commit --amend.
-- If push fails: run git pull --rebase. If conflicts persist, stop and report.
-- Every user summary MUST state the branch name and pushed commit hash.
 
 ## 1. Project Summary
-Personal portfolio and admin CMS for Muhammad Raynar Hammam (Information Systems student & developer).
-The redesign implements the GDG Cloud Surabaya neo-brutalist visual system with Google palette and light/dark themes.
+Personal portfolio and admin CMS for Muhammad Raynar Hammam (Information Systems student & Web & Mobile Developer, Surabaya).
+Portfolio v2 uses an editorial, monochrome monochrome-first design system targeting international freelance web & mobile clients.
 Built on React 19, Vite, React Router v7, Tailwind CSS v4, and Supabase (PostgreSQL, Auth, Storage).
 
-## 2. Technology Stack
+## 2. Technology Stack & Modularity
 - Frontend: React 19, Vite, React Router v7, Tailwind CSS v4, Lucide React
+- Fonts: Self-hosted `Instrument Serif` (headings) and `Geist` (UI/body, `font-display: swap`)
 - Backend & Database: Supabase (PostgreSQL 15+, Row Level Security, Auth, Storage)
-- State & Validation: React Hooks, Zod, Supabase JS Client
+- File Size Limit: Maximum 300 lines per code/component/module file.
 
 ## 3. Essential Commands
 - `npm run dev`: Start local development server on http://localhost:5173
@@ -46,49 +43,43 @@ Built on React 19, Vite, React Router v7, Tailwind CSS v4, and Supabase (Postgre
 - `npm run check:comments`: Enforce absolute comment language and length rules
 - `npm run check:emoji`: Enforce zero emoji and text glyph icon rules
 - `npm run check:layout`: Playwright multi-viewport visual layout audit
-- `npx supabase status`: Inspect local Supabase container services
-- `npx supabase db push`: Apply versioned migrations to remote database
+- `npm run check:all`: Run lint, check:comments, check:emoji, check:layout, and build
 
 ## 4. Absolute Rules (Mandatory Across All Phases)
 1. Language and comment length:
    - STRICTLY FORBIDDEN to write comments in Indonesian. All code comments, JSDoc, SQL comments,
      TODOs, commit messages, README, and docs/ content MUST be in English.
    - Comments MUST be short: single line, maximum 80 characters. STRICTLY FORBIDDEN: multi-line
-     comment blocks, paragraphs, or long explanations.
+     comment blocks, paragraphs, or consecutive adjacent single-line comments.
    - Comments only explain "why", not "what".
-   - FORBIDDEN: comments repeating code, decorative dividers (`// =====`), commented-out code,
+   - FORBIDDEN: comments repeating code, decorative dividers, commented-out code,
      emojis, "added by AI"/date/author notes, context-free TODOs.
    - Variable names, functions, components, tables, and columns: English.
-   - Only exception: user-facing copy in UI and database seed data may be Indonesian.
-2. Automated enforcement:
-   - Enforce ESLint `max-len` with 80 character limit for comments.
-   - Run `scripts/check-comments.mjs` via `npm run check:comments`.
-   - Run `scripts/check-emoji.mjs` via `npm run check:emoji`.
-   - Before closing ANY phase: run lint, check:comments, check:emoji, report results.
-   - If Indonesian or long comments exist in touched legacy files, fix them immediately.
+   - Exception: user-facing copy in UI (`id` locale) and database content may be Indonesian; default locale is English (`en`).
+2. Design discipline (v2 Editorial Monochrome):
+   - Tokens only: light (`#FFFFFF` canvas, `#0A0A0A` ink, `#666666` muted, `#E8E8E8` line)
+     and dark (`#0A0A0A` canvas, `#F5F5F5` ink, `#A3A3A3` muted, `#262626` line).
+   - Zero accent colors, zero gradients, zero drop shadows, zero glassmorphism, zero
+     neo-brutalist hard borders, zero decorative background patterns.
+   - Color appears only in project screenshots and real portraits (Admin destructive/error
+     alerts may use semantic red text accompanied by explicit explanatory copy).
+   - Headings use upright `Instrument Serif` without italicizing or coloring single words.
+   - Minimum interactive target size: 44px; visible keyboard focus outline; WCAG AA contrast.
 
-## 5. Security Invariants
+## 5. Security & Schema Invariants
 - `SUPABASE_SERVICE_ROLE_KEY` must NEVER exist in client bundles or `VITE_*` environment variables.
 - Row Level Security (RLS) is mandatory on all Supabase tables without exception.
 - Anonymous public users can only SELECT rows where `status = 'published'`.
 - Table `contact_messages` allows public INSERT only; anonymous SELECT is denied.
 - Admin dashboard (`/admin/*`) is strictly guarded by server-side / client-side auth checks.
+- Migrations on shared databases MUST be strictly additive (nullable columns or columns with defaults,
+  or new RLS-protected tables). Never drop, rename, or alter existing columns needed by v1.
 
-## 6. Definition of Done
-- Zero floating decorative elements; clean canvas with optional static code-symbol tile pattern.
-- Light and dark themes consistent, AA contrast compliant, stored in localStorage without flash.
-- All components use design tokens; no hardcoded colors, radii, or shadows.
-- Blue is the dominant accent; red, yellow, green convey semantic status only.
-- All public content is database-driven and manageable via `/admin` without code changes.
-- Zero emojis and zero text glyph icons across codebase, UI, docs, and agent responses.
-- Zero Indonesian comments; zero comments over 80 characters; lint, check:comments, check:emoji pass.
-
-## 7. Documentation Index
-Read these documents as required:
+## 6. Documentation Index
 - `docs/PRD.md`: Requirements, user stories, personas, scope, and success criteria.
-- `docs/DESIGN.md`: Tokens, component specs, typography, themes, and anti-slop rules.
+- `docs/DESIGN.md`: Monochrome editorial tokens, typography, components, and constraints.
 - `docs/ARCHITECTURE.md`: Folder layout, Supabase schema, RLS policies, auth, and failure modes.
 - `docs/RULES.md`: Coding conventions, a11y checklist, git workflow, and testing criteria.
-- `docs/CONTENT.md`: Tone of voice, case study schema, bullet formulas, and data placeholders.
-- `docs/TASKS.md`: Current phase tracker, task checklists, blockers, and open questions.
+- `docs/CONTENT.md`: Tone of voice, case study schema, and factual content rules.
+- `docs/TASKS.md`: Phase tracker, task checklists, blockers, and open questions.
 - `docs/DECISIONS.md`: Log of technical and architectural decisions.

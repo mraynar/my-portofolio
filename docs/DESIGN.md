@@ -1,107 +1,47 @@
-# Design System Specification (GDG Cloud Surabaya Neo-Brutalism)
+# Design System Specification v2 (Editorial Monochrome)
 
 ## 1. Visual Foundation & Design Tokens
-The design system implements a controlled neo-brutalist aesthetic inspired by the `devfest.gdgcloudsurabaya.org` event portal: crisp solid borders, hard drop shadows (zero blur), pastel background tints, and the signature Google 4-color palette.
+Portfolio v2 implements a calm, legible, high-contrast editorial aesthetic tailored for international freelance web and mobile clients. Color is intentionally absent from UI chrome so photography and project screenshots stand on their own.
 
-### 1.1 Token Palette Table
-| Token Name | Light Mode Value | Dark Mode Value | Usage & Meaning |
+### 1.1 Color Token Table
+| Token | Light | Dark | Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#F4F5F7` | `#1E1F21` | Page background |
-| `--surface` | `#FFFFFF` | `#26272A` | Card & container fill |
-| `--surface-alt` | `#D6E2FB` (Blue tint) | `#17263C` (Deep tint) | Highlight cards & active filters |
-| `--ink` | `#1F1F1F` | `#F1F1F1` | Primary text & headings |
-| `--ink-secondary`| `#3C4043` | `#C4C7C5` | Body prose & secondary labels |
-| `--ink-muted` | `#5F6368` | `#A9ACB1` | Timestamps, metadata, captions |
-| `--border` | `#1F1F1F` | `#55575B` | Structural card & button outlines |
-| `--shadow-color` | `#1F1F1F` | `#000000` | Solid 3px/6px hard drop shadow |
-| `--google-blue` | `#1A73E8` | `#8AB4F8` | Primary brand, actions, kickers |
-| `--google-red` | `#D93025` | `#F28B82` | Destructive actions, UI/UX category |
-| `--google-yellow`| `#F9AB00` | `#FDD663` | Warnings, Mobile category, notice |
-| `--google-green` | `#188038` | `#81C995` | Success, Active status, Data category |
-| `--tint-blue` | `#D6E2FB` | `#17263C` | Soft blue card background |
-| `--tint-red` | `#F9D5D2` | `#381C1D` | Soft red card background |
-| `--tint-yellow` | `#FCEFC7` | `#3A3629` | Soft yellow / olive card background |
-| `--tint-green` | `#D3EBDD` | `#183324` | Soft green card background |
+| `--canvas` | `#FFFFFF` | `#0A0A0A` | Page background |
+| `--ink` | `#0A0A0A` | `#F5F5F5` | Primary headings & body ink |
+| `--muted` | `#666666` | `#A3A3A3` | Captions, metadata, secondary labels |
+| `--line` | `#E8E8E8` | `#262626` | 1px hairlines, subtle borders, dividers |
+
+- Zero brand accent colors on buttons, links, cards, or headings.
+- Color enters strictly through real portraits and project visuals.
+- Admin destructive actions or validation errors may use muted semantic red accompanied by clear explanatory text.
 
 ## 2. Typography System
-- **Display Headings**: `Plus Jakarta Sans` or geometric sans flex, weight 700-800, tight tracking (`-0.02em` to `-0.03em`).
-  - Hero H1: `clamp(2.5rem, 5.5vw, 4.5rem)` (maximum 2 lines).
-  - Section H2: `clamp(2.2rem, 4.2vw, 3.2rem)`.
-  - Card Titles H3: `1.25rem` to `1.5rem` (`20px` to `24px`).
-- **Kickers / Eyebrows**: Same font, uppercase, weight 800, letter-spacing `0.14em`, size `12px` to `13px`. Default color is `--google-blue`.
-- **Body Prose**: `Outfit` or geometric sans, weight 400-500, size `16px` to `17px`, line-height `1.65`, max-width `65ch`.
-- **Monospace**: `ui-monospace, SFMono-Regular, Menlo, monospace` reserved strictly for credential IDs, timestamps, and technical slugs.
+- **Headings**: Self-hosted `Instrument Serif` (`font-display: swap`), regular upright weight.
+  - `H1`: `clamp(2.75rem, 7vw, 6rem)`, tight editorial line-height (`1.02` to `1.08`).
+  - `H2`: `clamp(2rem, 4vw, 3.25rem)`, line-height `1.12`.
+  - Upright throughout: never style, italicize, or color single words inside a heading.
+- **Body & UI**: Self-hosted `Geist` (`font-display: swap`), `17px` base body size, `1.6` line-height, maximum `65ch` prose width.
+- **Monospace**: `Geist Mono` or `ui-monospace` strictly for technical identifiers, slugs, or tabular metadata in Admin.
 
-## 3. Geometry, Elevation & Motion
-- **Borders**: `2px solid var(--border)` for standard cards/inputs; `3px solid var(--border)` for hero profile and primary modal cards.
-- **Corner Radii**:
-  - Main Cards: `32px` (`rounded-[32px]`).
-  - Inner Cards & Media Frames: `24px` (`rounded-[24px]`).
-  - Inputs & Textareas: `20px` (`rounded-[20px]`).
-  - Buttons & Chips: Full pill `9999px` (`rounded-full`).
-  - Profile Avatars: Rounded square `24px`.
-- **Hard Drop Shadows**: Solid offset with ZERO blur.
-  - Buttons / Chips: `3px 3px 0 var(--shadow-color)`.
-  - Main Cards: `6px 6px 0 var(--shadow-color)`.
-  - Hover State: `translate(-2px, -2px)` with shadow expanding by `2px`.
-  - Active State: `translate(2px, 2px)` with shadow reduced to `1px`.
-- **Focus Rings**: `3px solid var(--google-blue)` with `2px` offset on all keyboard interactive targets.
-- **Transitions**: Smooth `150ms ease` on interactive tokens, honoring `prefers-reduced-motion`.
+## 3. Layout, Rhythm & Surface Geometry
+- **Container**: Left-aligned `max-width: 1120px`, consistent horizontal padding (`20px` mobile, `32px` tablet/desktop).
+- **Vertical Spacing**: `96px` to `160px` section spacing on desktop; `64px` to `80px` on mobile.
+- **Hairlines & Radii**: `1px solid var(--line)` structural borders; subtle `4px` to `8px` radii (pill buttons only when clear primary/secondary affordance).
+- **Elevation**: Zero drop shadows (`box-shadow: none`), zero glassmorphism, zero gradients.
 
-## 4. Background Pattern Specification
-- The page canvas uses a static tiled SVG texture featuring generic alternating code symbols: `< />`, `{ }`, `/`, `;`.
-- Opacity: strictly `5%` in light mode, `6%` in dark mode (`--pattern-opacity: 0.05 / 0.06`).
-- Behavior: Fixed background tile, `pointer-events: none`, zero animation.
-- Controls: Can be disabled (opacity set to `0`) via Admin Site Settings and automatically respects `prefers-contrast: more`.
+## 4. Motion & Accessibility
+- Motion occurs strictly in response to user actions (`150ms` to `200ms` CSS transitions).
+- Honor `@media (prefers-reduced-motion: reduce)` unconditionally.
+- Enforce WCAG AA contrast in both light and dark modes.
+- Minimum `44px x 44px` interactive hit area for every button, link, toggle, and control.
+- Visible `:focus-visible` outline (`2px solid var(--ink)` with `2px` offset) across keyboard navigation.
 
-## 5. Component Inventory & States
-
-### 5.1 Navbar
-- Sticky top header (`80px`), bottom border `2px`, logo left `{ mraynar }` with Google dots, navigation links center, CV pill CTA right.
-- Active route marked with solid blue underline (`2.5px`) and bold ink weight.
-- Hamburger drawer for mobile screens (< 768px).
-
-### 5.2 Profile Card (Hero)
-- Soft blue tinted card (`--tint-blue`), border `3px`, shadow `6px`, avatar in rounded square (`24px`), kicker `MEMBER PROFILE`, name max 2 lines, metadata row (`email`, `location`, `university`), pill CTAs.
-
-### 5.3 Pill Tabs / Filter Bar
-- Container pill with `2px` border containing tab buttons. Active tab is filled with category color, white text, and solid shadow. Inactive tabs are subtle outline.
-
-### 5.4 Chips & Badges
-- Pill shape with `2px` border and leading colored dot (`6px` diameter). Blue, Green, Yellow, and Red semantic variants.
-
-### 5.5 Row Card (Agenda / Experience Style)
-- Horizontal card for experience entries: period badge on left, role and organization in center, impact bullets with chevron icon indicators, status chip on right.
-
-### 5.6 Project Card
-- Surface card with `16:10` image frame, top category indicator strip (or 4-color Google bar if `featured`), title, summary, key impact callout box, stack chips, and full-width CTA button.
-
-### 5.7 Info Banner
-- Blue tinted container (`--tint-blue`), `2px` border, info icon, clean single-line statement (e.g. availability or privacy notice).
-
-### 5.8 Forms & Inputs
-- Inputs and textareas with `2px` border, radius `20px`, character counter in bottom-right corner, bold label with required/optional badge.
-- Selectable cards: 2-column grid of options with checkmark indicator; selected state gains tinted background and colored border.
-
-### 5.9 Floating Theme & Scroll Controls
-- Fixed bottom-right circular buttons (`48px` diameter, `2px` border, `3px` shadow) for dark mode toggle and smooth scroll-to-top.
-
-### 5.10 Iconography & Strict Zero-Emoji Rule
-- Primary icon set: Lucide React (`lucide-react`).
-- Unified component: `Icon` from `src/components/icons/Icon.jsx`.
-- Curated registry: `src/components/icons/registry.jsx` (keys stored in database, not raw SVGs or emojis).
-- Size tokens: 16px, 20px, 24px.
-- Line weight: uniform 2px (`strokeWidth: 2`), color: `currentColor`.
-- STRICTLY FORBIDDEN: emojis and text glyph icons (arrows, stars, checkmarks, bolts, locks) anywhere in the application, database, docs, commits, or reports. All iconography must use the unified SVG `Icon` component.
-
-## 6. Strict Anti-Slop Rules
-1. FORBIDDEN: floating particles, stars, diamonds, abstract gradient blobs, parallax, typing text effects, glassmorphism, or text gradients.
-2. FORBIDDEN: emojis as category icons, generic stock illustrations, or icon-in-circle decorations.
-3. FORBIDDEN: generic marketing cliches ("passionate", "cutting-edge", "high-performance", "frictionless"). All copy must state concrete actions, systems, and measurable outcomes.
-4. FORBIDDEN: 3 identical plain cards in all sections. Varied weights (featured 2-column card, 2-column secondary cards) must be used.
-5. FORBIDDEN: copying GDG/DevFest proprietary logos, branded stickers, or trademarks. Only the underlying design system is emulated.
-
-## 8. Admin CMS v2.1 Component Patterns
-- **BulkActionBar & SelectCheckbox**: Shared neo-brutalist multi-select toolbar placed above every Admin CMS collection grid. Checkboxes stop `mousedown` and `click` propagation so selection never conflicts with card drag-and-drop.
-- **Certification Cards**: Display the issuing organization (`issuer`) as the top pill badge with graceful truncation (`max-w-[68%]`), and render the learning platform (`provider`) below the title as `Platform: <provider>`.
-- **Home Experience Preview**: Each experience category renders the 2 latest milestones by default with an inline neo-brutalist Show More / Show Less toggle.
+## 5. Forbidden Patterns
+- Neo-brutalist thick outlines and hard offset shadows
+- Multi-color brand palettes, gradients, or glassmorphism
+- Decorative 3D blobs, illustrations, or tiled symbol background patterns
+- Uniform bordered cards wrapping every content type
+- Uppercase kicker labels stacked above every heading
+- Italicizing or coloring single words inside headings
+- Skill progress bars, unverified numeric claims, or section entrance fade animations
+- Emojis, text glyphs used as icons, or cliche copy (such as passionate developer)
