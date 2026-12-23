@@ -18,11 +18,7 @@ export function CredentialsGrid({
             {education.map((edu, idx) => (
               <div
                 key={edu.id || idx}
-                className="flex flex-col justify-between gap-3 rounded-md border p-5 transition-colors duration-150 hover:border-[var(--ink)] sm:p-6"
-                style={{
-                  borderColor: "var(--line)",
-                  backgroundColor: "var(--surface)",
-                }}
+                className="flex flex-col justify-between gap-3 rounded-md border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -74,11 +70,7 @@ export function CredentialsGrid({
             {certifications.map((cert, idx) => (
               <div
                 key={cert.id || cert.credentialId || idx}
-                className="flex flex-col justify-between gap-4 rounded-md border p-5 transition-colors duration-150 hover:border-[var(--ink)] sm:p-6"
-                style={{
-                  borderColor: "var(--line)",
-                  backgroundColor: "var(--surface)",
-                }}
+                className="flex flex-col justify-between gap-4 rounded-md border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">

@@ -76,11 +76,7 @@ export function AboutSection({ info: rawInfo = {}, education = [] }) {
                   {localizedEdu.map((edu, idx) => (
                     <div
                       key={edu.id || idx}
-                      className="flex flex-col justify-between gap-2 rounded-md border p-4 transition-colors duration-150 hover:border-[var(--ink)] sm:flex-row sm:items-center sm:p-5"
-                      style={{
-                        borderColor: "var(--line)",
-                        backgroundColor: "var(--surface)",
-                      }}
+                      className="flex flex-col justify-between gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:flex-row sm:items-center sm:p-5"
                     >
                       <div>
                         <div

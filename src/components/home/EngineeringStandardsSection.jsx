@@ -132,12 +132,9 @@ export function EngineeringStandardsSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(item.id)}
-                  className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 px-3 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)]"
-                  style={{
-                    backgroundColor: isSelected
-                      ? "var(--surface-alt)"
-                      : "transparent",
-                  }}
+                  className={`flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 px-3 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-alt)] ${
+                    isSelected ? "bg-[var(--surface-alt)]" : "bg-transparent"
+                  }`}
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
                     <span

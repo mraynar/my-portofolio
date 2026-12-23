@@ -43,11 +43,7 @@ export function ServicesSection({ services = [], onInquireService }) {
             return (
               <div
                 key={service.id || service.slug}
-                className="flex flex-col justify-between rounded-md border p-6 transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-7"
-                style={{
-                  backgroundColor: "var(--surface)",
-                  borderColor: "var(--line)",
-                }}
+                className="flex flex-col justify-between rounded-md border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -100,12 +96,7 @@ export function ServicesSection({ services = [], onInquireService }) {
                   <button
                     type="button"
                     onClick={() => onInquireService?.(title)}
-                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border px-4 text-xs font-medium transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
-                    style={{
-                      borderColor: "var(--line)",
-                      color: "var(--ink)",
-                      backgroundColor: "var(--canvas)",
-                    }}
+                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border border-[var(--line)] bg-[var(--canvas)] px-4 text-xs font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
                   >
                     <span>
                       {isEn ? "Discuss this service" : "Diskusikan layanan"}

@@ -69,11 +69,7 @@ export function Footer({ info: rawInfo = {} }) {
                   rel={external ? "noopener noreferrer" : undefined}
                   aria-label={item.label}
                   title={item.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
-                  style={{
-                    borderColor: "var(--line)",
-                    color: "var(--ink)",
-                  }}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
                 >
                   <Icon name={item.icon} size={18} />
                 </a>

@@ -131,11 +131,7 @@ export function Navbar({ dark, toggleDark, info = {} }) {
             type="button"
             onClick={toggleLanguage}
             aria-label={isEn ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
-            className="inline-flex min-h-[44px] min-w-[52px] items-center justify-center rounded-md border px-2.5 text-xs font-medium tracking-wide transition-colors duration-150 hover:border-[var(--ink)]"
-            style={{
-              borderColor: "var(--line)",
-              color: "var(--ink)",
-            }}
+            className="inline-flex min-h-[44px] min-w-[52px] items-center justify-center rounded-md border border-[var(--line)] px-2.5 text-xs font-medium tracking-wide text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
           >
             {isEn ? "EN" : "ID"}
           </button>
@@ -144,11 +140,7 @@ export function Navbar({ dark, toggleDark, info = {} }) {
             type="button"
             onClick={toggleDark}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border transition-colors duration-150 hover:border-[var(--ink)]"
-            style={{
-              borderColor: "var(--line)",
-              color: "var(--ink)",
-            }}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--line)] text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
           >
             <Icon name={dark ? "sun" : "moon"} size={17} />
           </button>

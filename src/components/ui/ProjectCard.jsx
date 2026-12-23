@@ -16,13 +16,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
   const summary = project.impact || project.problem || "";
 
   return (
-    <article
-      className="group flex flex-col overflow-hidden rounded-md border transition-colors duration-200 hover:border-[var(--ink)]"
-      style={{
-        backgroundColor: "var(--surface)",
-        borderColor: "var(--line)",
-      }}
-    >
+    <article className="group flex flex-col overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--ink)]">
       <button
         type="button"
         onClick={() => onOpenCaseStudy?.(rawProject)}
