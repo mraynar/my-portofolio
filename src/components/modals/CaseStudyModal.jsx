@@ -46,7 +46,7 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-md border p-6 sm:p-8"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-md border"
         style={{
           backgroundColor: "var(--canvas)",
           borderColor: "var(--line)",
@@ -54,11 +54,14 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
         }}
       >
         <div
-          className="flex items-start justify-between gap-4 border-b pb-6"
-          style={{ borderColor: "var(--line)" }}
+          className="flex shrink-0 items-start justify-between gap-4 border-b px-6 py-5 sm:px-8 sm:py-6"
+          style={{
+            backgroundColor: "var(--canvas)",
+            borderColor: "var(--line)",
+          }}
         >
-          <div>
-            <div className="mb-2 text-sm" style={{ color: "var(--muted)" }}>
+          <div className="min-w-0">
+            <div className="mb-1.5 text-sm" style={{ color: "var(--muted)" }}>
               {[typeLabel, project.year || cs.duration, project.label]
                 .filter(Boolean)
                 .join(" · ")}
@@ -66,7 +69,7 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
             <h2
               id="case-study-title"
               className="editorial-h2"
-              style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)" }}
+              style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.25rem)" }}
             >
               {project.title}
             </h2>
@@ -82,13 +85,12 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
           </button>
         </div>
 
-        <div className="mt-6">
+        <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-7">
           <MediaFrame
             src={project.image}
             alt={project.title}
             fallbackLabel={project.title}
           />
-        </div>
 
         <div
           className="mt-8 divide-y border-t border-b"
@@ -168,6 +170,7 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
               {t("modal_close", "Close")}
             </button>
           </div>
+        </div>
         </div>
       </div>
     </div>
