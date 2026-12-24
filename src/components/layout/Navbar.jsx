@@ -180,44 +180,78 @@ export function Navbar({ dark, toggleDark, info = {} }) {
             onClick={() => setOpenRouteKey(mobileOpen ? null : routeKey)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border transition-transform duration-150 active:scale-95 motion-reduce:transition-none"
             style={{ borderColor: "var(--line)", color: "var(--ink)" }}
           >
-            <Icon name={mobileOpen ? "x" : "menu"} size={18} />
+            <span className="flex h-4 w-4 flex-col items-center justify-center gap-[4px]" aria-hidden="true">
+              <span
+                className={`h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  mobileOpen ? "translate-y-[5.5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`h-[1.5px] w-4 rounded-full bg-current transition-all duration-150 ease-out motion-reduce:transition-none ${
+                  mobileOpen ? "scale-x-0 opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  mobileOpen ? "-translate-y-[5.5px] -rotate-45" : ""
+                }`}
+              />
+            </span>
           </button>
         </div>
       </Container>
 
-      {mobileOpen ? (
-        <div
-          className="border-t px-5 py-5 md:hidden"
-          style={{
-            backgroundColor: "var(--canvas)",
-            borderColor: "var(--line)",
-          }}
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+      <div
+        aria-hidden={!mobileOpen}
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden ${
+          mobileOpen
+            ? "grid-rows-[1fr] border-t opacity-100"
+            : "pointer-events-none grid-rows-[0fr] opacity-0"
+        }`}
+        style={{
+          backgroundColor: "var(--canvas)",
+          borderColor: "var(--line)",
+        }}
+      >
+        <div className="overflow-hidden">
+          <div className="flex flex-col gap-1 px-5 py-5">
+            {NAV_LINKS.map((link, idx) => (
               <a
                 key={link.id}
                 href={link.href}
+                tabIndex={mobileOpen ? 0 : -1}
                 onClick={(e) => handleAnchor(e, link.href)}
-                className="flex min-h-[44px] items-center text-base font-medium"
-                style={{ color: "var(--ink)" }}
+                className={`flex min-h-[44px] items-center justify-between rounded-md px-2 -mx-2 text-base font-medium transition-all duration-200 ease-out hover:bg-[var(--surface-alt)] motion-reduce:transition-none ${
+                  mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-1.5 opacity-0"
+                }`}
+                style={{
+                  color: "var(--ink)",
+                  transitionDelay: mobileOpen ? `${idx * 30}ms` : "0ms",
+                }}
               >
-                {isEn ? link.label : link.labelId}
+                <span>{isEn ? link.label : link.labelId}</span>
+                <Icon name="arrow-up-right" size={14} className="opacity-40" />
               </a>
             ))}
             <a
               href="/#contact"
+              tabIndex={mobileOpen ? 0 : -1}
               onClick={(e) => handleAnchor(e, "/#contact")}
-              className="editorial-btn-primary mt-3 w-full"
+              className={`editorial-btn-primary mt-3 w-full transition-all duration-200 ease-out motion-reduce:transition-none ${
+                mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-1.5 opacity-0"
+              }`}
+              style={{
+                transitionDelay: mobileOpen ? `${NAV_LINKS.length * 30}ms` : "0ms",
+              }}
             >
               {t("nav_start_project", "Start a project")}
             </a>
           </div>
         </div>
-      ) : null}
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] origin-left opacity-40"
