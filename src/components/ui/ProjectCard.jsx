@@ -16,7 +16,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
       <button
         type="button"
         onClick={() => onOpenCaseStudy?.(rawProject)}
-        className="flex h-full w-full cursor-pointer flex-col text-left"
+        className="flex flex-1 w-full cursor-pointer flex-col text-left"
       >
         <MediaFrame
           src={project.image}
@@ -26,7 +26,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
           imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.02]"
         />
         <div
-          className="flex flex-1 flex-col justify-between gap-4 border-t p-5 transition-colors duration-200 group-hover:bg-[var(--surface-alt)] sm:p-6"
+          className="flex flex-1 w-full flex-col justify-between gap-4 border-t p-5 transition-colors duration-200 group-hover:bg-[var(--surface-alt)] sm:p-6"
           style={{ borderColor: "var(--line)" }}
         >
           <div>
@@ -77,17 +77,29 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
               </p>
             ) : null}
           </div>
-
-          {project.caseStudy?.role ? (
-            <div
-              className="border-t pt-3 text-xs"
-              style={{ borderColor: "var(--line)", color: "var(--muted)" }}
-            >
-              {project.caseStudy.role}
-            </div>
-          ) : null}
         </div>
       </button>
+
+      {project.caseStudy?.role || project.demoUrl ? (
+        <div
+          className="flex items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:px-6"
+          style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+        >
+          <span className="truncate">{project.caseStudy?.role || ""}</span>
+          {project.demoUrl ? (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] -my-2 shrink-0 items-center gap-1.5 px-1 font-medium underline-offset-4 hover:underline"
+              style={{ color: "var(--ink)" }}
+            >
+              <span>{t("card_visit_project", "Visit")}</span>
+              <Icon name="external-link" size={13} />
+            </a>
+          ) : null}
+        </div>
+      ) : null}
     </article>
   );
 }

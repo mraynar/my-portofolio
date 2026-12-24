@@ -5,8 +5,10 @@ import { AdminPhotoPreview } from "../ui/AdminPhotoPreview";
 export function ProjectMediaFields({
   title,
   image,
+  demoUrl,
   uploading,
   onImageChange,
+  onDemoUrlChange,
   onSelectFile,
 }) {
   return (
@@ -55,6 +57,16 @@ export function ProjectMediaFields({
             </button>
           ) : null}
         </div>
+        <AdminField label="Project URL (Optional)" htmlFor="pr-demo-url">
+          <input
+            id="pr-demo-url"
+            type="url"
+            value={demoUrl || ""}
+            onChange={(e) => onDemoUrlChange(e.target.value)}
+            placeholder="https://your-project-url.com"
+            className="editorial-input"
+          />
+        </AdminField>
       </div>
     </div>
   );

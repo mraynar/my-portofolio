@@ -170,8 +170,10 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
         <ProjectMediaFields
           title={form.title}
           image={form.image}
+          demoUrl={form.demoUrl}
           uploading={uploading}
           onImageChange={(val) => updateField("image", val)}
+          onDemoUrlChange={(val) => updateField("demoUrl", val)}
           onSelectFile={setCropFile}
         />
 
@@ -229,26 +231,15 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
           />
         </AdminField>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <AdminField label="Tech Stack (comma separated)">
-            <input
-              type="text"
-              value={badgesText}
-              onChange={(e) => setBadgesText(e.target.value)}
-              placeholder="React, TypeScript, Tailwind CSS"
-              className="editorial-input"
-            />
-          </AdminField>
-          <AdminField label="Live Demo URL">
-            <input
-              type="url"
-              value={form.demoUrl || ""}
-              onChange={(e) => updateField("demoUrl", e.target.value)}
-              placeholder="https://..."
-              className="editorial-input"
-            />
-          </AdminField>
-        </div>
+        <AdminField label="Tech Stack (comma separated)">
+          <input
+            type="text"
+            value={badgesText}
+            onChange={(e) => setBadgesText(e.target.value)}
+            placeholder="React, TypeScript, Tailwind CSS"
+            className="editorial-input"
+          />
+        </AdminField>
 
         <AdminField label="Architecture Notes (one bullet per line)">
           <textarea

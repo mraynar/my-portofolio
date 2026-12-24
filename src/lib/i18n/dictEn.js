@@ -29,6 +29,7 @@ export const DICT_EN = {
   type_client: "Client",
   type_internship: "Internship",
   type_organization: "Organization",
+  card_visit_project: "Visit",
 
   services_title: "Services",
   services_subtitle:
