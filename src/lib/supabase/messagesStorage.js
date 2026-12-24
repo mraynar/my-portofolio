@@ -1,7 +1,7 @@
 import { getLocalItem, setLocalItem } from "../localDb";
 import { supabase, CACHE_KEYS, isValidUuid, notifyDataChanged } from "./client";
 
-function compressImageToDataUrl(file, maxDim = 1400, quality = 0.84) {
+function compressImageToDataUrl(file, maxDim = 2400, quality = 0.94) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = (err) => reject(err);

@@ -24,17 +24,21 @@ export async function exportCroppedImage({
     throw new Error("Image dimensions are not ready.");
   }
 
-  const targetW = Math.min(Math.max(Math.round(cropBox.width * 2), 600), 960);
+  const nativeCropW = Math.round(nw * (cropBox.width / (baseW * zoom)));
+  const targetW = Math.min(Math.max(nativeCropW, Math.round(cropBox.width * 2)), 2400);
   const targetH = Math.round(targetW * (cropBox.height / cropBox.width));
+  const isPng = originalFile?.type === "image/png" || /\.png$/i.test(originalFile?.name || "");
 
   const canvas = document.createElement("canvas");
   canvas.width = targetW;
   canvas.height = targetH;
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d", { alpha: isPng });
   if (!ctx) throw new Error("Canvas context unavailable.");
 
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, targetW, targetH);
+  if (!isPng) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, targetW, targetH);
+  }
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
@@ -51,15 +55,25 @@ export async function exportCroppedImage({
   );
   ctx.restore();
 
-  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  const outMime = isPng ? "image/png" : "image/webp";
+  const outExt = isPng ? "png" : "webp";
+  const blob = await new Promise((resolve) =>
+    canvas.toBlob(resolve, outMime, isPng ? undefined : 0.95)
+  );
+  if (!blob) throw new Error("Failed to encode cropped image.");
+
   const baseName =
     originalFile && typeof originalFile === "object" && originalFile.name
       ? originalFile.name.replace(/\.[^/.]+$/, "")
       : "cropped-image";
-  const res = await fetch(dataUrl);
-  const blob = await res.blob();
-  const croppedFile = new File([blob], `${baseName}-cropped.jpg`, {
-    type: "image/jpeg",
+  const croppedFile = new File([blob], `${baseName}-cropped.${outExt}`, {
+    type: outMime,
+  });
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Failed to preview cropped image."));
+    reader.readAsDataURL(blob);
   });
 
   return { file: croppedFile, dataUrl };
