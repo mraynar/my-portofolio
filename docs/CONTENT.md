@@ -41,3 +41,7 @@ When seeding the database or drafting case studies, use these placeholders until
 - **Issuer-First Hierarchy**: Place the authoritative issuing body (`issuer`, e.g., `IBM SkillsBuild`, `Meta`, `Google`, `KOMDIGI`) in the primary top badge and the delivery platform (`provider`, e.g., `Coursera`, `Hacktiv8 Indonesia`) in the subtitle.
 - **No Static Seed Fallback**: All certifications are managed dynamically via Supabase and Admin CMS without hardcoded fallback records.
 - **EN Translation Maintenance**: When adding new Indonesian paragraphs or bullets in Supabase, add corresponding natural English entries in `EXACT_TRANSLATIONS` inside `src/lib/translations.js` to avoid fallback phrasing.
+
+## 6. Project Categories & Mockup Guidelines
+- **Supported Project Categories**: `Personal`, `Client`, `Internship`, and `Organization` (mapped via `src/lib/projectTypes.js`).
+- **Mockup Presentation Standard**: Project thumbnails use a `16:10` aspect ratio (`aspect-[16/10]`) on neutral `#FFFFFF`/`#F2F2F2` (light) or `#0A0A0A`/`#181818` (dark) studio frames with zero drop shadows and `1px` hairline borders.
