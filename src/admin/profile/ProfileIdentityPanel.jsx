@@ -52,25 +52,47 @@ export function ProfileIdentityPanel({
         </AdminField>
       </div>
 
-      <AdminField label="Hero Headline (English)" htmlFor="p-hero-h1">
-        <input
-          id="p-hero-h1"
-          type="text"
-          value={form.heroHeadlineEn || ""}
-          onChange={(e) => updateField("heroHeadlineEn", e.target.value)}
-          className="editorial-input"
-        />
-      </AdminField>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label="Hero Headline (English)" htmlFor="p-hero-h1">
+          <input
+            id="p-hero-h1"
+            type="text"
+            value={form.heroHeadlineEn || ""}
+            onChange={(e) => updateField("heroHeadlineEn", e.target.value)}
+            className="editorial-input"
+          />
+        </AdminField>
+        <AdminField label="Hero Headline (Indonesian)" htmlFor="p-hero-h1-id">
+          <input
+            id="p-hero-h1-id"
+            type="text"
+            value={form.heroHeadlineId || ""}
+            onChange={(e) => updateField("heroHeadlineId", e.target.value)}
+            className="editorial-input"
+          />
+        </AdminField>
+      </div>
 
-      <AdminField label="Hero Supporting Sentence (English)" htmlFor="p-hero-sub">
-        <textarea
-          id="p-hero-sub"
-          rows={2}
-          value={form.heroSubheadlineEn || ""}
-          onChange={(e) => updateField("heroSubheadlineEn", e.target.value)}
-          className="editorial-input resize-y"
-        />
-      </AdminField>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AdminField label="Hero Supporting Sentence (English)" htmlFor="p-hero-sub">
+          <textarea
+            id="p-hero-sub"
+            rows={2}
+            value={form.heroSubheadlineEn || ""}
+            onChange={(e) => updateField("heroSubheadlineEn", e.target.value)}
+            className="editorial-input resize-y"
+          />
+        </AdminField>
+        <AdminField label="Hero Supporting Sentence (Indonesian)" htmlFor="p-hero-sub-id">
+          <textarea
+            id="p-hero-sub-id"
+            rows={2}
+            value={form.heroSubheadlineId || ""}
+            onChange={(e) => updateField("heroSubheadlineId", e.target.value)}
+            className="editorial-input resize-y"
+          />
+        </AdminField>
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AdminField label="Hero Discipline Tagline (EN)">

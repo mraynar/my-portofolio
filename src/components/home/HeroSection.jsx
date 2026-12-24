@@ -1,17 +1,41 @@
 import { Container } from "../ui/LayoutPrimitives";
 import { Icon } from "../icons/Icon";
+import { PERSONAL_INFO } from "../../data";
 import { useLanguage } from "../../context/LanguageContext";
+import { translateInfo } from "../../lib/translations";
 
-export function HeroSection({ info = {} }) {
+const HERO_EN_TO_ID = {
+  "A software engineer for real business needs.":
+    "Software engineer untuk kebutuhan bisnis nyata.",
+  "I'm Raynar, based in Indonesia with an Information Systems background. I learn how your business works, then build the web or mobile app it needs.":
+    "Saya Raynar, berdomisili di Indonesia dengan latar belakang Sistem Informasi. Saya mempelajari cara kerja bisnis Anda, lalu membangun aplikasi web atau mobile yang dibutuhkan.",
+};
+
+export function HeroSection({ info: rawInfo = {} }) {
   const { language, t } = useLanguage();
   const isEn = language === "en";
+  const info = isEn ? translateInfo(rawInfo, "en") : rawInfo;
+
+  const hasCustomIdHeadline =
+    info.heroHeadlineId && info.heroHeadlineId !== PERSONAL_INFO.heroHeadlineId;
+  const hasCustomIdSupport =
+    info.heroSubheadlineId &&
+    info.heroSubheadlineId !== PERSONAL_INFO.heroSubheadlineId;
 
   const headline = isEn
     ? info.heroHeadlineEn || t("hero_headline")
-    : t("hero_headline");
+    : hasCustomIdHeadline
+      ? info.heroHeadlineId
+      : HERO_EN_TO_ID[info.heroHeadlineEn] ||
+        info.heroHeadlineId ||
+        t("hero_headline");
   const supportText = isEn
     ? info.heroSubheadlineEn || t("hero_support")
-    : t("hero_support");
+    : hasCustomIdSupport
+      ? info.heroSubheadlineId
+      : HERO_EN_TO_ID[info.heroSubheadlineEn] ||
+        info.heroSubheadlineId ||
+        t("hero_support");
   const roleLabel = isEn
     ? info.heroMetaEn || "Web & Mobile Engineering"
     : info.heroMetaId || "Rekayasa Web & Mobile";

@@ -15,7 +15,7 @@ export const DICT_ID = {
   hero_headline:
     "Saya membangun aplikasi web dan mobile untuk menyelesaikan masalah bisnis nyata.",
   hero_support:
-    "Muhammad Raynar Hammam, Web & Mobile Developer di Surabaya, Indonesia.",
+    "Saya Muhammad Raynar Hammam, Web & Mobile Developer di Surabaya yang bermitra dengan founder dan tim untuk menghadirkan produk andal.",
   hero_start_cta: "Mulai proyek",
   hero_view_work: "Lihat karya",
 
@@ -36,7 +36,7 @@ export const DICT_ID = {
 
   workflow_title: "Cara saya bekerja",
   workflow_subtitle:
-    "Empat tahapan kerja yang terukur dari eksplorasi awal hingga serah terima.",
+    "Proses kerja empat tahap dari eksplorasi awal hingga serah terima produksi.",
 
   standards_title: "Standar kode & keamanan",
   standards_subtitle:
@@ -44,7 +44,7 @@ export const DICT_ID = {
 
   exp_title: "Pengalaman",
   exp_subtitle:
-    "Magang industri, program kohort, dan peran teknologi organisasi.",
+    "Magang industri, program kohort, dan peran teknologi kampus dalam beberapa tahun terakhir.",
   exp_view_timeline: "Semua pengalaman",
   exp_internship_title: "Magang Industri",
   exp_professional_title: "Pengalaman Profesional & Magang",
@@ -83,7 +83,7 @@ export const DICT_ID = {
   connect_title: "Mari terhubung",
   connect_subtitle:
     "Sedang membangun produk, membuka rekrutmen, atau ingin berdiskusi seputar engineering? Hubungi saya langsung.",
-  connect_email_cta: "Kirim email",
+  connect_email_cta: "Kirim email kepada saya",
   connect_linkedin_cta: "Terhubung di LinkedIn",
 
   modal_problem: "Masalah",

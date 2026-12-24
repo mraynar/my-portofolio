@@ -15,7 +15,7 @@ export const DICT_EN = {
   hero_headline:
     "I build web and mobile apps that solve real business problems.",
   hero_support:
-    "Muhammad Raynar Hammam, Web & Mobile Developer based in Surabaya, Indonesia.",
+    "I'm Muhammad Raynar Hammam, a Web & Mobile Developer based in Surabaya partnering with founders and teams to ship dependable products.",
   hero_start_cta: "Start a project",
   hero_view_work: "View work",
 
@@ -32,7 +32,7 @@ export const DICT_EN = {
   services_title: "Services",
   services_subtitle:
     "Practical engineering deliverables scoped for founders and product teams.",
-  services_outcome_label: "Deliverable",
+  services_outcome_label: "Outcome",
 
   workflow_title: "How I work",
   workflow_subtitle:

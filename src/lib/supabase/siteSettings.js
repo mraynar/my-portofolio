@@ -17,8 +17,16 @@ function mapSettingsRow(data, cached = {}) {
     headline: data.headline,
     headlineAccent: data.headline_accent,
     heroHeadlineEn: data.hero_headline_en || PERSONAL_INFO.heroHeadlineEn,
+    heroHeadlineId:
+      data.hero_headline_id ||
+      cached.heroHeadlineId ||
+      PERSONAL_INFO.heroHeadlineId,
     heroSubheadlineEn:
       data.hero_subheadline_en || PERSONAL_INFO.heroSubheadlineEn,
+    heroSubheadlineId:
+      data.hero_subheadline_id ||
+      cached.heroSubheadlineId ||
+      PERSONAL_INFO.heroSubheadlineId,
     heroMetaEn:
       data.hero_meta_en || cached.heroMetaEn || PERSONAL_INFO.heroMetaEn,
     heroMetaId:
@@ -119,8 +127,12 @@ export async function saveSiteSettings(id, fields) {
       headline_accent: fields.headlineAccent || updated.headlineAccent || "",
       hero_headline_en:
         fields.heroHeadlineEn ?? updated.heroHeadlineEn ?? null,
+      hero_headline_id:
+        fields.heroHeadlineId ?? updated.heroHeadlineId ?? null,
       hero_subheadline_en:
         fields.heroSubheadlineEn ?? updated.heroSubheadlineEn ?? null,
+      hero_subheadline_id:
+        fields.heroSubheadlineId ?? updated.heroSubheadlineId ?? null,
       hero_meta_en: fields.heroMetaEn ?? updated.heroMetaEn ?? null,
       hero_meta_id: fields.heroMetaId ?? updated.heroMetaId ?? null,
       code_card_title: fields.codeCardTitle || updated.codeCardTitle || "",
@@ -165,7 +177,13 @@ export async function saveSiteSettings(id, fields) {
       : await supabase.from("site_settings").upsert(payload);
 
     if (error && (error.code === "42703" || error.message?.includes("column"))) {
-      const optionalCols = ["connect_avatar_url", "hero_meta_en", "hero_meta_id"];
+      const optionalCols = [
+        "connect_avatar_url",
+        "hero_meta_en",
+        "hero_meta_id",
+        "hero_headline_id",
+        "hero_subheadline_id",
+      ];
       const matchedCol = optionalCols.find((col) => error.message?.includes(col));
       if (matchedCol) {
         const fallback = { ...payload };
