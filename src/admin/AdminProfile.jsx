@@ -11,6 +11,7 @@ import { ProfileIdentityPanel } from "./profile/ProfileIdentityPanel";
 import { WorkflowStepsEditor } from "./profile/WorkflowStepsEditor";
 import ImageCropModal from "./ImageCropModal";
 import { saveSiteSettings, uploadStorageFile } from "../lib/supabase";
+import { getImageExtension } from "./cropUtils";
 
 export default function AdminProfile({ initialSettings, onSaved }) {
   const [form, setForm] = useState(() => ({
@@ -59,7 +60,8 @@ export default function AdminProfile({ initialSettings, onSaved }) {
     setErrorMsg("");
     try {
       const prefix = target.field === "connectAvatar" ? "connect" : "avatar";
-      const url = await uploadStorageFile("media", `profile/${prefix}-${Date.now()}.jpg`, file);
+      const ext = getImageExtension(file);
+      const url = await uploadStorageFile("media", `profile/${prefix}-${Date.now()}.${ext}`, file);
       updateField(target.field, url);
       setFeedback({ type: "success", text: `${target.label} uploaded. Click Save profile to publish.` });
     } catch (err) {
