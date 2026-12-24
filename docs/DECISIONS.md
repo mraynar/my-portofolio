@@ -31,3 +31,7 @@
 ## 2026-11-27: Lazy-Loaded Admin Bundle & Vendor Chunk Splitting
 - **Decision**: Lazy-loaded `AdminLogin` and `AdminLayout` via `React.lazy` and configured `rolldownOptions.output.manualChunks` in `vite.config.js`.
 - **Rationale**: Reduces public initial JS payload by over 70% while allowing browsers to cache React, Supabase, and Lucide icon chunks independently.
+
+## 2026-12-24: Bilingual Hero Fields, Organization Category & Lossless Media Upload
+- **Decision**: Added additive `hero_meta_en/id` and `hero_headline_id/subheadline_id` columns on `site_settings`, added `Organization` to `PROJECT_TYPES` in `src/lib/projectTypes.js`, and bypassed `<canvas>` re-encoding in `ImageCropModal` when uploading uncropped files at native aspect ratio.
+- **Rationale**: Guarantees EN/ID semantic parity on the first fold, supports campus/organization case studies cleanly, and preserves crisp 1:1 original quality for UI mockups and screenshots.
