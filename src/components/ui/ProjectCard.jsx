@@ -82,7 +82,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
 
       {project.caseStudy?.role || project.demoUrl ? (
         <div
-          className="flex items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:px-6"
+          className="flex min-h-[45px] items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:px-6"
           style={{ borderColor: "var(--line)", color: "var(--muted)" }}
         >
           <span className="truncate">{project.caseStudy?.role || ""}</span>
@@ -91,11 +91,18 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] -my-2 shrink-0 items-center gap-1.5 px-1 font-medium underline-offset-4 hover:underline"
-              style={{ color: "var(--ink)" }}
+              className="inline-flex min-h-[44px] -my-2.5 shrink-0 items-center"
             >
-              <span>{t("card_visit_project", "Visit")}</span>
-              <Icon name="external-link" size={13} />
+              <span
+                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-opacity duration-150 hover:opacity-85"
+                style={{
+                  backgroundColor: "var(--ink)",
+                  color: "var(--canvas)",
+                }}
+              >
+                <span>{t("modal_visit_demo", "Open live demo")}</span>
+                <Icon name="external-link" size={12} />
+              </span>
             </a>
           ) : null}
         </div>
