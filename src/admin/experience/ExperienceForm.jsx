@@ -8,6 +8,7 @@ import {
 import { ExperienceMediaFields } from "./ExperienceMediaFields";
 import ImageCropModal from "../ImageCropModal";
 import { uploadStorageFile } from "../../lib/supabase";
+import { getImageExtension } from "../cropUtils";
 
 export function ExperienceForm({ initialItem, onSave, onCancel }) {
   const [form, setForm] = useState(initialItem);
@@ -35,9 +36,10 @@ export function ExperienceForm({ initialItem, onSave, onCancel }) {
     setUploading(true);
     setErrorMsg("");
     try {
+      const ext = getImageExtension(file);
       const url = await uploadStorageFile(
         "media",
-        `experience/${targetField}-${Date.now()}.jpg`,
+        `experience/${targetField}-${Date.now()}.${ext}`,
         file
       );
       updateField(targetField, url);
