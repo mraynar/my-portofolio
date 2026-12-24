@@ -125,4 +125,6 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOi...
 - **Hashed Assets**: `/assets/*` uses `Cache-Control: public, max-age=31536000, immutable`.
 - **Code Splitting**: Public routes ship `index.js` alongside independent `vendor-react`, `vendor-supabase`, and `vendor-icons` chunks; `AdminLayout` and `AdminLogin` load lazily on demand.
 - **Deployment Policy**: `vercel.json` restricts automatic builds to `main` to preserve Vercel Hobby deployment quota.
+- **Shared Domain Helpers**: Project ownership categories (`Personal`, `Client`, `Internship`, `Organization`) and localized labels are centralized in `src/lib/projectTypes.js`.
+- **Additive `site_settings` Extensions**: Optional columns (`connect_avatar_url`, `hero_meta_en`, `hero_meta_id`, `hero_headline_id`, `hero_subheadline_id`) use safe schema-fallback retries in `src/lib/supabase/siteSettings.js`.
 ```
