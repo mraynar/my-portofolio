@@ -68,10 +68,10 @@ export function ConnectSection({ info = {} }) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden px-4 text-center"
+        className="pointer-events-none absolute inset-0 flex select-none items-start justify-center overflow-hidden px-4 pt-12 text-center sm:items-center sm:pt-0"
       >
         <span
-          className="font-serif-editorial max-w-[14ch] text-[clamp(4rem,13vw,10.5rem)] leading-[0.95] tracking-tight opacity-[0.045]"
+          className="font-serif-editorial max-w-[14ch] text-[clamp(3.25rem,13.5vw,10.5rem)] leading-[0.92] tracking-tight opacity-[0.085] dark:opacity-[0.11] sm:leading-[0.95] sm:opacity-[0.055] sm:dark:opacity-[0.07]"
           style={{ color: "var(--ink)" }}
         >
           {fullName}
