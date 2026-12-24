@@ -59,3 +59,4 @@
 - Prefer atomic bulk delete helpers (`delete*Bulk`) over sequential single deletes in Admin CMS to avoid IndexedDB race conditions.
 - Always trust valid empty arrays (`[]`) returned by Supabase; never resurrect static seed arrays when a table is intentionally emptied.
 - Keep `vercel.json` configured for `main`-only auto-deployments and `no-store` HTML caching on all SPA routes.
+- Preserve native image quality in Admin uploads: skip `<canvas>` re-encoding when no crop/pan/zoom/rotation is applied, export cropped assets up to `3840px` (`image/png` or `image/webp` at `0.98`), and derive storage extensions via `getImageExtension(file)`.
