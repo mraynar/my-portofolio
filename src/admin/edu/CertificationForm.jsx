@@ -4,6 +4,7 @@ import { AdminField, AdminStickyActions } from "../ui/AdminPrimitives";
 import { AdminPhotoPreview } from "../ui/AdminPhotoPreview";
 import ImageCropModal from "../ImageCropModal";
 import { uploadStorageFile } from "../../lib/supabase";
+import { getImageExtension } from "../cropUtils";
 
 const PROVIDERS = [
   "Coursera",
@@ -55,9 +56,10 @@ export function CertificationForm({
     setCropFile(null);
     setUploading(true);
     try {
+      const ext = getImageExtension(file);
       const url = await uploadStorageFile(
         "media",
-        `certificates/cert-${Date.now()}.jpg`,
+        `certificates/cert-${Date.now()}.${ext}`,
         file
       );
       setForm((prev) => ({ ...prev, image: url }));
