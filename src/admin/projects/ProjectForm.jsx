@@ -43,7 +43,13 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
       const slug = (form.id || form.title || "project")
         .toLowerCase()
         .replace(/[^a-z0-9-]+/g, "-");
-      const url = await uploadStorageFile("media", `projects/${slug}-${Date.now()}.jpg`, file);
+      const ext =
+        file?.type === "image/png"
+          ? "png"
+          : file?.type === "image/webp"
+            ? "webp"
+            : "jpg";
+      const url = await uploadStorageFile("media", `projects/${slug}-${Date.now()}.${ext}`, file);
       updateField("image", url);
     } catch (err) {
       setErrorMsg(err?.message || "Failed to upload project thumbnail.");

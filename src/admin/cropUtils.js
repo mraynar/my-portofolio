@@ -25,7 +25,7 @@ export async function exportCroppedImage({
   }
 
   const nativeCropW = Math.round(nw * (cropBox.width / (baseW * zoom)));
-  const targetW = Math.min(Math.max(nativeCropW, Math.round(cropBox.width * 2)), 2400);
+  const targetW = Math.min(Math.max(nativeCropW, Math.round(cropBox.width * 2)), 3840);
   const targetH = Math.round(targetW * (cropBox.height / cropBox.width));
   const isPng = originalFile?.type === "image/png" || /\.png$/i.test(originalFile?.name || "");
 
@@ -58,7 +58,7 @@ export async function exportCroppedImage({
   const outMime = isPng ? "image/png" : "image/webp";
   const outExt = isPng ? "png" : "webp";
   const blob = await new Promise((resolve) =>
-    canvas.toBlob(resolve, outMime, isPng ? undefined : 0.95)
+    canvas.toBlob(resolve, outMime, isPng ? undefined : 0.98)
   );
   if (!blob) throw new Error("Failed to encode cropped image.");
 

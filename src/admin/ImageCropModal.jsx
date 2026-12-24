@@ -169,6 +169,15 @@ export default function ImageCropModal({
     setIsProcessing(true);
     setErrorText("");
     try {
+      const noTransform =
+        zoom === 1 && pan.x === 0 && pan.y === 0 && rotation === 0;
+      const ratioMatches =
+        activeRatio === null ||
+        Math.abs(naturalSize.width / naturalSize.height - activeRatio) <= 0.03;
+      if (file instanceof File && noTransform && ratioMatches) {
+        await onConfirm(file, imageSrc);
+        return;
+      }
       const output = await exportCroppedImage({
         imageSrc,
         naturalSize,

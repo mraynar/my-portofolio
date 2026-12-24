@@ -134,7 +134,11 @@ export async function uploadStorageFile(bucket, filePath, file) {
     try {
       const { error } = await supabase.storage
         .from(bucket)
-        .upload(filePath, file, { cacheControl: "3600", upsert: true });
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: true,
+          contentType: file?.type || undefined,
+        });
       if (!error) {
         const {
           data: { publicUrl },
