@@ -1,3 +1,11 @@
+// Resolve appropriate file extension from uploaded image MIME type
+export function getImageExtension(file) {
+  if (file?.type === "image/png") return "png";
+  if (file?.type === "image/webp") return "webp";
+  if (file?.type === "image/svg+xml") return "svg";
+  return "jpg";
+}
+
 // Canvas helper exporting cropped rectangular images as File and Data URL
 export async function exportCroppedImage({
   imageSrc,
