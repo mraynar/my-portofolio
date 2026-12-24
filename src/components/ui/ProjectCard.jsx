@@ -2,17 +2,13 @@ import { Icon } from "../icons/Icon";
 import { MediaFrame } from "./LayoutPrimitives";
 import { useLanguage } from "../../context/LanguageContext";
 import { translateProject } from "../../lib/translations";
+import { getProjectTypeLabel } from "../../lib/projectTypes";
 
 export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
   const { language, t } = useLanguage();
   const project =
     language === "en" ? translateProject(rawProject, "en") : rawProject;
-  const typeLabel =
-    project.projectType === "Client"
-      ? t("type_client", "Client")
-      : project.projectType === "Internship"
-        ? t("type_internship", "Internship")
-        : t("type_personal", "Personal");
+  const typeLabel = getProjectTypeLabel(project.projectType, t);
   const summary = project.impact || project.problem || "";
 
   return (

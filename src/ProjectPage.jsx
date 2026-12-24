@@ -27,6 +27,7 @@ export default function ProjectPage({
     { key: "Personal", label: t("type_personal", "Personal") },
     { key: "Client", label: t("type_client", "Client") },
     { key: "Internship", label: t("type_internship", "Internship") },
+    { key: "Organization", label: t("type_organization", "Organization") },
   ];
 
   const filtered =

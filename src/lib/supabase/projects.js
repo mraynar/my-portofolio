@@ -24,6 +24,7 @@ function inferProjectType(row) {
   if (row.project_type) return row.project_type;
   const notice = `${row.repo_notice || ""} ${row.case_study_client || ""}`.toLowerCase();
   if (notice.includes("intern") || notice.includes("magang")) return "Internship";
+  if (notice.includes("organi")) return "Organization";
   if (notice.includes("klien") || notice.includes("client") || notice.includes("komersial")) {
     return "Client";
   }

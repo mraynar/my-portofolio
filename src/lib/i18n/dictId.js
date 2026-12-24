@@ -28,6 +28,7 @@ export const DICT_ID = {
   type_personal: "Pribadi",
   type_client: "Klien",
   type_internship: "Magang",
+  type_organization: "Organisasi",
 
   services_title: "Layanan",
   services_subtitle:

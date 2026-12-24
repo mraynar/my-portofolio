@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Icon } from "../icons/Icon";
 import { MediaFrame } from "../ui/LayoutPrimitives";
 import { useLanguage } from "../../context/LanguageContext";
+import { getProjectTypeLabel } from "../../lib/projectTypes";
 import { translateProject } from "../../lib/translations";
 
 export function CaseStudyModal({ project: rawProject, onClose }) {
@@ -28,12 +29,7 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
   const roleText = cs.role || project.role || "Web & Mobile Developer";
   const solutionText = cs.solution || project.solution;
   const resultText = cs.result || cs.impact || cs.keyResults || project.impact;
-  const typeLabel =
-    project.projectType === "Client"
-      ? t("type_client", "Client")
-      : project.projectType === "Internship"
-        ? t("type_internship", "Internship")
-        : t("type_personal", "Personal");
+  const typeLabel = getProjectTypeLabel(project.projectType, t);
   const archList = Array.isArray(cs.architecture)
     ? cs.architecture
     : cs.architecture

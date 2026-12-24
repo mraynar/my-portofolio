@@ -186,7 +186,7 @@ export default function AdminProjects({ initialProjects = [], onSaved }) {
       {list.length === 0 ? (
         <AdminEmptyState
           title="No projects found"
-          description="Create a new personal, client, or internship case study."
+          description="Create a new personal, client, internship, or organization case study."
         />
       ) : (
         <div

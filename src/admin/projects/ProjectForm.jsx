@@ -106,6 +106,7 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
               <option value="Personal">Personal</option>
               <option value="Client">Client</option>
               <option value="Internship">Internship</option>
+              <option value="Organization">Organization</option>
             </select>
           </AdminField>
 
