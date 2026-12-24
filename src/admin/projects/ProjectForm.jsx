@@ -7,6 +7,7 @@ import {
 } from "../ui/AdminPrimitives";
 import { ProjectMediaFields } from "./ProjectMediaFields";
 import ImageCropModal from "../ImageCropModal";
+import { getImageExtension } from "../cropUtils";
 import { uploadStorageFile } from "../../lib/supabase";
 
 export function ProjectForm({ initialProject, onSave, onCancel }) {
@@ -43,12 +44,7 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
       const slug = (form.id || form.title || "project")
         .toLowerCase()
         .replace(/[^a-z0-9-]+/g, "-");
-      const ext =
-        file?.type === "image/png"
-          ? "png"
-          : file?.type === "image/webp"
-            ? "webp"
-            : "jpg";
+      const ext = getImageExtension(file);
       const url = await uploadStorageFile("media", `projects/${slug}-${Date.now()}.${ext}`, file);
       updateField("image", url);
     } catch (err) {
