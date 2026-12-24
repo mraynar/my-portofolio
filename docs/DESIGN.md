@@ -27,6 +27,7 @@ Portfolio v2 implements a calm, legible, high-contrast editorial aesthetic tailo
 - **Container**: Left-aligned `max-width: 1120px`, consistent horizontal padding (`20px` mobile, `32px` tablet/desktop).
 - **Vertical Spacing**: `96px` to `160px` section spacing on desktop; `64px` to `80px` on mobile.
 - **Hairlines & Radii**: `1px solid var(--line)` structural borders; subtle `4px` to `8px` radii (pill buttons only when clear primary/secondary affordance).
+- **Media Framing**: Project cards use `aspect-[16/10]` frames (`MediaFrame`) with optional `Open live demo` footer action kept within a fixed `45px` footer row so card heights stay uniform.
 - **Elevation**: Zero drop shadows (`box-shadow: none`), zero glassmorphism, zero gradients.
 
 ## 4. Motion & Accessibility
