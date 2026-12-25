@@ -14,7 +14,7 @@ export default function ProjectPage({
   const isEn = language === "en";
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 6;
+  const pageSize = 4;
 
   const publishedProjects = useMemo(() => {
     return (projects || [])
