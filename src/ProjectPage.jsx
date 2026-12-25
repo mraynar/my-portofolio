@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Container, Pagination, Icon } from "./components";
 import { ProjectCard } from "./components/ui/ProjectCard";
@@ -14,7 +14,17 @@ export default function ProjectPage({
   const isEn = language === "en";
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [currentPage, setCurrentPage] = useState(1);
+  const gridRef = useRef(null);
   const pageSize = 4;
+
+  const handlePageChange = (nextPage) => {
+    setCurrentPage(nextPage);
+    window.requestAnimationFrame(() => {
+      if (!gridRef.current) return;
+      const top = gridRef.current.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+  };
 
   const publishedProjects = useMemo(() => {
     return (projects || [])
@@ -102,7 +112,7 @@ export default function ProjectPage({
           </div>
         ) : (
           <>
-            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+            <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
               {paginated.map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -117,7 +127,7 @@ export default function ProjectPage({
               totalPages={totalPages}
               totalItems={filtered.length}
               itemsPerPage={pageSize}
-              onPageChange={setCurrentPage}
+              onPageChange={handlePageChange}
               itemLabel={isEn ? "projects" : "proyek"}
             />
           </>
