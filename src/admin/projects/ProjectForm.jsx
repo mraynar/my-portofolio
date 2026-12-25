@@ -64,7 +64,14 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
       await onSave({
         ...form,
         badges: parsedBadges,
-        caseStudy: { ...(form.caseStudy || {}), architecture: parsedArch },
+        caseStudy: {
+          ...(form.caseStudy || {}),
+          background: form.problem || "",
+          solution: form.solution || "",
+          result: form.impact || "",
+          impact: form.impact || "",
+          architecture: parsedArch,
+        },
       });
     } catch (err) {
       setErrorMsg(err?.message || "Failed to save project.");
@@ -205,7 +212,10 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
             rows={3}
             required
             value={form.problem || ""}
-            onChange={(e) => updateField("problem", e.target.value)}
+            onChange={(e) => {
+              updateField("problem", e.target.value);
+              updateCs("background", e.target.value);
+            }}
             className="editorial-input resize-y"
           />
         </AdminField>
@@ -215,7 +225,10 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
             rows={3}
             required
             value={form.solution || ""}
-            onChange={(e) => updateField("solution", e.target.value)}
+            onChange={(e) => {
+              updateField("solution", e.target.value);
+              updateCs("solution", e.target.value);
+            }}
             className="editorial-input resize-y"
           />
         </AdminField>
@@ -228,6 +241,7 @@ export function ProjectForm({ initialProject, onSave, onCancel }) {
             onChange={(e) => {
               updateField("impact", e.target.value);
               updateCs("result", e.target.value);
+              updateCs("impact", e.target.value);
             }}
             className="editorial-input resize-y"
           />

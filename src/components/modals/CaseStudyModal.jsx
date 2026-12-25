@@ -25,10 +25,10 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
   if (!project) return null;
 
   const cs = project.caseStudy || {};
-  const problemText = cs.background || project.problem;
+  const problemText = project.problem || cs.background;
   const roleText = cs.role || project.role || "Web & Mobile Developer";
-  const solutionText = cs.solution || project.solution;
-  const resultText = cs.result || cs.impact || cs.keyResults || project.impact;
+  const solutionText = project.solution || cs.solution;
+  const resultText = project.impact || cs.result || cs.impact || cs.keyResults;
   const typeLabel = getProjectTypeLabel(project.projectType, t);
   const archList = Array.isArray(cs.architecture)
     ? cs.architecture
