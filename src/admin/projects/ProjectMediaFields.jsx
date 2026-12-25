@@ -57,6 +57,9 @@ export function ProjectMediaFields({
             </button>
           ) : null}
         </div>
+        <p className="text-xs" style={{ color: "var(--muted)" }}>
+          After uploading or cropping, click Save project below to publish the new image.
+        </p>
         <AdminField label="Project URL (Optional)" htmlFor="pr-demo-url">
           <input
             id="pr-demo-url"

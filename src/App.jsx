@@ -166,11 +166,13 @@ export default function App() {
       if (document.visibilityState === "visible") loadPortfolioData();
     };
     document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", loadPortfolioData);
 
     return () => {
       isMounted = false;
       unsubscribe();
       document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", loadPortfolioData);
     };
   }, []);
 

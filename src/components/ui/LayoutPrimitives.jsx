@@ -110,6 +110,7 @@ export function MediaFrame({
     >
       {showImage ? (
         <img
+          key={src}
           src={src}
           alt={alt}
           loading="lazy"
