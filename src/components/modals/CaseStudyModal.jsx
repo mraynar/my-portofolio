@@ -165,7 +165,17 @@ export function CaseStudyModal({ project: rawProject, onClose }) {
                 <span>{t("modal_visit_demo", "Open live demo")}</span>
                 <Icon name="external-link" size={16} />
               </a>
-            ) : null}
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="editorial-btn-secondary cursor-not-allowed opacity-70"
+              >
+                <Icon name="lock" size={15} />
+                <span>{t("card_private_project", "Private project")}</span>
+              </button>
+            )}
             <button type="button" onClick={onClose} className="editorial-btn-secondary">
               {t("modal_close", "Close")}
             </button>

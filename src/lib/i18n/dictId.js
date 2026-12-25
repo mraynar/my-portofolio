@@ -30,6 +30,7 @@ export const DICT_ID = {
   type_internship: "Magang",
   type_organization: "Organisasi",
   card_visit_project: "Kunjungi",
+  card_private_project: "Proyek privat",
 
   services_title: "Layanan",
   services_subtitle:

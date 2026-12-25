@@ -80,33 +80,50 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
         </div>
       </button>
 
-      {project.caseStudy?.role || project.demoUrl ? (
-        <div
-          className="flex min-h-[45px] items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:px-6"
-          style={{ borderColor: "var(--line)", color: "var(--muted)" }}
-        >
-          <span className="truncate">{project.caseStudy?.role || ""}</span>
-          {project.demoUrl ? (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] -my-2.5 shrink-0 items-center"
+      <div
+        className="flex min-h-[45px] items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:px-6"
+        style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+      >
+        <span className="truncate">{project.caseStudy?.role || ""}</span>
+        {project.demoUrl ? (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] -my-2.5 shrink-0 items-center"
+          >
+            <span
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-opacity duration-150 hover:opacity-85"
+              style={{
+                backgroundColor: "var(--ink)",
+                color: "var(--canvas)",
+              }}
             >
-              <span
-                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-opacity duration-150 hover:opacity-85"
-                style={{
-                  backgroundColor: "var(--ink)",
-                  color: "var(--canvas)",
-                }}
-              >
-                <span>{t("modal_visit_demo", "Open live demo")}</span>
-                <Icon name="external-link" size={12} />
-              </span>
-            </a>
-          ) : null}
-        </div>
-      ) : null}
+              <span>{t("modal_visit_demo", "Open live demo")}</span>
+              <Icon name="external-link" size={12} />
+            </span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="inline-flex min-h-[44px] -my-2.5 shrink-0 cursor-not-allowed items-center"
+          >
+            <span
+              className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium opacity-75"
+              style={{
+                borderColor: "var(--line)",
+                backgroundColor: "var(--surface-alt)",
+                color: "var(--muted)",
+              }}
+            >
+              <Icon name="lock" size={12} />
+              <span>{t("card_private_project", "Private project")}</span>
+            </span>
+          </button>
+        )}
+      </div>
     </article>
   );
 }
