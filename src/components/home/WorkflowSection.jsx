@@ -42,7 +42,7 @@ export function WorkflowSection({ info = {} }) {
                 key={item.key || num}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => setActiveIdx(idx)}
-                className="grid cursor-pointer grid-cols-[36px_1fr] gap-x-4 rounded-md px-3 py-5 transition-colors duration-150 sm:block sm:space-y-3 sm:border-t sm:p-4"
+                className="grid cursor-pointer grid-cols-[36px_1fr] gap-x-4 rounded-md px-3 py-5 transition-all duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:block sm:space-y-3 sm:border-t sm:p-4"
                 style={{
                   borderColor: active ? "var(--ink)" : "var(--line)",
                   backgroundColor: active ? "var(--surface-alt)" : "transparent",

@@ -129,16 +129,22 @@ footer[id] {
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity 150ms ease, background-color 150ms ease;
+  transition: opacity 150ms ease, background-color 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .editorial-btn-primary:hover {
-  opacity: 0.86;
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.editorial-btn-primary:active {
+  transform: scale(0.98);
 }
 
 .editorial-btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 .editorial-btn-secondary {
@@ -155,12 +161,17 @@ footer[id] {
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .editorial-btn-secondary:hover {
   border-color: var(--ink);
   background-color: var(--surface-alt);
+  transform: translateY(-1px);
+}
+
+.editorial-btn-secondary:active {
+  transform: scale(0.98);
 }
 
 .editorial-input {

@@ -12,7 +12,7 @@ export function ProjectCard({ project: rawProject, onOpenCaseStudy }) {
   const summary = project.impact || project.problem || "";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--ink)]">
+    <article className="group flex flex-col overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] transition-[border-color,transform] duration-200 ease-out hover:-translate-y-1 hover:border-[var(--ink)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <button
         type="button"
         onClick={() => onOpenCaseStudy?.(rawProject)}

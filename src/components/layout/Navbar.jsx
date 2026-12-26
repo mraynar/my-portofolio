@@ -114,13 +114,19 @@ export function Navbar({ dark, toggleDark, info = {} }) {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleAnchor(e, link.href)}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm transition-colors duration-150"
+                className="group relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-sm transition-colors duration-150 hover:text-[var(--ink)]"
                 style={{
                   color: active ? "var(--ink)" : "var(--muted)",
                   fontWeight: active ? 500 : 400,
                 }}
               >
-                {label}
+                <span>{label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute right-2 bottom-2 left-2 h-[1.5px] origin-left bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </a>
             );
           })}

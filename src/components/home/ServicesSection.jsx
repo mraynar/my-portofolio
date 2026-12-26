@@ -43,17 +43,12 @@ export function ServicesSection({ services = [], onInquireService }) {
             return (
               <div
                 key={service.id || service.slug}
-                className="flex flex-col justify-between rounded-md border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] sm:p-7"
+                className="group flex flex-col justify-between rounded-md border border-[var(--line)] bg-[var(--surface)] p-6 transition-[border-color,background-color,transform] duration-200 ease-out hover:-translate-y-1 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border"
-                      style={{
-                        borderColor: "var(--line)",
-                        backgroundColor: "var(--surface-alt)",
-                        color: "var(--ink)",
-                      }}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--surface-alt)] text-[var(--ink)] transition-colors duration-200 group-hover:border-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--canvas)]"
                     >
                       <Icon name={iconName} size={18} />
                     </span>
@@ -96,12 +91,16 @@ export function ServicesSection({ services = [], onInquireService }) {
                   <button
                     type="button"
                     onClick={() => onInquireService?.(title)}
-                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border border-[var(--line)] bg-[var(--canvas)] px-4 text-xs font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
+                    className="group/btn inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border border-[var(--line)] bg-[var(--canvas)] px-4 text-xs font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
                   >
                     <span>
                       {isEn ? "Discuss this service" : "Diskusikan layanan"}
                     </span>
-                    <Icon name="arrow-up-right" size={14} />
+                    <Icon
+                      name="arrow-up-right"
+                      size={14}
+                      className="transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                    />
                   </button>
                 </div>
               </div>

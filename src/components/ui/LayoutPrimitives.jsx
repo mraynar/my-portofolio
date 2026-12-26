@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Icon } from "../icons/Icon";
 
 export function Container({ children, className = "", style = {} }) {
@@ -19,10 +19,43 @@ export function Section({
   style = {},
   bordered = false,
 }) {
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return (
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
+      typeof IntersectionObserver === "undefined"
+    );
+  });
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || visible) return undefined;
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      const idFrame = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(idFrame);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -32px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+
   return (
     <section
+      ref={sectionRef}
       id={id}
-      className={`editorial-section ${bordered ? "border-t" : ""} ${className}`}
+      className={`editorial-section transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      } ${bordered ? "border-t" : ""} ${className}`}
       style={{
         borderColor: bordered ? "var(--line)" : undefined,
         ...style,
